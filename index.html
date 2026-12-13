@@ -131,4 +131,686 @@
                   !
                 </div>
                 <div>
-                  <p class="text-xs font-bold uppercase tracking-wider text-rose-700">Ejemplo de detección</
+                  <p class="text-xs font-bold uppercase tracking-wider text-rose-700">Ejemplo de detección</p>
+                  <p class="text-sm font-bold text-slate-900">Falso aviso de paquete / multa</p>
+                </div>
+              </div>
+              <span class="px-2.5 py-1 rounded-full text-xs font-extrabold bg-rose-100 text-rose-800">RIESGO ALTO</span>
+            </div>
+
+            <div class="bg-slate-50 rounded-xl p-3.5 border border-slate-200 text-xs sm:text-sm text-slate-700 font-mono leading-relaxed">
+              "DGT: Tiene una sancion pendiente de 100 EUR. Evite el recargo pagando en 24h en: <span class="text-rose-700 underline font-semibold">http://dgt-multas-pago.xyz</span>"
+            </div>
+
+            <ul class="space-y-2.5 text-xs sm:text-sm text-slate-700">
+              <li class="flex items-start gap-2">
+                <span class="text-rose-600 font-bold">✕</span>
+                <span><strong>Dominio sospechoso (.xyz):</strong> La DGT real solo usa <code>dgt.gob.es</code> y nunca cobra multas por SMS.</span>
+              </li>
+              <li class="flex items-start gap-2">
+                <span class="text-rose-600 font-bold">✕</span>
+                <span><strong>Falsa urgencia:</strong> Presión de pago en 24 horas para evitar que pienses con calma.</span>
+              </li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- SECCIÓN PRINCIPAL: ANALIZADOR WEB INTERACTIVO -->
+  <section id="analizador" class="py-14 sm:py-20">
+    <div class="max-w-4xl mx-auto px-4 sm:px-6">
+      <div class="text-center max-w-2xl mx-auto mb-8 space-y-2">
+        <span class="text-xs font-bold uppercase tracking-wider text-emeraldbrand-800">Herramienta Web Gratuita</span>
+        <h2 class="text-2xl sm:text-4xl font-extrabold text-slate-900">Analizador Anti-Estafas en Vivo</h2>
+        <p class="text-sm sm:text-base text-slate-600">
+          Pega el contenido sospechoso. El análisis se realiza <strong>100 % en tu propio dispositivo</strong> sin enviar datos a ningún servidor.
+        </p>
+      </div>
+
+      <div class="bg-white rounded-2xl border border-slate-200 shadow-md overflow-hidden">
+        <!-- Pestañas de modo -->
+        <div class="grid grid-cols-2 border-b border-slate-200 bg-slate-50 p-2 gap-2">
+          <button id="tab-sms" type="button" onclick="cambiarModo('sms')" class="tab-active py-3 px-4 rounded-xl border text-sm sm:text-base font-bold transition flex items-center justify-center gap-2">
+            <span>💬 SMS, WhatsApp o Enlace</span>
+          </button>
+          <button id="tab-email" type="button" onclick="cambiarModo('email')" class="tab-inactive py-3 px-4 rounded-xl border text-sm sm:text-base font-bold transition flex items-center justify-center gap-2">
+            <span>✉️ Correo Electrónico</span>
+          </button>
+        </div>
+
+        <div class="p-5 sm:p-8 space-y-5">
+          <!-- Campos extra solo visibles en modo Correo -->
+          <div id="campos-email" class="hidden grid sm:grid-cols-2 gap-4">
+            <div>
+              <label for="input-remitente" class="block text-xs font-bold uppercase tracking-wide text-slate-700 mb-1.5">Correo del remitente (opcional)</label>
+              <input id="input-remitente" type="text" placeholder="Ej: soporte@seguridad-bancaria.com" class="w-full rounded-xl border border-slate-300 px-3.5 py-2.5 text-sm focus:outline-none focus:ring-2 focus:ring-emeraldbrand-800 focus:border-emeraldbrand-800">
+            </div>
+            <div>
+              <label for="input-asunto" class="block text-xs font-bold uppercase tracking-wide text-slate-700 mb-1.5">Asunto del correo (opcional)</label>
+              <input id="input-asunto" type="text" placeholder="Ej: URGENTE: Su cuenta ha sido bloqueada" class="w-full rounded-xl border border-slate-300 px-3.5 py-2.5 text-sm focus:outline-none focus:ring-2 focus:ring-emeraldbrand-800 focus:border-emeraldbrand-800">
+            </div>
+          </div>
+
+          <!-- Área de texto principal -->
+          <div>
+            <div class="flex flex-wrap items-center justify-between gap-2 mb-1.5">
+              <label id="label-texto" for="input-texto" class="block text-xs font-bold uppercase tracking-wide text-slate-700">Pega aquí el mensaje o enlace sospechoso</label>
+              <div class="flex flex-wrap gap-1.5">
+                <button type="button" onclick="cargarEjemplo('sms_estafa')" class="text-xs font-semibold px-2.5 py-1 rounded-md bg-rose-50 text-rose-700 hover:bg-rose-100 border border-rose-200 transition">Ejemplo SMS Estafa</button>
+                <button type="button" onclick="cargarEjemplo('email_estafa')" class="text-xs font-semibold px-2.5 py-1 rounded-md bg-amber-50 text-amber-800 hover:bg-amber-100 border border-amber-200 transition">Ejemplo Correo Falso</button>
+                <button type="button" onclick="cargarEjemplo('legitimo')" class="text-xs font-semibold px-2.5 py-1 rounded-md bg-emerald-50 text-emeraldbrand-800 hover:bg-emerald-100 border border-emerald-200 transition">Ejemplo Legítimo</button>
+              </div>
+            </div>
+            <textarea id="input-texto" rows="5" placeholder="Pega aquí el texto del SMS, mensaje de WhatsApp, enlace web o cuerpo del correo electrónico..." class="w-full rounded-xl border border-slate-300 p-4 text-sm sm:text-base focus:outline-none focus:ring-2 focus:ring-emeraldbrand-800 focus:border-emeraldbrand-800"></textarea>
+          </div>
+
+          <!-- Botones de acción -->
+          <div class="flex flex-col sm:flex-row gap-3">
+            <button type="button" onclick="analizarContenido()" class="flex-1 bg-emeraldbrand-800 hover:bg-emeraldbrand-900 text-white font-bold py-3.5 px-6 rounded-xl shadow-sm transition text-base">
+              🔍 Analizar ahora
+            </button>
+            <button type="button" onclick="limpiarFormulario()" class="sm:w-auto bg-slate-100 hover:bg-slate-200 text-slate-700 font-semibold py-3.5 px-5 rounded-xl transition text-sm">
+              Limpiar
+            </button>
+          </div>
+
+          <!-- Panel de Resultados -->
+          <div id="panel-resultado" class="hidden rounded-2xl border-2 p-5 sm:p-6 space-y-4 transition-all">
+            <div class="flex flex-wrap items-center justify-between gap-3 border-b border-black/10 pb-4">
+              <div class="flex items-center gap-3">
+                <div id="res-icono" class="w-12 h-12 rounded-xl flex items-center justify-center text-2xl font-extrabold"></div>
+                <div>
+                  <p id="res-etiqueta" class="text-xs font-extrabold uppercase tracking-wider"></p>
+                  <h3 id="res-titulo" class="text-lg sm:text-xl font-extrabold text-slate-900"></h3>
+                </div>
+              </div>
+              <div class="text-right">
+                <span class="block text-xs font-semibold text-slate-500">Índice de sospecha</span>
+                <span id="res-puntuacion" class="text-2xl font-extrabold"></span>
+              </div>
+            </div>
+
+            <p id="res-resumen" class="text-sm sm:text-base font-medium text-slate-800 leading-relaxed"></p>
+
+            <div>
+              <h4 class="text-xs font-extrabold uppercase tracking-wider text-slate-700 mb-2">Motivos e indicadores detectados:</h4>
+              <ul id="res-detalles" class="space-y-2 text-sm text-slate-800"></ul>
+            </div>
+
+            <div class="bg-white/80 rounded-xl p-4 border border-black/10 text-xs sm:text-sm text-slate-700">
+              <strong>Consejo de seguridad:</strong> Nunca introduzcas contraseñas, códigos SMS ni datos de tarjeta desde enlaces recibidos por mensaje. Si tienes dudas, entra tú mismo escribiendo la dirección oficial en el navegador o llama al teléfono oficial de la entidad.
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- SECCIÓN DESCARGA APP ANDROID Y CUADRO CÓDIGO QR -->
+  <section id="descarga" class="py-14 sm:py-20 bg-white border-y border-slate-200">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6">
+      <div class="grid lg:grid-cols-12 gap-10 items-center">
+        <div class="lg:col-span-7 space-y-6">
+          <span class="inline-block text-xs font-bold uppercase tracking-wider px-3 py-1 rounded-full bg-emerald-50 text-emeraldbrand-800 border border-emerald-200">
+            Aplicación Oficial para Android
+          </span>
+          <h2 class="text-2xl sm:text-4xl font-extrabold text-slate-900 leading-tight">
+            Lleva EscudoFraude siempre contigo en tu teléfono Android
+          </h2>
+          <p class="text-base text-slate-600 leading-relaxed">
+            La app nativa ofrece análisis instantáneo sin conexión a internet, escáner de capturas de pantalla mediante reconocimiento óptico de texto (OCR), historial local y acceso rápido a teléfonos oficiales de emergencia.
+          </p>
+
+          <div class="grid sm:grid-cols-2 gap-4 pt-1">
+            <div class="flex items-start gap-3 p-3.5 rounded-xl bg-slate-50 border border-slate-200">
+              <span class="text-xl">📸</span>
+              <div>
+                <h3 class="font-bold text-sm text-slate-900">Escáner de Capturas (OCR)</h3>
+                <p class="text-xs text-slate-600 mt-0.5">Haz una captura de pantalla al SMS o WhatsApp sospechoso y analízala sin copiar texto.</p>
+              </div>
+            </div>
+            <div class="flex items-start gap-3 p-3.5 rounded-xl bg-slate-50 border border-slate-200">
+              <span class="text-xl">🔒</span>
+              <div>
+                <h3 class="font-bold text-sm text-slate-900">100 % Offline y Privada</h3>
+                <p class="text-xs text-slate-600 mt-0.5">Sin cuentas, sin seguimiento, sin publicidad y sin subir tus mensajes a la nube.</p>
+              </div>
+            </div>
+          </div>
+
+          <div class="pt-2 flex flex-col sm:flex-row items-stretch sm:items-center gap-4">
+            <a id="btn-descarga-apk" href="https://github.com/Escudo-Fraude/EscudoFraude-App/releases/latest/download/app-release.apk" onclick="registrarDescarga()" class="inline-flex items-center justify-center gap-3 bg-emeraldbrand-800 hover:bg-emeraldbrand-900 text-white font-bold text-base px-7 py-4 rounded-xl shadow-md transition">
+              <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M4 16v2a2 2 0 002 2h12a2 2 0 002-2v-2M7 10l5 5 5-5M12 15V3"/>
+              </svg>
+              <div class="text-left">
+                <span class="block leading-tight">Descargar APK para Android</span>
+                <span class="block text-xs font-normal text-emerald-100">Última versión estable · Android 7.0+</span>
+              </div>
+            </a>
+          </div>
+        </div>
+
+        <!-- Cuadro del Código QR -->
+        <div class="lg:col-span-5">
+          <div class="bg-slate-50 rounded-2xl border border-slate-200 p-6 sm:p-8 text-center space-y-4 shadow-sm">
+            <h3 class="text-lg font-extrabold text-slate-900">¿Estás viendo esto desde un ordenador?</h3>
+            <p class="text-xs sm:text-sm text-slate-600">
+              Escanea este código QR con la cámara de tu móvil para abrir la página directamente en tu teléfono y descargar la app.
+            </p>
+            <div class="bg-white p-4 rounded-2xl border border-slate-200 inline-flex items-center justify-center shadow-xs min-w-[190px] min-h-[190px]">
+              <div id="qrcode" class="flex items-center justify-center"></div>
+            </div>
+            <p class="text-xs font-semibold text-emeraldbrand-800">
+              escudo-fraude.github.io/EscudoFraude-App
+            </p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- GUÍA PASO A PASO DE INSTALACIÓN -->
+  <section id="instalar" class="py-14 sm:py-20">
+    <div class="max-w-5xl mx-auto px-4 sm:px-6">
+      <div class="text-center max-w-2xl mx-auto mb-10 space-y-2">
+        <span class="text-xs font-bold uppercase tracking-wider text-emeraldbrand-800">Guía Sencilla</span>
+        <h2 class="text-2xl sm:text-3xl font-extrabold text-slate-900">Cómo instalar la app en tu Android en 1 minuto</h2>
+        <p class="text-sm sm:text-base text-slate-600">
+          Al descargarse directamente desde nuestra web oficial sin intermediarios, Android te pedirá una confirmación de seguridad habitual.
+        </p>
+      </div>
+
+      <div class="grid md:grid-cols-3 gap-6">
+        <div class="bg-white rounded-2xl border border-slate-200 p-6 space-y-3 shadow-xs">
+          <div class="w-10 h-10 rounded-full bg-emeraldbrand-800 text-white font-extrabold flex items-center justify-center">1</div>
+          <h3 class="font-bold text-lg text-slate-900">Descarga el archivo APK</h3>
+          <p class="text-sm text-slate-600 leading-relaxed">
+            Pulsa el botón verde <strong>Descargar APK para Android</strong>. Si el navegador muestra el aviso estándar <em>"Es posible que el archivo sea dañino"</em>, pulsa <strong>Descargar de todos modos</strong>.
+          </p>
+        </div>
+
+        <div class="bg-white rounded-2xl border border-slate-200 p-6 space-y-3 shadow-xs">
+          <div class="w-10 h-10 rounded-full bg-emeraldbrand-800 text-white font-extrabold flex items-center justify-center">2</div>
+          <h3 class="font-bold text-lg text-slate-900">Permite la instalación</h3>
+          <p class="text-sm text-slate-600 leading-relaxed">
+            Abre el archivo descargado desde las notificaciones o la carpeta <em>Descargas</em>. Si Android pide permiso para instalar desde tu navegador, pulsa <strong>Ajustes</strong> y activa <strong>Permitir desde esta fuente</strong>.
+          </p>
+        </div>
+
+        <div class="bg-white rounded-2xl border border-slate-200 p-6 space-y-3 shadow-xs">
+          <div class="w-10 h-10 rounded-full bg-emeraldbrand-800 text-white font-extrabold flex items-center justify-center">3</div>
+          <h3 class="font-bold text-lg text-slate-900">Pulsa Instalar y listo</h3>
+          <p class="text-sm text-slate-600 leading-relaxed">
+            Confirma pulsando <strong>Instalar</strong>. En unos segundos tendrás el icono de <strong>EscudoFraude</strong> en tu pantalla de inicio listo para protegerte.
+          </p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- BANNER DE EMERGENCIA SOS 017 -->
+  <section id="emergencia" class="py-12 bg-rose-50 border-t border-rose-200">
+    <div class="max-w-5xl mx-auto px-4 sm:px-6">
+      <div class="bg-white rounded-2xl border-2 border-rose-200 p-6 sm:p-8 shadow-xs flex flex-col md:flex-row items-start md:items-center justify-between gap-6">
+        <div class="space-y-2 max-w-2xl">
+          <div class="inline-flex items-center gap-2 text-xs font-extrabold uppercase tracking-wider text-rose-700">
+            <span>🚨 Ayuda Oficial Gratuita en España</span>
+          </div>
+          <h2 class="text-xl sm:text-2xl font-extrabold text-slate-900">
+            ¿Ya has pulsado un enlace o has dado tus datos bancarios?
+          </h2>
+          <p class="text-sm text-slate-700 leading-relaxed">
+            Actúa de inmediato: <strong>1)</strong> Llama al teléfono de emergencias de tu banco para bloquear tarjetas o transferencias. <strong>2)</strong> Contacta gratis y de forma confidencial con la <strong>Línea de Ayuda en Ciberseguridad de INCIBE (017)</strong> y denuncia ante Policía Nacional o Guardia Civil.
+          </p>
+        </div>
+
+        <div class="flex flex-col sm:flex-row md:flex-col gap-3 w-full md:w-auto shrink-0">
+          <a href="tel:017" class="inline-flex items-center justify-center gap-2 bg-rose-700 hover:bg-rose-800 text-white font-extrabold px-6 py-3.5 rounded-xl shadow-sm transition text-center">
+            <span>📞 Llamar al 017 (INCIBE)</span>
+          </a>
+          <a href="https://www.incibe.es/ciudadania/ayuda" target="_blank" rel="noopener" class="inline-flex items-center justify-center gap-2 bg-slate-100 hover:bg-slate-200 text-slate-800 font-bold px-5 py-2.5 rounded-xl text-xs transition text-center">
+            <span>Web oficial INCIBE Ciudadanía ↗</span>
+          </a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Footer -->
+  <footer class="bg-slate-900 text-slate-400 py-10 text-sm">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6 flex flex-col sm:flex-row items-center justify-between gap-4">
+      <div class="flex items-center gap-2 text-white font-bold">
+        <span>🛡️ EscudoFraude</span>
+        <span class="text-slate-500 font-normal">· Iniciativa ciudadana gratuita de prevención del fraude</span>
+      </div>
+
+      <!-- Contadores de Visitas y Descargas en el pie de página -->
+      <div class="flex flex-wrap items-center justify-center gap-4 text-xs sm:text-sm">
+        <div class="inline-flex items-center gap-2 px-3 py-1.5 rounded-lg bg-slate-800 border border-slate-700 text-slate-200">
+          <span class="w-2 h-2 rounded-full bg-emerald-400"></span>
+          <span>Visitas a la web:</span>
+          <strong id="contador-visitas" class="text-emerald-400 font-extrabold">—</strong>
+        </div>
+        <div class="inline-flex items-center gap-2 px-3 py-1.5 rounded-lg bg-slate-800 border border-slate-700 text-slate-200">
+          <span>Descargas de la app:</span>
+          <strong id="contador-descargas" class="text-emerald-400 font-extrabold">—</strong>
+        </div>
+      </div>
+    </div>
+
+    <!-- Accesos Legales (LSSI-CE / RGPD / Exención de Responsabilidad) -->
+    <div class="max-w-6xl mx-auto px-4 sm:px-6 mt-6 pt-5 border-t border-slate-800 flex flex-col sm:flex-row items-center justify-between gap-3 text-xs text-slate-500">
+      <p>Proyecto sin ánimo de lucro · Procesamiento 100 % local en tu dispositivo.</p>
+      <div class="flex flex-wrap items-center justify-center gap-4">
+        <a href="#aviso-legal" onclick="abrirLegal('aviso'); return false;" class="text-slate-400 hover:text-white underline underline-offset-2 cursor-pointer transition">Aviso Legal</a>
+        <span>·</span>
+        <a href="#politica-privacidad" onclick="abrirLegal('privacidad'); return false;" class="text-slate-400 hover:text-white underline underline-offset-2 cursor-pointer transition">Política de Privacidad</a>
+        <span>·</span>
+        <a href="#exencion-responsabilidad" onclick="abrirLegal('exencion'); return false;" class="text-slate-400 hover:text-white underline underline-offset-2 cursor-pointer transition">Exención de Responsabilidad</a>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Modal Legal -->
+  <div id="modal-legal" style="display: none;" class="fixed inset-0 z-50 items-center justify-center bg-slate-950/75 p-4" onclick="if(event.target === this) cerrarLegal()">
+    <div class="bg-white rounded-2xl border border-slate-200 max-w-2xl w-full max-h-[85vh] flex flex-col shadow-2xl overflow-hidden">
+      <div class="flex items-center justify-between px-6 py-4 border-b border-slate-200 bg-slate-50">
+        <h3 id="modal-legal-titulo" class="text-lg font-extrabold text-slate-900">Información Legal</h3>
+        <button type="button" onclick="cerrarLegal()" class="w-8 h-8 rounded-lg text-slate-500 hover:text-slate-900 hover:bg-slate-200 flex items-center justify-center font-bold transition" aria-label="Cerrar">
+          ✕
+        </button>
+      </div>
+      <div id="modal-legal-contenido" class="p-6 overflow-y-auto space-y-4 text-sm text-slate-700 leading-relaxed"></div>
+      <div class="px-6 py-3.5 border-t border-slate-200 bg-slate-50 flex justify-end">
+        <button type="button" onclick="cerrarLegal()" class="bg-emeraldbrand-800 hover:bg-emeraldbrand-900 text-white text-sm font-bold px-5 py-2 rounded-xl transition">
+          Entendido
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- LÓGICA DE ANALIZADOR WEB, QR, CONTADORES Y MODAL LEGAL -->
+  <script>
+    let modoActual = 'sms';
+
+    // Generar código QR con respaldo automático si falla el CDN
+    function generarCodigoQR() {
+      const qrContainer = document.getElementById('qrcode');
+      if (!qrContainer) return;
+      const urlWeb = 'https://escudo-fraude.github.io/EscudoFraude-App/';
+      qrContainer.innerHTML = '';
+
+      if (typeof QRCode !== 'undefined') {
+        try {
+          new QRCode(qrContainer, {
+            text: urlWeb,
+            width: 156,
+            height: 156,
+            colorDark: '#005A32',
+            colorLight: '#ffffff',
+            correctLevel: QRCode.CorrectLevel.M
+          });
+          return;
+        } catch (e) {}
+      }
+
+      // Respaldo visual garantizado
+      const img = document.createElement('img');
+      img.src = 'https://api.qrserver.com/v1/create-qr-code/?size=156x156&color=005A32&data=' + encodeURIComponent(urlWeb);
+      img.alt = 'Código QR EscudoFraude';
+      img.width = 156;
+      img.height = 156;
+      qrContainer.appendChild(img);
+    }
+
+    window.addEventListener('DOMContentLoaded', () => {
+      generarCodigoQR();
+      inicializarContadores();
+    });
+
+    // Textos legales (LSSI-CE, RGPD/LOPDGDD y Exención de Responsabilidad)
+    const TEXTOS_LEGALES = {
+      aviso: {
+        titulo: 'Aviso Legal y Condiciones de Uso (LSSI-CE)',
+        html: `
+          <p><strong>1. Naturaleza del proyecto:</strong> <strong>EscudoFraude</strong> es una iniciativa ciudadana gratuita, educativa y <strong>sin ánimo de lucro</strong> destinada a ayudar a los usuarios a identificar posibles intentos de fraude digital (<em>phishing</em>, <em>smishing</em> y enlaces maliciosos).</p>
+          <p><strong>2. Independencia institucional:</strong> Esta herramienta web y su aplicación móvil asociada para Android son un desarrollo independiente. <strong>No pertenecen, no representan ni están afiliadas</strong> a ningún organismo público, fuerza de seguridad ni entidad bancaria (como DGT, Agencia Tributaria, Correos, INCIBE, Policía Nacional o Guardia Civil), cuyas denominaciones se mencionan exclusivamente a efectos informativos y de comprobación de dominios legítimos.</p>
+          <p><strong>3. Propiedad intelectual y uso permitido:</strong> Se autoriza el uso libre y gratuito de esta herramienta web y de la aplicación Android por parte de particulares, centros educativos y asociaciones ciudadanas con fines preventivos y formativos, quedando prohibida su comercialización o redistribución modificada con fines lucrativos sin autorización expresa de su autor.</p>
+          <p><strong>4. Contacto:</strong> Para cualquier consulta, sugerencia o comunicación relacionada con el proyecto, puede utilizar la sección de incidencias del repositorio público del proyecto en GitHub (<code>Escudo-Fraude/EscudoFraude-App</code>).</p>
+        `
+      },
+      privacidad: {
+        titulo: 'Política de Privacidad y Protección de Datos (RGPD / LOPDGDD)',
+        html: `
+          <p><strong>1. Procesamiento 100 % local (Privacidad desde el diseño):</strong> De conformidad con el Reglamento (UE) 2016/679 (RGPD) y la Ley Orgánica 3/2018 (LOPDGDD), se informa de que <strong>EscudoFraude no recopila, almacena, transmite ni registra</strong> el contenido de los mensajes SMS, correos electrónicos, enlaces o capturas de pantalla que el usuario introduzca en el analizador.</p>
+          <p><strong>2. Sin cookies de seguimiento ni perfiles:</strong> Esta página web no utiliza cookies publicitarias, analíticas de terceros ni técnicas de rastreo comercial.</p>
+          <p><strong>3. Datos técnicos mínimos de conexión:</strong> Al alojarse en la infraestructura de <strong>GitHub Pages</strong> (GitHub, Inc.), la mera navegación web implica el tratamiento técnico puntual de la dirección IP del visitante por parte del proveedor de alojamiento para poder servir los archivos de la página y garantizar su seguridad. Asimismo, los contadores globales de visitas y descargas emplean exclusivamente incrementos numéricos anónimos sin asociarlos a personas identificables.</p>
+        `
+      },
+      exencion: {
+        titulo: 'Exención de Responsabilidad',
+        html: `
+          <p><strong>1. Carácter meramente orientativo:</strong> Los resultados, puntuaciones de riesgo e indicadores ofrecidos por el analizador web y la aplicación Android de <strong>EscudoFraude</strong> se basan en reglas heurísticas automatizadas y tienen carácter <strong>estrictamente informativo y preventivo</strong>.</p>
+          <p><strong>2. Ausencia de garantía absoluta:</strong> Dado que los ciberdelincuentes modifican continuamente sus técnicas y dominios, un resultado de <em>"Riesgo bajo"</em> no garantiza al 100 % que un mensaje sea legítimo, del mismo modo que un aviso preventivo puede producirse ante comunicaciones legítimas con redacción atípica. El usuario debe actuar siempre con prudencia y verificar cualquier solicitud directamente por los canales oficiales de la entidad correspondiente.</p>
+          <p><strong>3. Limitación de responsabilidad:</strong> El creador del proyecto no asume responsabilidad alguna por daños, pérdidas económicas o perjuicios derivados de las decisiones tomadas por los usuarios a partir del uso de la herramienta, ni por la disponibilidad continua del servicio alojado en plataformas de terceros.</p>
+          <p><strong>4. Actuación ante incidentes reales:</strong> Si sospecha haber sido víctima de una estafa o haber facilitado credenciales o datos bancarios, contacte de inmediato con su entidad financiera y con la Línea de Ayuda en Ciberseguridad de <strong>INCIBE (teléfono gratuito 017)</strong>.</p>
+        `
+      }
+    };
+
+    function abrirLegal(tipo) {
+      const info = TEXTOS_LEGALES[tipo];
+      const modal = document.getElementById('modal-legal');
+      if (!info || !modal) return;
+      document.getElementById('modal-legal-titulo').textContent = info.titulo;
+      document.getElementById('modal-legal-contenido').innerHTML = info.html;
+      modal.style.display = 'flex';
+      document.body.style.overflow = 'hidden';
+    }
+
+    function cerrarLegal() {
+      const modal = document.getElementById('modal-legal');
+      if (!modal) return;
+      modal.style.display = 'none';
+      document.body.style.overflow = '';
+    }
+
+    document.addEventListener('keydown', (e) => {
+      if (e.key === 'Escape') cerrarLegal();
+    });
+
+    // Contadores de Visitas y Descargas
+    async function inicializarContadores() {
+      const elVisitas = document.getElementById('contador-visitas');
+      const elDescargas = document.getElementById('contador-descargas');
+
+      let visitasLocal = parseInt(localStorage.getItem('ef_visitas') || '0', 10);
+      if (!sessionStorage.getItem('ef_visita_registrada')) {
+        visitasLocal += 1;
+        localStorage.setItem('ef_visitas', String(visitasLocal));
+        sessionStorage.setItem('ef_visita_registrada', '1');
+      }
+
+      try {
+        const res = await fetch('https://api.counterapi.dev/v1/escudo-fraude-app/visitas/up');
+        if (res.ok) {
+          const data = await res.json();
+          elVisitas.textContent = (data && typeof data.count === 'number')
+            ? data.count.toLocaleString('es-ES')
+            : visitasLocal.toLocaleString('es-ES');
+        } else {
+          elVisitas.textContent = visitasLocal.toLocaleString('es-ES');
+        }
+      } catch (e) {
+        elVisitas.textContent = visitasLocal.toLocaleString('es-ES');
+      }
+
+      let descargasLocal = parseInt(localStorage.getItem('ef_descargas') || '0', 10);
+      let descargasGitHub = 0;
+
+      try {
+        const ghRes = await fetch('https://api.github.com/repos/Escudo-Fraude/EscudoFraude-App/releases');
+        if (ghRes.ok) {
+          const releases = await ghRes.json();
+          if (Array.isArray(releases)) {
+            releases.forEach(rel => {
+              if (Array.isArray(rel.assets)) {
+                rel.assets.forEach(asset => {
+                  descargasGitHub += (asset.download_count || 0);
+                });
+              }
+            });
+          }
+        }
+      } catch (e) {}
+
+      try {
+        const cRes = await fetch('https://api.counterapi.dev/v1/escudo-fraude-app/descargas');
+        if (cRes.ok) {
+          const cData = await cRes.json();
+          const total = Math.max(descargasGitHub, (cData && typeof cData.count === 'number' ? cData.count : 0), descargasLocal);
+          elDescargas.textContent = total.toLocaleString('es-ES');
+        } else {
+          elDescargas.textContent = Math.max(descargasGitHub, descargasLocal).toLocaleString('es-ES');
+        }
+      } catch (e) {
+        elDescargas.textContent = Math.max(descargasGitHub, descargasLocal).toLocaleString('es-ES');
+      }
+    }
+
+    function registrarDescarga() {
+      const elDescargas = document.getElementById('contador-descargas');
+      let descargasLocal = parseInt(localStorage.getItem('ef_descargas') || '0', 10) + 1;
+      localStorage.setItem('ef_descargas', String(descargasLocal));
+
+      const actualTexto = elDescargas.textContent.replace(/\./g, '');
+      const actualNum = parseInt(actualTexto, 10);
+      if (!isNaN(actualNum)) {
+        elDescargas.textContent = (actualNum + 1).toLocaleString('es-ES');
+      } else {
+        elDescargas.textContent = descargasLocal.toLocaleString('es-ES');
+      }
+
+      fetch('https://api.counterapi.dev/v1/escudo-fraude-app/descargas/up').catch(() => {});
+    }
+
+    function cambiarModo(modo) {
+      modoActual = modo;
+      const tabSms = document.getElementById('tab-sms');
+      const tabEmail = document.getElementById('tab-email');
+      const camposEmail = document.getElementById('campos-email');
+      const labelTexto = document.getElementById('label-texto');
+      const inputTexto = document.getElementById('input-texto');
+
+      if (modo === 'email') {
+        tabEmail.className = 'tab-active py-3 px-4 rounded-xl border text-sm sm:text-base font-bold transition flex items-center justify-center gap-2';
+        tabSms.className = 'tab-inactive py-3 px-4 rounded-xl border text-sm sm:text-base font-bold transition flex items-center justify-center gap-2';
+        camposEmail.classList.remove('hidden');
+        labelTexto.textContent = 'Cuerpo del correo electrónico sospechoso';
+        inputTexto.placeholder = 'Pega aquí el texto completo del correo electrónico...';
+      } else {
+        tabSms.className = 'tab-active py-3 px-4 rounded-xl border text-sm sm:text-base font-bold transition flex items-center justify-center gap-2';
+        tabEmail.className = 'tab-inactive py-3 px-4 rounded-xl border text-sm sm:text-base font-bold transition flex items-center justify-center gap-2';
+        camposEmail.classList.add('hidden');
+        labelTexto.textContent = 'Pega aquí el mensaje o enlace sospechoso';
+        inputTexto.placeholder = 'Pega aquí el texto del SMS, mensaje de WhatsApp, enlace web o notificación...';
+      }
+      document.getElementById('panel-resultado').classList.add('hidden');
+    }
+
+    function cargarEjemplo(tipo) {
+      if (tipo === 'sms_estafa') {
+        cambiarModo('sms');
+        document.getElementById('input-texto').value = 'CORREOS: Su paquete #ES84920 no ha podido entregarse por direccion incompleta. Actualice sus datos y abone 1,99 EUR de tasas en las proximas 24h: https://bit.ly/correos-entrega-es';
+      } else if (tipo === 'email_estafa') {
+        cambiarModo('email');
+        document.getElementById('input-remitente').value = 'notificaciones@seguridad-santander-alerta.com';
+        document.getElementById('input-asunto').value = 'URGENTE: Acceso no autorizado detectado - Cuenta suspendida';
+        document.getElementById('input-texto').value = 'Estimado cliente, hemos detectado un inicio de sesion sospechoso. Por su seguridad su cuenta ha sido bloqueada temporalmente. Verifique su identidad y tarjeta en menos de 12 horas pulsando aqui: http://santander-verificacion-segura.xyz/login';
+      } else {
+        cambiarModo('sms');
+        document.getElementById('input-texto').value = 'Le recordamos su cita medica manana a las 10:30h en su Centro de Salud. Si no puede acudir, consulte la app oficial de su servicio de salud.';
+      }
+      analizarContenido();
+    }
+
+    function limpiarFormulario() {
+      document.getElementById('input-remitente').value = '';
+      document.getElementById('input-asunto').value = '';
+      document.getElementById('input-texto').value = '';
+      document.getElementById('panel-resultado').classList.add('hidden');
+    }
+
+    function analizarContenido() {
+      const texto = document.getElementById('input-texto').value.trim();
+      const remitente = document.getElementById('input-remitente').value.trim();
+      const asunto = document.getElementById('input-asunto').value.trim();
+
+      if (!texto && !asunto && !remitente) {
+        alert('Por favor, pega un mensaje, correo o enlace para analizar.');
+        return;
+      }
+
+      const completo = `${remitente} ${asunto} ${texto}`;
+      const lower = completo.toLowerCase();
+      let puntos = 0;
+      const motivos = [];
+
+      const urlRegex = /(https?:\/\/[^\s]+|www\.[^\s]+|[a-z0-9-]+\.(xyz|top|tk|ml|ga|cf|gq|info|club|online|site|icu|buzz|click|link|store|vip)[^\s]*)/gi;
+      const urls = completo.match(urlRegex) || [];
+
+      const dominiosOficiales = [
+        'dgt.gob.es', 'agenciatributaria.gob.es', 'sede.agenciatributaria.gob.es',
+        'seg-social.es', 'correos.es', 'policia.es', 'guardiacivil.es',
+        'incibe.es', 'bancosantander.es', 'bbva.es', 'caixabank.es',
+        'bankinter.com', 'ing.es', 'sabadell.com', 'unicajabanco.es', 'amazon.es'
+      ];
+
+      const acortadores = ['bit.ly', 'tinyurl.com', 't.co', 'goo.gl', 'ow.ly', 'is.gd', 'buff.ly', 'cutt.ly', 'rb.gy', 'shorturl.at'];
+      const tldsRiesgo = ['.xyz', '.top', '.tk', '.ml', '.ga', '.cf', '.gq', '.icu', '.buzz', '.click', '.site', '.online', '.club'];
+
+      if (urls.length > 0) {
+        urls.forEach(u => {
+          const uLower = u.toLowerCase();
+          if (uLower.startsWith('http://')) {
+            puntos += 20;
+            motivos.push(`Enlace sin cifrado seguro (<code>http://</code>): <strong>${u}</strong>.`);
+          }
+          if (acortadores.some(a => uLower.includes(a))) {
+            puntos += 35;
+            motivos.push(`Uso de enlace acortado (<strong>${u}</strong>) que oculta la dirección real de destino.`);
+          }
+          if (tldsRiesgo.some(t => uLower.includes(t))) {
+            puntos += 35;
+            motivos.push(`Extensión de dominio poco habitual o frecuentemente usada en fraudes (<strong>${u}</strong>).`);
+          }
+          if (/https?:\/\/\d{1,3}\.\d{1,3}\.\d{1,3}\.\d{1,3}/.test(uLower)) {
+            puntos += 45;
+            motivos.push(`El enlace apunta directamente a una dirección IP numérica en lugar de un dominio oficial.`);
+          }
+        });
+      }
+
+      const entidades = [
+        { nombre: 'DGT / Tráfico', palabras: ['dgt', 'direccion general de trafico', 'multa', 'sancion'], oficial: 'dgt.gob.es' },
+        { nombre: 'Agencia Tributaria / Hacienda', palabras: ['agencia tributaria', 'hacienda', 'aeat', 'devolucion de impuestos', 'reembolso fiscal'], oficial: 'agenciatributaria.gob.es' },
+        { nombre: 'Correos / Paquetería', palabras: ['correos', 'paquete', 'aduana', 'entrega fallida', 'seur', 'dhl', 'ups', 'fedex'], oficial: 'correos.es' },
+        { nombre: 'Entidad Bancaria', palabras: ['santander', 'bbva', 'caixabank', 'caixa', 'sabadell', 'bankinter', 'ing', 'unicaja', 'bizum', 'tarjeta bloqueada', 'cuenta suspendida'], oficial: 'la web o app oficial de tu banco' },
+        { nombre: 'Seguridad Social', palabras: ['seguridad social', 'tarjeta sanitaria', 'prestacion'], oficial: 'seg-social.es' },
+        { nombre: 'Policía / Guardia Civil', palabras: ['policia nacional', 'guardia civil', 'citacion judicial', 'europol', 'interpol'], oficial: 'policia.es / guardiacivil.es' }
+      ];
+
+      entidades.forEach(ent => {
+        const menciona = ent.palabras.some(p => lower.includes(p));
+        if (menciona && urls.length > 0) {
+          const tieneDominioOficial = urls.some(u => dominiosOficiales.some(dom => u.toLowerCase().includes(dom)));
+          if (!tieneDominioOficial) {
+            puntos += 40;
+            motivos.push(`Menciona a <strong>${ent.nombre}</strong> e incluye un enlace que <strong>no corresponde</strong> a su dominio oficial (<code>${ent.oficial}</code>).`);
+          }
+        }
+      });
+
+      if (modoActual === 'email' && remitente) {
+        const dominioRem = remitente.split('@')[1] || '';
+        const proveedoresGratuitos = ['gmail.com', 'hotmail.com', 'outlook.com', 'yahoo.com', 'yahoo.es'];
+        const mencionaMarca = entidades.some(ent => ent.palabras.some(p => lower.includes(p)));
+
+        if (mencionaMarca && proveedoresGratuitos.includes(dominioRem.toLowerCase())) {
+          puntos += 40;
+          motivos.push(`El correo dice ser de una entidad oficial o banco, pero se envía desde una cuenta gratuita (<code>@${dominioRem}</code>).`);
+        }
+        if (dominioRem && !dominiosOficiales.some(d => dominioRem.toLowerCase().endsWith(d)) && mencionaMarca) {
+          puntos += 30;
+          motivos.push(`El dominio del remitente (<code>${dominioRem}</code>) no coincide con los dominios oficiales españoles.`);
+        }
+      }
+
+      const patronesUrgencia = [
+        '24 horas', '24h', '12 horas', '48 horas', 'inmediato', 'urgente',
+        'evite el recargo', 'cuenta bloqueada', 'cuenta suspendida', 'acceso no autorizado',
+        'ultimo aviso', 'último aviso', 'embargo', 'multa pendiente', 'verifique su identidad'
+      ];
+      if (patronesUrgencia.some(p => lower.includes(p))) {
+        puntos += 20;
+        motivos.push('Lenguaje de <strong>urgencia o amenaza</strong> diseñado para que actúes rápido sin comprobar la fuente.');
+      }
+
+      const patronesDatos = [
+        'datos bancarios', 'numero de tarjeta', 'número de tarjeta', 'cvv', 'pin',
+        'clave de acceso', 'contrasena', 'contraseña', 'abone', 'pagar tasas', '1,99', '2,99'
+      ];
+      if (patronesDatos.some(p => lower.includes(p))) {
+        puntos += 25;
+        motivos.push('Solicita <strong>pagos de pequeñas cantidades, datos personales o credenciales</strong> bancarias.');
+      }
+
+      if ((lower.includes('hola mama') || lower.includes('hola mamá') || lower.includes('hola papa') || lower.includes('hola papá')) &&
+          (lower.includes('movil roto') || lower.includes('móvil roto') || lower.includes('numero nuevo') || lower.includes('número nuevo') || lower.includes('transferencia') || lower.includes('bizum'))) {
+        puntos += 55;
+        motivos.push('Patrón clásico de <strong>estafa del hijo en apuros</strong> (suplantación familiar pidiendo dinero desde un número nuevo).');
+      }
+
+      puntos = Math.min(puntos, 100);
+
+      const panel = document.getElementById('panel-resultado');
+      const icono = document.getElementById('res-icono');
+      const etiqueta = document.getElementById('res-etiqueta');
+      const titulo = document.getElementById('res-titulo');
+      const puntuacionEl = document.getElementById('res-puntuacion');
+      const resumen = document.getElementById('res-resumen');
+      const lista = document.getElementById('res-detalles');
+
+      panel.classList.remove('hidden', 'bg-rose-50', 'border-rose-300', 'bg-amber-50', 'border-amber-300', 'bg-emerald-50', 'border-emerald-300');
+      lista.innerHTML = '';
+
+      if (puntos >= 50) {
+        panel.classList.add('bg-rose-50', 'border-rose-300');
+        icono.className = 'w-12 h-12 rounded-xl bg-rose-600 text-white flex items-center justify-center text-2xl font-extrabold';
+        icono.textContent = '🚨';
+        etiqueta.className = 'text-xs font-extrabold uppercase tracking-wider text-rose-700';
+        etiqueta.textContent = 'ALERTA DE FRAUDE · RIESGO ALTO';
+        titulo.textContent = 'Muy probable intento de estafa (Phishing / Smishing)';
+        puntuacionEl.className = 'text-2xl font-extrabold text-rose-700';
+        resumen.textContent = 'No pulses ningún enlace ni respondas a este mensaje. Contiene señales claras de suplantación de identidad o enlace fraudulento.';
+      } else if (puntos >= 20) {
+        panel.classList.add('bg-amber-50', 'border-amber-300');
+        icono.className = 'w-12 h-12 rounded-xl bg-amber-500 text-white flex items-center justify-center text-2xl font-extrabold';
+        icono.textContent = '⚠️';
+        etiqueta.className = 'text-xs font-extrabold uppercase tracking-wider text-amber-800';
+        etiqueta.textContent = 'PRECAUCIÓN · RIESGO MEDIO';
+        titulo.textContent = 'Mensaje sospechoso: verifica antes de actuar';
+        puntuacionEl.className = 'text-2xl font-extrabold text-amber-800';
+        resumen.textContent = 'Se han detectado elementos habituales en campañas de engaño. Comprueba su veracidad llamando directamente al teléfono oficial de la empresa u organismo.';
+      } else {
+        panel.classList.add('bg-emerald-50', 'border-emerald-300');
+        icono.className = 'w-12 h-12 rounded-xl bg-emeraldbrand-800 text-white flex items-center justify-center text-2xl font-extrabold';
+        icono.textContent = '✅';
+        etiqueta.className = 'text-xs font-extrabold uppercase tracking-wider text-emeraldbrand-800';
+        etiqueta.textContent = 'SIN SEÑALES EVIDENTES · RIESGO BAJO';
+        titulo.textContent = 'No se detectan patrones habituales de estafa';
+        puntuacionEl.className = 'text-2xl font-extrabold text-emeraldbrand-800';
+        resumen.textContent = 'El texto analizado no presenta enlaces peligrosos ni técnicas conocidas de suplantación, aunque debes mantener siempre la prudencia.';
+      }
+
+      puntuacionEl.textContent = `${puntos} / 100`;
+
+      if (motivos.length === 0) {
+        motivos.push('No se han encontrado enlaces sospechosos, acortadores ocultos ni peticiones urgentes de dinero o claves.');
+      }
+
+      motivos.forEach(m => {
+        const li = document.createElement('li');
+        li.className = 'flex items-start gap-2 bg-white/75 p-2.5 rounded-lg border border-black/5';
+        li.innerHTML = `<span class="font-bold mt-0.5">${puntos >= 20 ? '•' : '✓'}</span><span>${m}</span>`;
+        lista.appendChild(li);
+      });
+
+      panel.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+    }
+  </script>
+</body>
+</html>
