@@ -72,7 +72,7 @@
         <a href="#analizador" class="hover:text-emeraldbrand-800 transition">Analizador Web</a>
         <a href="#descarga" class="hover:text-emeraldbrand-800 transition">App Android</a>
         <a href="#instalar" class="hover:text-emeraldbrand-800 transition">Cómo instalar</a>
-        <a href="https://github.com/Escudo-Fraude/EscudoFraude-App/issues" target="_blank" rel="noopener" class="hover:text-emeraldbrand-800 transition">Incidencias</a>
+        <button type="button" onclick="abrirIncidencias()" class="hover:text-emeraldbrand-800 transition cursor-pointer">Incidencias</button>
         <a href="#emergencia" class="text-rose-700 font-semibold hover:text-rose-800 transition">SOS 017</a>
       </nav>
 
@@ -99,15 +99,12 @@
             Usa nuestro analizador gratuito directamente en esta página web sin instalar nada, o descarga la aplicación oficial para Android con lectura de capturas de pantalla (OCR).
           </p>
 
-          <div class="pt-1 flex flex-col sm:flex-row gap-3 max-w-xl">
-            <a href="#analizador" class="flex-1 inline-flex items-center justify-center gap-3 bg-emeraldbrand-800 hover:bg-emeraldbrand-900 text-white font-bold text-base sm:text-lg px-8 py-4 rounded-xl shadow-md hover:shadow-lg transition">
+          <div class="pt-1">
+            <a href="#analizador" class="w-full max-w-xl inline-flex items-center justify-center gap-3 bg-emeraldbrand-800 hover:bg-emeraldbrand-900 text-white font-bold text-base sm:text-lg px-8 py-4 rounded-xl shadow-md hover:shadow-lg transition">
               <svg class="w-5 h-5 shrink-0" fill="none" stroke="currentColor" stroke-width="2.4" viewBox="0 0 24 24">
                 <path stroke-linecap="round" stroke-linejoin="round" d="M21 21l-4.35-4.35M17 11a6 6 0 11-12 0 6 6 0 0112 0z"/>
               </svg>
               <span>ANALIZAR UN MENSAJE O CORREO</span>
-            </a>
-            <a href="https://github.com/Escudo-Fraude/EscudoFraude-App/issues" target="_blank" rel="noopener" class="inline-flex items-center justify-center gap-2 bg-white hover:bg-slate-100 text-slate-800 font-bold text-sm sm:text-base px-6 py-4 rounded-xl border border-slate-300 shadow-xs transition shrink-0">
-              <span>Incidencias</span>
             </a>
           </div>
 
@@ -160,7 +157,7 @@
         <span class="text-xs font-bold uppercase tracking-wider text-emeraldbrand-800">Herramienta Web Gratuita</span>
         <h2 class="text-2xl sm:text-4xl font-extrabold text-slate-900">Analizador Anti-Estafas en Vivo</h2>
         <p class="text-sm sm:text-base text-slate-600">
-          Pega el contenido sospechoso. El análisis se realiza <strong>100 % en tu propio dispositivo</strong> sin enviar datos a ningún servidor.
+          Pega el contenido sospechoso o sube un archivo local. El análisis se realiza <strong>100 % en tu propio dispositivo</strong> sin enviar datos a ningún servidor.
         </p>
       </div>
 
@@ -175,6 +172,23 @@
         </div>
 
         <div class="p-5 sm:p-8 space-y-5">
+          <div class="bg-slate-50 rounded-xl border border-dashed border-slate-300 p-4 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+            <div class="space-y-0.5">
+              <label for="input-archivo-local" class="block text-xs font-extrabold uppercase tracking-wide text-slate-800">
+                📁 Cargar archivo local (mensaje o correo)
+              </label>
+              <p id="estado-archivo-local" class="text-xs text-slate-600">
+                Selecciona un archivo de texto o correo (.txt, .eml, .html, .csv, .log, .md) desde tu dispositivo.
+              </p>
+            </div>
+            <div class="flex items-center gap-2 shrink-0">
+              <input id="input-archivo-local" type="file" accept=".txt,.eml,.html,.htm,.csv,.log,.md,text/*" onchange="cargarArchivoLocal(event)" class="hidden">
+              <label for="input-archivo-local" class="cursor-pointer inline-flex items-center justify-center gap-2 bg-white hover:bg-emerald-50 text-emeraldbrand-800 font-bold text-xs sm:text-sm px-4 py-2.5 rounded-xl border border-emerald-300 shadow-2xs transition">
+                <span>Seleccionar archivo</span>
+              </label>
+            </div>
+          </div>
+
           <div id="campos-email" class="hidden grid sm:grid-cols-2 gap-4">
             <div>
               <label for="input-remitente" class="block text-xs font-bold uppercase tracking-wide text-slate-700 mb-1.5">Correo del remitente (opcional)</label>
@@ -340,8 +354,8 @@
 
   <section id="emergencia" class="py-12 bg-rose-50 border-t border-rose-200">
     <div class="max-w-5xl mx-auto px-4 sm:px-6">
-      <div class="bg-white rounded-2xl border-2 border-rose-200 p-6 sm:p-8 shadow-xs flex flex-col md:flex-row items-start md:items-center justify-between gap-6">
-        <div class="space-y-2 max-w-2xl">
+      <div class="bg-white rounded-2xl border-2 border-rose-200 p-6 sm:p-8 shadow-xs flex flex-col md:flex-row items-start md:items-stretch justify-between gap-6">
+        <div class="space-y-3 max-w-xl">
           <div class="inline-flex items-center gap-2 text-xs font-extrabold uppercase tracking-wider text-rose-700">
             <span>🚨 Ayuda Oficial Gratuita en España</span>
           </div>
@@ -349,23 +363,76 @@
             ¿Ya has pulsado un enlace o has dado tus datos bancarios?
           </h2>
           <p class="text-sm text-slate-700 leading-relaxed">
-            Actúa de inmediato: <strong>1)</strong> Llama al teléfono de emergencias de tu banco para bloquear tarjetas o transferencias. <strong>2)</strong> Contacta gratis y de forma confidencial con la <strong>Línea de Ayuda en Ciberseguridad de INCIBE (017)</strong> y denuncia ante Policía Nacional o Guardia Civil.
+            Actúa de inmediato: <strong>1)</strong> Llama al teléfono de emergencias de tu banco para bloquear tarjetas o transferencias. <strong>2)</strong> Contacta gratis y de forma confidencial con la <strong>Línea de Ayuda en Ciberseguridad de INCIBE (017)</strong> y denuncia ante Guardia Civil o Policía Nacional.
           </p>
+
+          <div class="pt-1 flex flex-wrap gap-2">
+            <a href="tel:017" class="inline-flex items-center justify-center gap-2 bg-rose-700 hover:bg-rose-800 text-white font-extrabold px-5 py-3 rounded-xl shadow-sm transition text-sm">
+              <span>📞 Llamar al 017 (INCIBE)</span>
+            </a>
+            <a href="https://www.incibe.es/ciudadania/ayuda" target="_blank" rel="noopener" class="inline-flex items-center justify-center gap-2 bg-slate-100 hover:bg-slate-200 text-slate-800 font-bold px-4 py-3 rounded-xl text-xs transition">
+              <span>Web oficial INCIBE Ciudadanía ↗</span>
+            </a>
+          </div>
         </div>
 
-        <div class="flex flex-col sm:flex-row md:flex-col gap-3 w-full md:w-auto shrink-0">
-          <a href="tel:017" class="inline-flex items-center justify-center gap-2 bg-rose-700 hover:bg-rose-800 text-white font-extrabold px-6 py-3.5 rounded-xl shadow-sm transition text-center">
-            <span>📞 Llamar al 017 (INCIBE)</span>
-          </a>
-          <a href="TU_URL_CNP" target="_blank" rel="noopener" class="inline-flex items-center justify-center gap-2 bg-slate-100 hover:bg-slate-200 text-slate-800 font-bold px-5 py-2.5 rounded-xl text-xs transition text-center">
-            <span>Policía Nacional (CNP) ↗</span>
-          </a>
-          <a href="TU_URL_GC" target="_blank" rel="noopener" class="inline-flex items-center justify-center gap-2 bg-slate-100 hover:bg-slate-200 text-slate-800 font-bold px-5 py-2.5 rounded-xl text-xs transition text-center">
-            <span>Guardia Civil (GC) ↗</span>
-          </a>
-          <a href="https://www.incibe.es/ciudadania/ayuda" target="_blank" rel="noopener" class="inline-flex items-center justify-center gap-2 bg-slate-100 hover:bg-slate-200 text-slate-800 font-bold px-5 py-2.5 rounded-xl text-xs transition text-center">
-            <span>Web oficial INCIBE Ciudadanía ↗</span>
-          </a>
+        <div class="w-full md:w-96 shrink-0 bg-slate-50 rounded-xl border border-slate-200 p-4 space-y-3">
+          <div class="grid grid-cols-2 gap-2">
+            <button id="pestana-gc" type="button" onclick="cambiarPestanaFuerzas('gc')" class="py-2 px-3 rounded-lg border text-xs font-extrabold bg-emeraldbrand-800 text-white border-emeraldbrand-800 transition">
+              2.º Guardia Civil (GC)
+            </button>
+            <button id="pestana-cnp" type="button" onclick="cambiarPestanaFuerzas('cnp')" class="py-2 px-3 rounded-lg border text-xs font-extrabold bg-white text-slate-700 border-slate-300 hover:bg-slate-100 transition">
+              3.º Policía Nacional (CNP)
+            </button>
+          </div>
+
+          <div id="contenido-gc" class="space-y-2">
+            <details class="bg-white rounded-lg border border-slate-200">
+              <summary class="cursor-pointer px-3 py-2.5 text-xs font-bold text-slate-800 select-none">
+                Cita previa denuncias GC
+              </summary>
+              <div class="px-3 pb-3 pt-1 border-t border-slate-100">
+                <a href="https://ssweb.seap.minhap.es/icpplus/citar?org=GCDEN" target="_blank" rel="noopener" class="block text-xs font-semibold text-emeraldbrand-800 hover:underline break-all">
+                  https://ssweb.seap.minhap.es/icpplus/citar?org=GCDEN ↗
+                </a>
+              </div>
+            </details>
+
+            <details class="bg-white rounded-lg border border-slate-200">
+              <summary class="cursor-pointer px-3 py-2.5 text-xs font-bold text-slate-800 select-none">
+                Sede electrónica denuncias GC
+              </summary>
+              <div class="px-3 pb-3 pt-1 border-t border-slate-100">
+                <a href="https://guardiacivil.sede.gob.es/categoria?idCat=100375" target="_blank" rel="noopener" class="block text-xs font-semibold text-emeraldbrand-800 hover:underline break-all">
+                  https://guardiacivil.sede.gob.es/categoria?idCat=100375 ↗
+                </a>
+              </div>
+            </details>
+          </div>
+
+          <div id="contenido-cnp" class="hidden space-y-2">
+            <details class="bg-white rounded-lg border border-slate-200">
+              <summary class="cursor-pointer px-3 py-2.5 text-xs font-bold text-slate-800 select-none">
+                Denuncias online CNP
+              </summary>
+              <div class="px-3 pb-3 pt-1 border-t border-slate-100">
+                <a href="https://denuncias.policia.es/" target="_blank" rel="noopener" class="block text-xs font-semibold text-emeraldbrand-800 hover:underline break-all">
+                  https://denuncias.policia.es/ ↗
+                </a>
+              </div>
+            </details>
+
+            <details class="bg-white rounded-lg border border-slate-200">
+              <summary class="cursor-pointer px-3 py-2.5 text-xs font-bold text-slate-800 select-none">
+                Información denuncias CNP
+              </summary>
+              <div class="px-3 pb-3 pt-1 border-t border-slate-100">
+                <a href="https://www.policia.es/_es/denuncias.php" target="_blank" rel="noopener" class="block text-xs font-semibold text-emeraldbrand-800 hover:underline break-all">
+                  https://www.policia.es/_es/denuncias.php ↗
+                </a>
+              </div>
+            </details>
+          </div>
         </div>
       </div>
     </div>
@@ -394,7 +461,7 @@
     <div class="max-w-6xl mx-auto px-4 sm:px-6 mt-6 pt-5 border-t border-slate-800 flex flex-col sm:flex-row items-center justify-between gap-3 text-xs text-slate-500">
       <p>Proyecto sin ánimo de lucro · Procesamiento 100 % local en tu dispositivo.</p>
       <div class="flex flex-wrap items-center justify-center gap-4">
-        <a href="https://github.com/Escudo-Fraude/EscudoFraude-App/issues" target="_blank" rel="noopener" class="text-slate-400 hover:text-white underline underline-offset-2 cursor-pointer transition">Incidencias</a>
+        <button type="button" onclick="abrirIncidencias()" class="text-slate-400 hover:text-white underline underline-offset-2 cursor-pointer transition">Incidencias</button>
         <span>·</span>
         <a href="#aviso-legal" onclick="abrirLegal('aviso'); return false;" class="text-slate-400 hover:text-white underline underline-offset-2 cursor-pointer transition">Aviso Legal</a>
         <span>·</span>
@@ -404,6 +471,44 @@
       </div>
     </div>
   </footer>
+
+  <!-- Modal de Incidencias (sin correo visible en HTML) -->
+  <div id="modal-incidencias" style="display: none;" class="fixed inset-0 z-50 items-center justify-center bg-slate-950/75 p-4" onclick="if(event.target === this) cerrarIncidencias()">
+    <div class="bg-white rounded-2xl border border-slate-200 max-w-lg w-full max-h-[90vh] flex flex-col shadow-2xl overflow-hidden">
+      <div class="flex items-center justify-between px-6 py-4 border-b border-slate-200 bg-slate-50">
+        <h3 class="text-lg font-extrabold text-slate-900">Reportar incidencia o sugerencia</h3>
+        <button type="button" onclick="cerrarIncidencias()" class="w-8 h-8 rounded-lg text-slate-500 hover:text-slate-900 hover:bg-slate-200 flex items-center justify-center font-bold transition" aria-label="Cerrar">✕</button>
+      </div>
+
+      <form id="form-incidencia" onsubmit="enviarIncidencia(event)" class="p-6 overflow-y-auto space-y-4 text-sm text-slate-700">
+        <div>
+          <label for="inc-tipo" class="block text-xs font-bold uppercase tracking-wide text-slate-700 mb-1">Tipo de aviso</label>
+          <select id="inc-tipo" class="w-full rounded-xl border border-slate-300 px-3.5 py-2.5 text-sm bg-white focus:outline-none focus:ring-2 focus:ring-emeraldbrand-800">
+            <option value="Error en el análisis (falso positivo o negativo)">Error en el análisis (falso positivo o negativo)</option>
+            <option value="Nueva estafa o patrón sospechoso">Nueva estafa o patrón sospechoso</option>
+            <option value="Fallo en la web o en la app Android">Fallo en la web o en la app Android</option>
+            <option value="Sugerencia de mejora">Sugerencia de mejora</option>
+          </select>
+        </div>
+
+        <div>
+          <label for="inc-detalle" class="block text-xs font-bold uppercase tracking-wide text-slate-700 mb-1">Descripción</label>
+          <textarea id="inc-detalle" rows="4" required placeholder="Explica qué ha ocurrido o qué quieres comunicar..." class="w-full rounded-xl border border-slate-300 p-3.5 text-sm focus:outline-none focus:ring-2 focus:ring-emeraldbrand-800"></textarea>
+        </div>
+
+        <p id="estado-incidencia" class="text-xs font-semibold text-emeraldbrand-800 hidden"></p>
+
+        <div class="flex flex-wrap items-center justify-end gap-2 pt-2">
+          <button type="button" onclick="copiarReporteIncidencia()" class="bg-slate-100 hover:bg-slate-200 text-slate-800 text-xs sm:text-sm font-bold px-4 py-2.5 rounded-xl transition">
+            Copiar reporte
+          </button>
+          <button type="submit" class="bg-emeraldbrand-800 hover:bg-emeraldbrand-900 text-white text-xs sm:text-sm font-bold px-5 py-2.5 rounded-xl transition">
+            Preparar envío por correo
+          </button>
+        </div>
+      </form>
+    </div>
+  </div>
 
   <div id="modal-legal" style="display: none;" class="fixed inset-0 z-50 items-center justify-center bg-slate-950/75 p-4" onclick="if(event.target === this) cerrarLegal()">
     <div class="bg-white rounded-2xl border border-slate-200 max-w-2xl w-full max-h-[85vh] flex flex-col shadow-2xl overflow-hidden">
@@ -422,6 +527,137 @@
 
   <script>
     let modoActual = 'sms';
+
+    function abrirIncidencias() {
+      const modal = document.getElementById('modal-incidencias');
+      const estado = document.getElementById('estado-incidencia');
+      if (estado) {
+        estado.classList.add('hidden');
+        estado.textContent = '';
+      }
+      if (!modal) return;
+      modal.style.display = 'flex';
+      document.body.style.overflow = 'hidden';
+    }
+
+    function cerrarIncidencias() {
+      const modal = document.getElementById('modal-incidencias');
+      if (!modal) return;
+      modal.style.display = 'none';
+      document.body.style.overflow = '';
+    }
+
+    function construirTextoIncidencia() {
+      const tipo = document.getElementById('inc-tipo').value;
+      const detalle = document.getElementById('inc-detalle').value.trim();
+      return `Tipo: ${tipo}\n\nDetalle:\n${detalle}`;
+    }
+
+    function copiarReporteIncidencia() {
+      const detalle = document.getElementById('inc-detalle').value.trim();
+      const estado = document.getElementById('estado-incidencia');
+      if (!detalle) {
+        alert('Escribe primero una breve descripción de la incidencia.');
+        return;
+      }
+      const texto = construirTextoIncidencia();
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(texto).then(() => {
+          estado.textContent = 'Reporte copiado al portapapeles.';
+          estado.classList.remove('hidden');
+        }).catch(() => {});
+      }
+    }
+
+    function enviarIncidencia(event) {
+      event.preventDefault();
+      const tipo = document.getElementById('inc-tipo').value;
+      const detalle = document.getElementById('inc-detalle').value.trim();
+      const estado = document.getElementById('estado-incidencia');
+
+      if (!detalle) {
+        alert('Por favor, describe la incidencia antes de continuar.');
+        return;
+      }
+
+      // Destino codificado en Base64 para no exponer el correo en texto plano dentro del código
+      const destinoCodificado = '';
+      const asunto = encodeURIComponent(`[EscudoFraude] ${tipo}`);
+      const cuerpo = encodeURIComponent(construirTextoIncidencia());
+
+      if (destinoCodificado) {
+        try {
+          const destino = atob(destinoCodificado);
+          window.location.href = `mailto:${destino}?subject=${asunto}&body=${cuerpo}`;
+          estado.textContent = 'Se ha abierto tu aplicación de correo con el mensaje preparado.';
+          estado.classList.remove('hidden');
+          return;
+        } catch (e) {}
+      }
+
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(construirTextoIncidencia()).catch(() => {});
+      }
+      estado.textContent = 'Reporte listo y copiado. Para envío automático directo a tu correo sin exponerlo, conecta este formulario con tu servicio de recepción.';
+      estado.classList.remove('hidden');
+    }
+
+    function cargarArchivoLocal(event) {
+      const file = event.target.files && event.target.files[0];
+      const estadoEl = document.getElementById('estado-archivo-local');
+      if (!file) return;
+
+      const reader = new FileReader();
+      reader.onload = function(e) {
+        const contenido = String(e.target.result || '');
+        const nombreLower = file.name.toLowerCase();
+
+        const fromMatch = contenido.match(/^from:\s*(.+)$/im);
+        const subjectMatch = contenido.match(/^subject:\s*(.+)$/im);
+        const esCorreo = nombreLower.endsWith('.eml') || Boolean(fromMatch || subjectMatch);
+
+        if (esCorreo) {
+          cambiarModo('email');
+          if (fromMatch && fromMatch[1]) {
+            const emailExtraido = fromMatch[1].match(/<([^>]+)>/) ? fromMatch[1].match(/<([^>]+)>/)[1] : fromMatch[1].trim();
+            document.getElementById('input-remitente').value = emailExtraido;
+          }
+          if (subjectMatch && subjectMatch[1]) {
+            document.getElementById('input-asunto').value = subjectMatch[1].trim();
+          }
+          const partes = contenido.split(/\r?\n\r?\n/);
+          const cuerpo = partes.length > 1 ? partes.slice(1).join('\n\n') : contenido;
+          document.getElementById('input-texto').value = cuerpo.trim();
+        } else {
+          document.getElementById('input-texto').value = contenido.trim();
+        }
+
+        if (estadoEl) {
+          estadoEl.textContent = `Archivo cargado en local: ${file.name}`;
+        }
+        analizarContenido();
+      };
+      reader.readAsText(file, 'UTF-8');
+    }
+
+    function cambiarPestanaFuerzas(pestana) {
+      const btnGc = document.getElementById('pestana-gc');
+      const btnCnp = document.getElementById('pestana-cnp');
+      const contGc = document.getElementById('contenido-gc');
+      const contCnp = document.getElementById('contenido-cnp');
+
+      if (pestana === 'cnp') {
+        btnCnp.className = 'py-2 px-3 rounded-lg border text-xs font-extrabold bg-emeraldbrand-800 text-white border-emeraldbrand-800 transition';
+        btnGc.className = 'py-2 px-3 rounded-lg border text-xs font-extrabold bg-white text-slate-700 border-slate-300 hover:bg-slate-100 transition';
+        contCnp.classList.remove('hidden');
+        contGc.classList.add('hidden');
+      } else {
+        btnGc.className = 'py-2 px-3 rounded-lg border text-xs font-extrabold bg-emeraldbrand-800 text-white border-emeraldbrand-800 transition';
+        btnCnp.className = 'py-2 px-3 rounded-lg border text-xs font-extrabold bg-white text-slate-700 border-slate-300 hover:bg-slate-100 transition';
+        contGc.classList.remove('hidden');
+        contCnp.classList.add('hidden');
+      }
+    }
 
     function generarCodigoQR() {
       const qrContainer = document.getElementById('qrcode');
@@ -463,13 +699,13 @@
           <p><strong>1. Naturaleza del proyecto:</strong> <strong>EscudoFraude</strong> es una iniciativa ciudadana gratuita, educativa y <strong>sin ánimo de lucro</strong> destinada a ayudar a los usuarios a identificar posibles intentos de fraude digital (<em>phishing</em>, <em>smishing</em> y enlaces maliciosos).</p>
           <p><strong>2. Independencia institucional:</strong> Esta herramienta web y su aplicación móvil asociada para Android son un desarrollo independiente. <strong>No pertenecen, no representan ni están afiliadas</strong> a ningún organismo público, fuerza de seguridad ni entidad bancaria (como DGT, Agencia Tributaria, Correos, INCIBE, Policía Nacional o Guardia Civil), cuyas denominaciones se mencionan exclusivamente a efectos informativos y de comprobación de dominios legítimos.</p>
           <p><strong>3. Propiedad intelectual y uso permitido:</strong> Se autoriza el uso libre y gratuito de esta herramienta web y de la aplicación Android por parte de particulares, centros educativos y asociaciones ciudadanas con fines preventivos y formativos, quedando prohibida su comercialización o redistribución modificada con fines lucrativos sin autorización expresa de su autor.</p>
-          <p><strong>4. Contacto:</strong> Para cualquier consulta, sugerencia o comunicación relacionada con el proyecto, puede utilizar la sección de incidencias del repositorio público del proyecto en GitHub (<code>Escudo-Fraude/EscudoFraude-App</code>).</p>
+          <p><strong>4. Contacto:</strong> Para cualquier consulta, sugerencia o comunicación relacionada con el proyecto, puede utilizar el apartado de incidencias disponible en la página.</p>
         `
       },
       privacidad: {
         titulo: 'Política de Privacidad y Protección de Datos (RGPD / LOPDGDD)',
         html: `
-          <p><strong>1. Procesamiento 100 % local (Privacidad desde el diseño):</strong> De conformidad con el Reglamento (UE) 2016/679 (RGPD) y la Ley Orgánica 3/2018 (LOPDGDD), se informa de que <strong>EscudoFraude no recopila, almacena, transmite ni registra</strong> el contenido de los mensajes SMS, correos electrónicos, enlaces o capturas de pantalla que el usuario introduzca en el analizador.</p>
+          <p><strong>1. Procesamiento 100 % local (Privacidad desde el diseño):</strong> De conformidad con el Reglamento (UE) 2016/679 (RGPD) y la Ley Orgánica 3/2018 (LOPDGDD), se informa de que <strong>EscudoFraude no recopila, almacena, transmite ni registra</strong> el contenido de los mensajes SMS, correos electrónicos, enlaces o capturas de pantalla que el usuario introduzca en el analizador o cargue desde un archivo local.</p>
           <p><strong>2. Sin cookies de seguimiento ni perfiles:</strong> Esta página web no utiliza cookies publicitarias, analíticas de terceros ni técnicas de rastreo comercial.</p>
           <p><strong>3. Datos técnicos mínimos de conexión:</strong> Al alojarse en la infraestructura de <strong>GitHub Pages</strong> (GitHub, Inc.), la mera navegación web implica el tratamiento técnico puntual de la dirección IP del visitante por parte del proveedor de alojamiento para poder servir los archivos de la página y garantizar su seguridad. Asimismo, los contadores globales de visitas y descargas emplean exclusivamente incrementos numéricos anónimos sin asociarlos a personas identificables.</p>
         `
@@ -503,7 +739,10 @@
     }
 
     document.addEventListener('keydown', (e) => {
-      if (e.key === 'Escape') cerrarLegal();
+      if (e.key === 'Escape') {
+        cerrarLegal();
+        cerrarIncidencias();
+      }
     });
 
     async function inicializarContadores() {
@@ -624,6 +863,10 @@
       document.getElementById('input-remitente').value = '';
       document.getElementById('input-asunto').value = '';
       document.getElementById('input-texto').value = '';
+      const fileInput = document.getElementById('input-archivo-local');
+      if (fileInput) fileInput.value = '';
+      const estadoArchivo = document.getElementById('estado-archivo-local');
+      if (estadoArchivo) estadoArchivo.textContent = 'Selecciona un archivo de texto o correo (.txt, .eml, .html, .csv, .log, .md) desde tu dispositivo.';
       document.getElementById('panel-resultado').classList.add('hidden');
     }
 
@@ -633,7 +876,7 @@
       const asunto = document.getElementById('input-asunto').value.trim();
 
       if (!texto && !asunto && !remitente) {
-        alert('Por favor, pega un mensaje, correo o enlace para analizar.');
+        alert('Por favor, pega un mensaje, correo o enlace o sube un archivo para analizar.');
         return;
       }
 
