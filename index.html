@@ -5,12 +5,10 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>EscudoFraude · Analizador Anti-Estafas Web y App Android</title>
   <meta name="description" content="Analiza gratis correos electrónicos fraudulentos, SMS, WhatsApp y enlaces sospechosos directamente desde tu navegador o descarga la app para Android.">
-  <!-- Tailwind CSS y fuente Inter -->
   <script src="https://cdn.tailwindcss.com"></script>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
-  <!-- Librería QR fiable -->
   <script src="https://cdn.jsdelivr.net/npm/qrcodejs@1.0.0/qrcode.min.js"></script>
   <script>
     tailwind.config = {
@@ -55,7 +53,6 @@
 </head>
 <body class="bg-slate-50 antialiased selection:bg-emerald-200 selection:text-emerald-950">
 
-  <!-- Barra de navegación superior -->
   <header class="sticky top-0 z-40 bg-white/95 backdrop-blur border-b border-slate-200">
     <div class="max-w-6xl mx-auto px-4 sm:px-6 h-16 flex items-center justify-between">
       <a href="#" class="flex items-center gap-2.5 group">
@@ -84,7 +81,6 @@
     </div>
   </header>
 
-  <!-- Hero Section -->
   <section class="relative overflow-hidden bg-gradient-to-b from-emerald-50/80 via-white to-slate-50 pt-10 pb-14 sm:pt-16 sm:pb-20 border-b border-slate-200/80">
     <div class="max-w-6xl mx-auto px-4 sm:px-6">
       <div class="grid lg:grid-cols-12 gap-10 items-center">
@@ -102,7 +98,6 @@
             Usa nuestro analizador gratuito directamente en esta página web sin instalar nada, o descarga la aplicación oficial para Android con lectura de capturas de pantalla (OCR).
           </p>
 
-          <!-- Botón principal único alargado -->
           <div class="pt-1">
             <a href="#analizador" class="w-full max-w-xl inline-flex items-center justify-center gap-3 bg-emeraldbrand-800 hover:bg-emeraldbrand-900 text-white font-bold text-base sm:text-lg px-8 py-4 rounded-xl shadow-md hover:shadow-lg transition">
               <svg class="w-5 h-5 shrink-0" fill="none" stroke="currentColor" stroke-width="2.4" viewBox="0 0 24 24">
@@ -122,14 +117,11 @@
           </div>
         </div>
 
-        <!-- Tarjeta visual derecha -->
         <div class="lg:col-span-5">
           <div class="bg-white rounded-2xl border border-slate-200 shadow-lg p-6 space-y-5">
             <div class="flex items-center justify-between border-b border-slate-100 pb-4">
               <div class="flex items-center gap-3">
-                <div class="w-10 h-10 rounded-xl bg-rose-100 text-rose-700 flex items-center justify-center font-bold">
-                  !
-                </div>
+                <div class="w-10 h-10 rounded-xl bg-rose-100 text-rose-700 flex items-center justify-center font-bold">!</div>
                 <div>
                   <p class="text-xs font-bold uppercase tracking-wider text-rose-700">Ejemplo de detección</p>
                   <p class="text-sm font-bold text-slate-900">Falso aviso de paquete / multa</p>
@@ -158,7 +150,6 @@
     </div>
   </section>
 
-  <!-- SECCIÓN PRINCIPAL: ANALIZADOR WEB INTERACTIVO -->
   <section id="analizador" class="py-14 sm:py-20">
     <div class="max-w-4xl mx-auto px-4 sm:px-6">
       <div class="text-center max-w-2xl mx-auto mb-8 space-y-2">
@@ -170,7 +161,6 @@
       </div>
 
       <div class="bg-white rounded-2xl border border-slate-200 shadow-md overflow-hidden">
-        <!-- Pestañas de modo -->
         <div class="grid grid-cols-2 border-b border-slate-200 bg-slate-50 p-2 gap-2">
           <button id="tab-sms" type="button" onclick="cambiarModo('sms')" class="tab-active py-3 px-4 rounded-xl border text-sm sm:text-base font-bold transition flex items-center justify-center gap-2">
             <span>💬 SMS, WhatsApp o Enlace</span>
@@ -181,7 +171,6 @@
         </div>
 
         <div class="p-5 sm:p-8 space-y-5">
-          <!-- Campos extra solo visibles en modo Correo -->
           <div id="campos-email" class="hidden grid sm:grid-cols-2 gap-4">
             <div>
               <label for="input-remitente" class="block text-xs font-bold uppercase tracking-wide text-slate-700 mb-1.5">Correo del remitente (opcional)</label>
@@ -193,7 +182,6 @@
             </div>
           </div>
 
-          <!-- Área de texto principal -->
           <div>
             <div class="flex flex-wrap items-center justify-between gap-2 mb-1.5">
               <label id="label-texto" for="input-texto" class="block text-xs font-bold uppercase tracking-wide text-slate-700">Pega aquí el mensaje o enlace sospechoso</label>
@@ -206,7 +194,6 @@
             <textarea id="input-texto" rows="5" placeholder="Pega aquí el texto del SMS, mensaje de WhatsApp, enlace web o cuerpo del correo electrónico..." class="w-full rounded-xl border border-slate-300 p-4 text-sm sm:text-base focus:outline-none focus:ring-2 focus:ring-emeraldbrand-800 focus:border-emeraldbrand-800"></textarea>
           </div>
 
-          <!-- Botones de acción -->
           <div class="flex flex-col sm:flex-row gap-3">
             <button type="button" onclick="analizarContenido()" class="flex-1 bg-emeraldbrand-800 hover:bg-emeraldbrand-900 text-white font-bold py-3.5 px-6 rounded-xl shadow-sm transition text-base">
               🔍 Analizar ahora
@@ -216,7 +203,6 @@
             </button>
           </div>
 
-          <!-- Panel de Resultados -->
           <div id="panel-resultado" class="hidden rounded-2xl border-2 p-5 sm:p-6 space-y-4 transition-all">
             <div class="flex flex-wrap items-center justify-between gap-3 border-b border-black/10 pb-4">
               <div class="flex items-center gap-3">
@@ -248,7 +234,6 @@
     </div>
   </section>
 
-  <!-- SECCIÓN DESCARGA APP ANDROID Y CUADRO CÓDIGO QR -->
   <section id="descarga" class="py-14 sm:py-20 bg-white border-y border-slate-200">
     <div class="max-w-6xl mx-auto px-4 sm:px-6">
       <div class="grid lg:grid-cols-12 gap-10 items-center">
@@ -293,7 +278,6 @@
           </div>
         </div>
 
-        <!-- Cuadro del Código QR -->
         <div class="lg:col-span-5">
           <div class="bg-slate-50 rounded-2xl border border-slate-200 p-6 sm:p-8 text-center space-y-4 shadow-sm">
             <h3 class="text-lg font-extrabold text-slate-900">¿Estás viendo esto desde un ordenador?</h3>
@@ -312,7 +296,6 @@
     </div>
   </section>
 
-  <!-- GUÍA PASO A PASO DE INSTALACIÓN -->
   <section id="instalar" class="py-14 sm:py-20">
     <div class="max-w-5xl mx-auto px-4 sm:px-6">
       <div class="text-center max-w-2xl mx-auto mb-10 space-y-2">
@@ -351,7 +334,6 @@
     </div>
   </section>
 
-  <!-- BANNER DE EMERGENCIA SOS 017 -->
   <section id="emergencia" class="py-12 bg-rose-50 border-t border-rose-200">
     <div class="max-w-5xl mx-auto px-4 sm:px-6">
       <div class="bg-white rounded-2xl border-2 border-rose-200 p-6 sm:p-8 shadow-xs flex flex-col md:flex-row items-start md:items-center justify-between gap-6">
@@ -379,7 +361,6 @@
     </div>
   </section>
 
-  <!-- Footer -->
   <footer class="bg-slate-900 text-slate-400 py-10 text-sm">
     <div class="max-w-6xl mx-auto px-4 sm:px-6 flex flex-col sm:flex-row items-center justify-between gap-4">
       <div class="flex items-center gap-2 text-white font-bold">
@@ -387,7 +368,6 @@
         <span class="text-slate-500 font-normal">· Iniciativa ciudadana gratuita de prevención del fraude</span>
       </div>
 
-      <!-- Contadores de Visitas y Descargas en el pie de página -->
       <div class="flex flex-wrap items-center justify-center gap-4 text-xs sm:text-sm">
         <div class="inline-flex items-center gap-2 px-3 py-1.5 rounded-lg bg-slate-800 border border-slate-700 text-slate-200">
           <span class="w-2 h-2 rounded-full bg-emerald-400"></span>
@@ -401,7 +381,6 @@
       </div>
     </div>
 
-    <!-- Accesos Legales (LSSI-CE / RGPD / Exención de Responsabilidad) -->
     <div class="max-w-6xl mx-auto px-4 sm:px-6 mt-6 pt-5 border-t border-slate-800 flex flex-col sm:flex-row items-center justify-between gap-3 text-xs text-slate-500">
       <p>Proyecto sin ánimo de lucro · Procesamiento 100 % local en tu dispositivo.</p>
       <div class="flex flex-wrap items-center justify-center gap-4">
@@ -414,14 +393,11 @@
     </div>
   </footer>
 
-  <!-- Modal Legal -->
   <div id="modal-legal" style="display: none;" class="fixed inset-0 z-50 items-center justify-center bg-slate-950/75 p-4" onclick="if(event.target === this) cerrarLegal()">
     <div class="bg-white rounded-2xl border border-slate-200 max-w-2xl w-full max-h-[85vh] flex flex-col shadow-2xl overflow-hidden">
       <div class="flex items-center justify-between px-6 py-4 border-b border-slate-200 bg-slate-50">
         <h3 id="modal-legal-titulo" class="text-lg font-extrabold text-slate-900">Información Legal</h3>
-        <button type="button" onclick="cerrarLegal()" class="w-8 h-8 rounded-lg text-slate-500 hover:text-slate-900 hover:bg-slate-200 flex items-center justify-center font-bold transition" aria-label="Cerrar">
-          ✕
-        </button>
+        <button type="button" onclick="cerrarLegal()" class="w-8 h-8 rounded-lg text-slate-500 hover:text-slate-900 hover:bg-slate-200 flex items-center justify-center font-bold transition" aria-label="Cerrar">✕</button>
       </div>
       <div id="modal-legal-contenido" class="p-6 overflow-y-auto space-y-4 text-sm text-slate-700 leading-relaxed"></div>
       <div class="px-6 py-3.5 border-t border-slate-200 bg-slate-50 flex justify-end">
@@ -432,11 +408,9 @@
     </div>
   </div>
 
-  <!-- LÓGICA DE ANALIZADOR WEB, QR, CONTADORES Y MODAL LEGAL -->
   <script>
     let modoActual = 'sms';
 
-    // Generar código QR con respaldo automático si falla el CDN
     function generarCodigoQR() {
       const qrContainer = document.getElementById('qrcode');
       if (!qrContainer) return;
@@ -457,7 +431,6 @@
         } catch (e) {}
       }
 
-      // Respaldo visual garantizado
       const img = document.createElement('img');
       img.src = 'https://api.qrserver.com/v1/create-qr-code/?size=156x156&color=005A32&data=' + encodeURIComponent(urlWeb);
       img.alt = 'Código QR EscudoFraude';
@@ -471,7 +444,6 @@
       inicializarContadores();
     });
 
-    // Textos legales (LSSI-CE, RGPD/LOPDGDD y Exención de Responsabilidad)
     const TEXTOS_LEGALES = {
       aviso: {
         titulo: 'Aviso Legal y Condiciones de Uso (LSSI-CE)',
@@ -522,7 +494,6 @@
       if (e.key === 'Escape') cerrarLegal();
     });
 
-    // Contadores de Visitas y Descargas
     async function inicializarContadores() {
       const elVisitas = document.getElementById('contador-visitas');
       const elDescargas = document.getElementById('contador-descargas');
