@@ -3,21 +3,30 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>EscudoFraude · Analizador Anti-Fraude Online y Descarga Android</title>
-  <meta name="description" content="Analiza correos electrónicos fraudulentos, SMS, WhatsApp y enlaces sospechosos directamente en tu navegador, o descarga la app gratuita para Android. 100% privado y sin servidores.">
-  <!-- Carga de Tailwind CSS y fuente Inter -->
+  <title>EscudoFraude · Analizador Anti-Fraude Online y App Android</title>
+  <meta name="description" content="Analiza gratis correos electrónicos fraudulentos, SMS, WhatsApp y enlaces sospechosos directamente en tu navegador, o descarga la app oficial EscudoFraude para Android.">
+  <!-- Carga de Tailwind CSS -->
   <script src="https://cdn.tailwindcss.com"></script>
+  <!-- Fuente Inter -->
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
-  <!-- Librería ligera para generar código QR -->
+  <!-- Librería ligera para generación dinámica de código QR -->
   <script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
   <script>
     tailwind.config = {
       theme: {
         extend: {
           fontFamily: {
-            sans: ['Inter', 'sans-serif'],
+            sans: ['Inter', 'system-ui', 'sans-serif'],
+          },
+          colors: {
+            escudo: {
+              DEFAULT: '#005A32',
+              dark: '#004224',
+              light: '#E8F5E9',
+              soft: '#F4F8F6'
+            }
           }
         }
       }
@@ -27,165 +36,157 @@
 <body class="bg-[#F4F8F6] text-slate-900 font-sans antialiased selection:bg-[#005A32] selection:text-white">
 
   <!-- ========================================================= -->
-  <!-- BARRA DE NAVEGACIÓN SUPERIOR                              -->
+  <!-- 1. BARRA DE NAVEGACIÓN SUPERIOR                           -->
   <!-- ========================================================= -->
   <header class="sticky top-0 z-50 bg-white/95 backdrop-blur-md border-b border-slate-200/80 shadow-xs">
-    <div class="max-w-6xl mx-auto px-4 sm:px-6 h-16 sm:h-20 flex items-center justify-between gap-4">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6 h-18 py-3 flex items-center justify-between gap-4">
       <!-- Logotipo y marca -->
       <a href="#" class="flex items-center gap-3 group">
-        <div class="w-10 h-10 sm:w-11 sm:h-11 rounded-2xl bg-[#005A32] flex items-center justify-center text-white shadow-sm group-hover:bg-[#004224] transition">
-          <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="2.3" viewBox="0 0 24 24">
+        <div class="w-10 h-10 rounded-xl bg-[#005A32] flex items-center justify-center text-white shadow-sm group-hover:bg-[#004224] transition">
+          <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24" aria-hidden="true">
             <path stroke-linecap="round" stroke-linejoin="round" d="M9 12.75L11.25 15 15 9.75m-3-7.036A11.959 11.959 0 013.598 6 11.99 11.99 0 003 9.749c0 5.592 3.824 10.29 9 11.623 5.176-1.332 9-6.03 9-11.622 0-1.31-.21-2.571-.598-3.751h-.152c-3.196 0-6.1-1.248-8.25-3.285z" />
           </svg>
         </div>
         <div>
-          <span class="block text-lg sm:text-xl font-extrabold text-slate-900 tracking-tight leading-none">EscudoFraude</span>
-          <span class="block text-xs font-semibold text-[#005A32] mt-0.5">Protección Ciudadana Digital</span>
+          <span class="block text-xl font-extrabold tracking-tight text-slate-900 leading-none">EscudoFraude</span>
+          <span class="block text-[11px] font-semibold text-[#005A32] uppercase tracking-wider mt-0.5">Protección Ciudadana</span>
         </div>
       </a>
 
-      <!-- Enlaces rápidos en escritorio -->
-      <nav class="hidden md:flex items-center gap-7 text-base font-semibold text-slate-700">
-        <a href="#analizador-online" class="text-[#005A32] font-bold hover:text-[#004224] transition">Analizador Online</a>
-        <a href="#como-funciona" class="hover:text-[#005A32] transition">Cómo funciona</a>
-        <a href="#instalacion" class="hover:text-[#005A32] transition">Instalar Android</a>
-        <a href="#ayuda-sos" class="hover:text-[#C62828] transition">Ayuda SOS 017</a>
+      <!-- Enlaces internos de navegación -->
+      <nav class="hidden md:flex items-center gap-7 text-sm font-bold text-slate-700" aria-label="Navegación principal">
+        <a href="#analizador" class="text-[#005A32] hover:text-[#004224] transition">Analizador Online</a>
+        <a href="#funciones" class="hover:text-[#005A32] transition">Funciones App</a>
+        <a href="#descarga" class="hover:text-[#005A32] transition">Descargar Android</a>
+        <a href="#sos" class="text-[#C62828] hover:text-red-800 transition">Ayuda SOS 017</a>
       </nav>
 
-      <!-- Botón rápido de descarga -->
+      <!-- Botón de descarga directa en cabecera -->
       <a href="https://github.com/Escudo-Fraude/EscudoFraude-App/releases/latest/download/app-release.apk"
          onclick="registrarDescargaApk()"
-         class="inline-flex items-center gap-2 bg-[#005A32] hover:bg-[#004224] text-white font-bold text-sm sm:text-base px-4 sm:px-5 py-2.5 sm:py-3 rounded-xl shadow-sm transition active:scale-[0.98]">
-        <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+         class="inline-flex items-center gap-2 bg-[#005A32] hover:bg-[#004224] text-white font-bold text-sm px-4 py-2.5 rounded-xl shadow-sm transition active:scale-[0.98]">
+        <svg class="w-4 h-4 shrink-0" fill="none" stroke="currentColor" stroke-width="2.4" viewBox="0 0 24 24" aria-hidden="true">
           <path stroke-linecap="round" stroke-linejoin="round" d="M3 16.5v2.25A2.25 2.25 0 005.25 21h13.5A2.25 2.25 0 0021 18.75V16.5M16.5 12L12 16.5m0 0L7.5 12m4.5 4.5V3" />
         </svg>
-        <span>Descargar APK</span>
+        <span>Descargar App</span>
       </a>
     </div>
   </header>
 
   <!-- ========================================================= -->
-  <!-- SECCIÓN HERO + TARJETA QR DE DESCARGA                     -->
+  <!-- 2. SECCIÓN HERO SUPERIOR (BOTÓN ÚNICO ALARGADO)           -->
   <!-- ========================================================= -->
-  <section class="pt-8 pb-12 sm:pt-14 sm:pb-16">
+  <section class="pt-10 pb-12 sm:pt-16 sm:pb-16">
     <div class="max-w-6xl mx-auto px-4 sm:px-6">
-      <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 items-center">
+      <div class="max-w-3xl space-y-6">
+        <div class="inline-flex flex-wrap items-center gap-2 bg-[#E8F5E9] border border-[#005A32]/25 text-[#005A32] px-4 py-1.5 rounded-full text-sm font-bold">
+          <span>🛡️ Herramienta ciudadana gratuita</span>
+          <span class="text-[#005A32]/40">•</span>
+          <span>100% análisis local sin servidores</span>
+        </div>
 
-        <!-- Columna izquierda: Mensaje y botón principal único alargado -->
-        <div class="lg:col-span-7 space-y-6">
-          <div class="inline-flex flex-wrap items-center gap-2 bg-[#E8F5E9] border border-[#005A32]/25 text-[#005A32] px-4 py-1.5 rounded-full text-sm font-bold">
-            <span>🛡️ 100% Privado y Gratuito</span>
-            <span class="text-[#005A32]/40">•</span>
-            <span>Sin servidores ni registros</span>
-          </div>
+        <h1 class="text-3xl sm:text-5xl font-extrabold text-slate-900 leading-[1.15] tracking-tight">
+          Detecta <span class="text-[#005A32]">estafas en correos, SMS y enlaces</span> antes de hacer clic
+        </h1>
 
-          <h1 class="text-3xl sm:text-5xl font-extrabold text-slate-900 leading-[1.15] tracking-tight">
-            Detecta <span class="text-[#005A32]">estafas digitales</span> antes de hacer clic o enviar dinero
-          </h1>
+        <p class="text-lg text-slate-700 leading-relaxed">
+          Comprueba al instante si un correo electrónico, mensaje de WhatsApp o enlace web es un intento de suplantación (phishing, smishing o Bizum inverso), o instala nuestra aplicación gratuita para Android con lectura de capturas de pantalla (OCR).
+        </p>
 
-          <p class="text-lg text-slate-700 leading-relaxed">
-            Comprueba al instante si un correo electrónico, SMS, mensaje de WhatsApp o enlace web es un intento de suplantación, o descarga nuestra app gratuita para Android con lectura de capturas de pantalla (OCR).
+        <!-- Botón verde principal único y alargado -->
+        <div class="pt-1 max-w-xl">
+          <a href="#analizador"
+             class="w-full inline-flex items-center justify-center gap-3 bg-[#005A32] hover:bg-[#004224] text-white font-extrabold text-base sm:text-lg px-8 py-4 rounded-2xl shadow-lg shadow-[#005A32]/25 transition active:scale-[0.99]">
+            <svg class="w-6 h-6 shrink-0" fill="none" stroke="currentColor" stroke-width="2.4" viewBox="0 0 24 24" aria-hidden="true">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M21 21l-5.197-5.197m0 0A7.5 7.5 0 105.196 5.196a7.5 7.5 0 0010.607 10.607z" />
+            </svg>
+            <span>ANALIZAR UN MENSAJE O CORREO</span>
+          </a>
+        </div>
+
+        <!-- Garantía de privacidad sin enlace inferior a GitHub Releases -->
+        <div class="pt-1">
+          <p class="text-sm font-semibold text-[#005A32]">
+            ✓ Privacidad total: nada sale de tu navegador
           </p>
-
-          <!-- Botón verde único alargado (sin botón blanco secundario) -->
-          <div class="pt-1 max-w-xl">
-            <a href="#analizador-online"
-               class="w-full inline-flex items-center justify-center gap-3 bg-[#005A32] hover:bg-[#004224] text-white font-extrabold text-base sm:text-lg px-8 py-4 rounded-2xl shadow-lg shadow-[#005A32]/25 transition active:scale-[0.99]">
-              <svg class="w-6 h-6 shrink-0" fill="none" stroke="currentColor" stroke-width="2.4" viewBox="0 0 24 24">
-                <path stroke-linecap="round" stroke-linejoin="round" d="M21 21l-5.197-5.197m0 0A7.5 7.5 0 105.196 5.196a7.5 7.5 0 0010.607 10.607z" />
-              </svg>
-              <span>ANALIZAR UN MENSAJE O CORREO</span>
-            </a>
-          </div>
-
-          <!-- Línea única de privacidad (sin enlace a GitHub Releases) -->
-          <div class="flex flex-wrap items-center gap-3 text-sm text-slate-600 pt-1">
-            <span class="font-semibold text-[#005A32]">✓ Privacidad total: nada sale de tu navegador</span>
-          </div>
         </div>
-
-        <!-- Columna derecha: Tarjeta QR y descarga directa -->
-        <div class="lg:col-span-5">
-          <div class="bg-white border-2 border-[#005A32]/20 rounded-3xl p-6 sm:p-7 shadow-lg text-center max-w-md mx-auto">
-            <span class="inline-block bg-[#E8F5E9] text-[#005A32] font-bold text-xs uppercase tracking-wider px-3 py-1 rounded-full mb-2">
-              App Móvil Android
-            </span>
-            <h2 class="text-xl font-extrabold text-slate-900 mb-1">
-              Escanea el QR para abrir o descargar
-            </h2>
-            <p class="text-sm text-slate-600 mb-4">
-              Incluye análisis de capturas de pantalla (OCR) y compartir directo desde WhatsApp.
-            </p>
-
-            <div class="inline-flex items-center justify-center p-3.5 bg-white border-2 border-slate-200 rounded-2xl shadow-inner mb-4">
-              <div id="qrcode-container" class="w-[180px] h-[180px] flex items-center justify-center"></div>
-            </div>
-
-            <div class="space-y-2.5">
-              <a href="https://github.com/Escudo-Fraude/EscudoFraude-App/releases/latest/download/app-release.apk"
-                 onclick="registrarDescargaApk()"
-                 class="w-full inline-flex items-center justify-center gap-2 bg-[#005A32] hover:bg-[#004224] text-white font-extrabold text-sm sm:text-base py-3.5 px-4 rounded-xl shadow-sm transition active:scale-[0.99]">
-                <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
-                  <path stroke-linecap="round" stroke-linejoin="round" d="M3 16.5v2.25A2.25 2.25 0 005.25 21h13.5A2.25 2.25 0 0021 18.75V16.5M16.5 12L12 16.5m0 0L7.5 12m4.5 4.5V3" />
-                </svg>
-                <span>Descargar App Android (.APK)</span>
-              </a>
-
-              <button type="button" onclick="copiarEnlaceWeb()"
-                      class="w-full inline-flex items-center justify-center gap-2 bg-slate-100 hover:bg-slate-200 text-slate-800 font-bold text-xs sm:text-sm py-2.5 px-4 rounded-xl transition cursor-pointer">
-                <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
-                  <path stroke-linecap="round" stroke-linejoin="round" d="M8.684 13.342C8.886 12.938 9 12.482 9 12c0-.482-.114-.938-.316-1.342m0 2.684a3 3 0 110-2.684m0 2.684l6.632 3.316m-6.632-6l6.632-3.316m0 0a3 3 0 105.367-2.684 3 3 0 00-5.367 2.684zm0 9.316a3 3 0 105.368 2.684 3 3 0 00-5.368-2.684z" />
-                </svg>
-                <span>Copiar enlace de esta web para compartir</span>
-              </button>
-              <p id="mensaje-copiado" class="text-xs font-bold text-[#005A32] opacity-0 transition-opacity duration-300">
-                ✓ Enlace copiado al portapapeles
-              </p>
-            </div>
-          </div>
-        </div>
-
       </div>
     </div>
   </section>
 
   <!-- ========================================================= -->
-  <!-- ANALIZADOR INTERACTIVO EN VIVO (SMS/URL Y CORREO)         -->
+  <!-- 3. ANALIZADOR INTERACTIVO EN VIVO (100% LOCAL EN JS)      -->
   <!-- ========================================================= -->
-  <section id="analizador-online" class="py-10 sm:py-14">
+  <section id="analizador" class="py-10 sm:py-14">
     <div class="max-w-5xl mx-auto px-4 sm:px-6">
       <div id="contenedor-analizador" class="bg-white rounded-3xl border-2 border-[#005A32]/25 shadow-xl overflow-hidden transition-colors duration-300">
-        <!-- Barra superior cromática que cambia con el semáforo -->
+        <!-- Barra superior de acento -->
         <div id="barra-analizador" class="h-2.5 w-full bg-[#005A32] transition-colors duration-300"></div>
 
-        <div class="p-6 sm:p-9">
-          <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4 mb-6">
+        <div class="p-6 sm:p-9 space-y-6">
+          <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
             <div>
-              <span class="inline-block bg-[#E8F5E9] text-[#005A32] font-bold text-xs uppercase tracking-wider px-3 py-1 rounded-full mb-2">
-                Motor Heurístico Local
+              <span class="inline-block text-xs font-extrabold uppercase tracking-wider text-[#005A32] bg-[#E8F5E9] px-3 py-1 rounded-full mb-2">
+                Motor Heurístico en Vivo
               </span>
               <h2 class="text-2xl sm:text-3xl font-extrabold text-slate-900">
-                Analizador Anti-Fraude en Vivo
+                Analizador Anti-Fraude Online
               </h2>
+              <p class="text-sm sm:text-base text-slate-600 mt-1">
+                Elige el tipo de contenido sospechoso o prueba uno de los ejemplos reales. Todo se analiza dentro de tu propio dispositivo.
+              </p>
             </div>
-            <p class="text-xs sm:text-sm font-semibold text-slate-500 bg-slate-100 px-3.5 py-2 rounded-xl">
-              🔒 Todo el análisis se ejecuta en tu dispositivo
-            </p>
+            <button type="button" onclick="limpiarAnalizador()"
+                    class="self-start sm:self-center inline-flex items-center gap-1.5 text-sm font-bold text-slate-600 hover:text-slate-900 bg-slate-100 hover:bg-slate-200 px-4 py-2.5 rounded-xl transition cursor-pointer">
+              <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M16.023 9.348h4.992v-.001M2.985 19.644v-4.992m0 0h4.992m-4.993 0l3.181 3.183a8.25 8.25 0 0013.803-3.7M4.031 9.865a8.25 8.25 0 0113.803-3.7l3.181 3.182m0-4.991v4.99" />
+              </svg>
+              <span>Limpiar</span>
+            </button>
           </div>
 
-          <!-- Selector de dos pestañas -->
-          <div role="tablist" class="grid grid-cols-1 sm:grid-cols-2 gap-3 mb-6">
-            <button id="tab-sms" type="button" role="tab" aria-selected="true"
-                    onclick="cambiarPestana('sms')"
+          <!-- Botones de prueba rápida (5 casos reales) -->
+          <div class="bg-slate-50 border border-slate-200/90 rounded-2xl p-4 space-y-2.5">
+            <p class="text-xs font-extrabold uppercase tracking-wider text-slate-500">
+              Pruebas rápidas con casos reales:
+            </p>
+            <div class="flex flex-wrap gap-2">
+              <button type="button" onclick="cargarCasoPrueba('correo_banco')"
+                      class="px-3.5 py-2 rounded-xl text-xs sm:text-sm font-bold bg-red-50 text-red-900 border border-red-200 hover:bg-red-100 transition cursor-pointer">
+                📧 Correo Banco
+              </button>
+              <button type="button" onclick="cargarCasoPrueba('correo_hacienda')"
+                      class="px-3.5 py-2 rounded-xl text-xs sm:text-sm font-bold bg-red-50 text-red-900 border border-red-200 hover:bg-red-100 transition cursor-pointer">
+                🏛️ Correo Hacienda
+              </button>
+              <button type="button" onclick="cargarCasoPrueba('sms_dgt')"
+                      class="px-3.5 py-2 rounded-xl text-xs sm:text-sm font-bold bg-red-50 text-red-900 border border-red-200 hover:bg-red-100 transition cursor-pointer">
+                🚗 SMS Multa DGT
+              </button>
+              <button type="button" onclick="cargarCasoPrueba('bizum_wallapop')"
+                      class="px-3.5 py-2 rounded-xl text-xs sm:text-sm font-bold bg-amber-50 text-amber-900 border border-amber-200 hover:bg-amber-100 transition cursor-pointer">
+                💸 Bizum Wallapop
+              </button>
+              <button type="button" onclick="cargarCasoPrueba('oficial_correos')"
+                      class="px-3.5 py-2 rounded-xl text-xs sm:text-sm font-bold bg-green-50 text-green-900 border border-green-200 hover:bg-green-100 transition cursor-pointer">
+                ✅ Oficial Correos
+              </button>
+            </div>
+          </div>
+
+          <!-- Selector de 2 pestañas -->
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-3" role="tablist">
+            <button type="button" id="tab-mensaje" role="tab" aria-selected="true"
+                    onclick="cambiarPestana('mensaje')"
                     class="flex items-center justify-center gap-2.5 py-3.5 px-4 rounded-2xl font-extrabold text-sm sm:text-base bg-[#005A32] text-white shadow-sm transition cursor-pointer">
               <svg class="w-5 h-5 shrink-0" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
-                <path stroke-linecap="round" stroke-linejoin="round" d="M8 10h.01M12 10h.01M16 10h.01M9 16H5a2 2 0 01-2-2V6a2 2 0 012-2h14a2 2 0 012 2v8a2 2 0 01-2 2h-5l-5 5v-5z" />
+                <path stroke-linecap="round" stroke-linejoin="round" d="M8.625 12a.375.375 0 11-.75 0 .375.375 0 01.75 0zm0 0H8.25m4.125 0a.375.375 0 11-.75 0 .375.375 0 01.75 0zm0 0H12m4.125 0a.375.375 0 11-.75 0 .375.375 0 01.75 0zm0 0h-.375M21 12c0 4.556-4.03 8.25-9 8.25a9.764 9.764 0 01-2.555-.337A5.972 5.972 0 015.41 20.97a5.969 5.969 0 01-.474-.065 4.48 4.48 0 00.978-2.025c.09-.457-.133-.901-.467-1.226C3.93 16.178 3 14.189 3 12c0-4.556 4.03-8.25 9-8.25s9 3.694 9 8.25z" />
               </svg>
               <span>SMS, WhatsApp o Enlace Web</span>
             </button>
 
-            <button id="tab-email" type="button" role="tab" aria-selected="false"
-                    onclick="cambiarPestana('email')"
+            <button type="button" id="tab-correo" role="tab" aria-selected="false"
+                    onclick="cambiarPestana('correo')"
                     class="flex items-center justify-center gap-2.5 py-3.5 px-4 rounded-2xl font-extrabold text-sm sm:text-base bg-slate-100 text-slate-700 hover:bg-slate-200 transition cursor-pointer">
               <svg class="w-5 h-5 shrink-0" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
                 <path stroke-linecap="round" stroke-linejoin="round" d="M21.75 6.75v10.5a2.25 2.25 0 01-2.25 2.25h-15a2.25 2.25 0 01-2.25-2.25V6.75m19.5 0A2.25 2.25 0 0019.5 4.5h-15a2.25 2.25 0 00-2.25 2.25m19.5 0v.243a2.25 2.25 0 01-1.07 1.916l-7.5 4.615a2.25 2.25 0 01-2.36 0L3.32 8.91a2.25 2.25 0 01-1.07-1.916V6.75" />
@@ -194,269 +195,310 @@
             </button>
           </div>
 
-          <!-- 5 Botones de prueba rápida con casos reales -->
-          <div class="mb-6">
-            <p class="text-xs font-bold uppercase tracking-wider text-slate-500 mb-2.5">
-              Prueba con casos reales de ejemplo:
-            </p>
-            <div class="flex flex-wrap gap-2">
-              <button type="button" onclick="cargarEjemplo('correo_banco')"
-                      class="bg-red-50 hover:bg-red-100 text-red-900 border border-red-200 font-bold text-xs sm:text-sm px-3.5 py-2 rounded-full transition cursor-pointer">
-                📧 Correo Banco
-              </button>
-              <button type="button" onclick="cargarEjemplo('correo_hacienda')"
-                      class="bg-red-50 hover:bg-red-100 text-red-900 border border-red-200 font-bold text-xs sm:text-sm px-3.5 py-2 rounded-full transition cursor-pointer">
-                🏛️ Correo Hacienda
-              </button>
-              <button type="button" onclick="cargarEjemplo('sms_dgt')"
-                      class="bg-red-50 hover:bg-red-100 text-red-900 border border-red-200 font-bold text-xs sm:text-sm px-3.5 py-2 rounded-full transition cursor-pointer">
-                🚨 SMS Multa DGT
-              </button>
-              <button type="button" onclick="cargarEjemplo('bizum_wallapop')"
-                      class="bg-amber-50 hover:bg-amber-100 text-amber-900 border border-amber-200 font-bold text-xs sm:text-sm px-3.5 py-2 rounded-full transition cursor-pointer">
-                ⚠️ Bizum Wallapop
-              </button>
-              <button type="button" onclick="cargarEjemplo('oficial_correos')"
-                      class="bg-emerald-50 hover:bg-emerald-100 text-emerald-900 border border-emerald-200 font-bold text-xs sm:text-sm px-3.5 py-2 rounded-full transition cursor-pointer">
-                ✅ Oficial Correos
-              </button>
-            </div>
-          </div>
-
           <!-- PANEL 1: SMS, WHATSAPP O ENLACE WEB -->
-          <div id="panel-sms" class="space-y-4">
-            <div class="flex items-center justify-between gap-2">
-              <label for="input-sms" class="block text-sm font-extrabold text-slate-800">
-                Pega el mensaje recibido o la dirección web (URL) sospechosa:
+          <div id="panel-mensaje" class="space-y-4">
+            <div>
+              <label for="texto-mensaje" class="block text-sm font-bold text-slate-800 mb-2">
+                Pega aquí el texto del SMS, mensaje de WhatsApp o dirección web (URL):
               </label>
-              <button type="button" onclick="pegarDesdePortapapeles('input-sms')"
-                      class="text-xs font-bold text-[#005A32] hover:underline cursor-pointer">
-                Pegar texto
-              </button>
+              <textarea id="texto-mensaje" rows="4"
+                        placeholder="Ejemplo: DGT: le consta una multa pendiente de pago en 24h. Acceda aquí: https://dgt-multas.top..."
+                        class="w-full rounded-2xl border-2 border-slate-200 focus:border-[#005A32] focus:ring-4 focus:ring-[#005A32]/10 p-4 text-base text-slate-900 placeholder:text-slate-400 outline-none transition"></textarea>
             </div>
-            <textarea id="input-sms" rows="4"
-                      placeholder="Ejemplo: DGT: le consta una multa pendiente con 50% de descuento en 24h en https://dgt.es.tramite-multa.top"
-                      class="w-full rounded-2xl border-2 border-slate-200 focus:border-[#005A32] focus:outline-none p-4 text-base text-slate-900 placeholder:text-slate-400 transition"></textarea>
+
+            <button type="button" onclick="analizarMensajeWeb()"
+                    class="w-full bg-[#005A32] hover:bg-[#004224] text-white font-extrabold text-base sm:text-lg py-4 px-6 rounded-2xl shadow-md transition active:scale-[0.99] cursor-pointer">
+              Analizar ahora
+            </button>
           </div>
 
           <!-- PANEL 2: CORREO ELECTRÓNICO FRAUDULENTO -->
-          <div id="panel-email" class="hidden space-y-4">
+          <div id="panel-correo" class="hidden space-y-4">
             <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
               <div>
-                <label for="input-email-from" class="block text-sm font-extrabold text-slate-800 mb-1.5">
-                  Remitente (Dirección de correo o cabecera):
+                <label for="email-remitente" class="block text-sm font-bold text-slate-800 mb-1.5">
+                  Remitente (De / From y Reply-To si difiere):
                 </label>
-                <input id="input-email-from" type="text"
-                       placeholder="Ej: BBVA Alertas <seguridad.bbva@gmail.com>"
-                       class="w-full rounded-xl border-2 border-slate-200 focus:border-[#005A32] focus:outline-none px-4 py-3 text-sm sm:text-base text-slate-900 placeholder:text-slate-400 transition">
+                <input type="text" id="email-remitente"
+                       placeholder="Ej: BBVA Seguridad <alertas.bbva@gmail.com>"
+                       class="w-full rounded-xl border-2 border-slate-200 focus:border-[#005A32] focus:ring-4 focus:ring-[#005A32]/10 px-4 py-3 text-sm sm:text-base text-slate-900 placeholder:text-slate-400 outline-none transition">
               </div>
               <div>
-                <label for="input-email-asunto" class="block text-sm font-extrabold text-slate-800 mb-1.5">
+                <label for="email-asunto" class="block text-sm font-bold text-slate-800 mb-1.5">
                   Asunto del correo:
                 </label>
-                <input id="input-email-asunto" type="text"
-                       placeholder="Ej: URGENTE: Su cuenta ha sido bloqueada"
-                       class="w-full rounded-xl border-2 border-slate-200 focus:border-[#005A32] focus:outline-none px-4 py-3 text-sm sm:text-base text-slate-900 placeholder:text-slate-400 transition">
+                <input type="text" id="email-asunto"
+                       placeholder="Ej: URGENTE: Su cuenta ha sido suspendida"
+                       class="w-full rounded-xl border-2 border-slate-200 focus:border-[#005A32] focus:ring-4 focus:ring-[#005A32]/10 px-4 py-3 text-sm sm:text-base text-slate-900 placeholder:text-slate-400 outline-none transition">
               </div>
             </div>
 
             <div>
-              <div class="flex items-center justify-between gap-2 mb-1.5">
-                <label for="input-email-cuerpo" class="block text-sm font-extrabold text-slate-800">
-                  Cuerpo del correo (y cabeceras Reply-To si las tienes):
-                </label>
-                <button type="button" onclick="pegarDesdePortapapeles('input-email-cuerpo')"
-                        class="text-xs font-bold text-[#005A32] hover:underline cursor-pointer">
-                  Pegar cuerpo
-                </button>
-              </div>
-              <textarea id="input-email-cuerpo" rows="5"
-                        placeholder="Pega aquí el contenido del correo electrónico, enlaces incluidos o nombres de archivos adjuntos..."
-                        class="w-full rounded-2xl border-2 border-slate-200 focus:border-[#005A32] focus:outline-none p-4 text-base text-slate-900 placeholder:text-slate-400 transition"></textarea>
+              <label for="email-cuerpo" class="block text-sm font-bold text-slate-800 mb-1.5">
+                Cuerpo del correo electrónico (texto, enlaces y nombres de archivos adjuntos):
+              </label>
+              <textarea id="email-cuerpo" rows="4"
+                        placeholder="Pega aquí el contenido del correo electrónico sospechoso..."
+                        class="w-full rounded-2xl border-2 border-slate-200 focus:border-[#005A32] focus:ring-4 focus:ring-[#005A32]/10 p-4 text-base text-slate-900 placeholder:text-slate-400 outline-none transition"></textarea>
             </div>
-          </div>
 
-          <!-- Botones de ejecución y limpieza -->
-          <div class="flex flex-col sm:flex-row gap-3 mt-5">
-            <button type="button" onclick="ejecutarAnalisis()"
-                    class="flex-1 inline-flex items-center justify-center gap-2.5 bg-[#005A32] hover:bg-[#004224] text-white font-extrabold text-base sm:text-lg py-4 px-6 rounded-2xl shadow-md transition active:scale-[0.99] cursor-pointer">
-              <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2.4" viewBox="0 0 24 24">
-                <path stroke-linecap="round" stroke-linejoin="round" d="M21 21l-5.197-5.197m0 0A7.5 7.5 0 105.196 5.196a7.5 7.5 0 0010.607 10.607z" />
-              </svg>
-              <span>ANALIZAR RIESGO AHORA</span>
-            </button>
-            <button type="button" onclick="limpiarAnalizador()"
-                    class="inline-flex items-center justify-center gap-2 bg-slate-100 hover:bg-slate-200 text-slate-700 font-bold text-sm sm:text-base py-4 px-5 rounded-2xl transition cursor-pointer">
-              <span>Limpiar</span>
+            <button type="button" onclick="analizarCorreoElectronico()"
+                    class="w-full bg-[#005A32] hover:bg-[#004224] text-white font-extrabold text-base sm:text-lg py-4 px-6 rounded-2xl shadow-md transition active:scale-[0.99] cursor-pointer">
+              Analizar correo
             </button>
           </div>
 
           <!-- Aviso de campo vacío -->
-          <p id="aviso-vacio" class="hidden mt-4 text-sm font-bold text-amber-800 bg-amber-50 border border-amber-200 rounded-xl px-4 py-3"></p>
+          <div id="mensaje-aviso" class="hidden rounded-xl bg-amber-50 border border-amber-300 px-4 py-3 text-sm font-bold text-amber-900"></div>
 
-          <!-- RESULTADO DEL SEMÁFORO DE RIESGO -->
-          <div id="caja-resultado" class="hidden mt-6 rounded-2xl border-2 p-6 sm:p-7 shadow-md transition-all duration-300">
+          <!-- ===================================================== -->
+          <!-- TARJETA DE RESULTADO TIPO SEMÁFORO                    -->
+          <!-- ===================================================== -->
+          <div id="tarjeta-resultado" class="hidden rounded-2xl border-2 p-6 sm:p-7 transition-all duration-300" aria-live="polite">
             <div class="flex items-start gap-4">
-              <div id="resultado-icono" class="w-12 h-12 rounded-2xl text-white font-extrabold text-2xl flex items-center justify-center shrink-0 shadow-sm">
+              <div id="semaforo-icono" class="w-12 h-12 rounded-2xl flex items-center justify-center text-white text-2xl font-extrabold shrink-0 shadow-sm">
                 !
               </div>
               <div class="flex-1 min-w-0">
-                <span id="resultado-etiqueta-nivel" class="inline-block text-xs font-extrabold uppercase tracking-wider px-2.5 py-0.5 rounded-full mb-1">
-                  Nivel
+                <span id="semaforo-badge" class="inline-block text-xs font-extrabold uppercase tracking-wider px-3 py-1 rounded-full mb-1.5">
+                  Nivel de riesgo
                 </span>
-                <h3 id="resultado-titulo" class="text-xl sm:text-2xl font-extrabold leading-tight">
-                  Diagnóstico
+                <h3 id="semaforo-titulo" class="text-xl sm:text-2xl font-extrabold leading-snug">
+                  Resultado del análisis
                 </h3>
               </div>
             </div>
 
-            <!-- Ficha técnica de dominios/remitentes detectados -->
-            <div id="resultado-ficha-tecnica" class="hidden grid grid-cols-1 sm:grid-cols-2 gap-2.5 mt-4"></div>
+            <!-- Ficha de dominios / remitentes extraídos -->
+            <div id="semaforo-ficha" class="hidden mt-5 grid grid-cols-1 sm:grid-cols-2 gap-2.5 text-xs sm:text-sm"></div>
 
-            <!-- Lista de señales detectadas -->
+            <!-- Lista detallada de motivos detectados -->
             <div class="mt-5">
-              <p class="text-xs font-extrabold uppercase tracking-wider text-slate-500 mb-2">
-                Señales y criterios evaluados:
-              </p>
-              <ul id="resultado-motivos" class="list-disc pl-5 space-y-1.5 text-sm sm:text-base text-slate-800 font-medium"></ul>
+              <h4 class="text-sm font-extrabold uppercase tracking-wider text-slate-700 mb-2.5">
+                Señales y motivos analizados:
+              </h4>
+              <ul id="semaforo-motivos" class="space-y-2 text-sm sm:text-base text-slate-800 list-disc pl-5"></ul>
             </div>
 
-            <!-- Consejo práctico -->
-            <div id="resultado-consejo-box" class="mt-5 rounded-xl p-4 sm:p-5 flex items-start gap-3">
-              <span class="text-lg leading-none mt-0.5">🛡️</span>
-              <p id="resultado-consejo" class="text-sm sm:text-base font-bold text-slate-900 leading-relaxed"></p>
+            <!-- Recomendación de seguridad -->
+            <div id="semaforo-consejo-caja" class="mt-5 rounded-xl p-4 flex items-start gap-3">
+              <svg class="w-5 h-5 shrink-0 mt-0.5 text-slate-800" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M11.25 11.25l.041-.02a.75.75 0 011.063.852l-.708 2.836a.75.75 0 001.063.853l.041-.021M21 12a9 9 0 11-18 0 9 9 0 0118 0zm-9-3.75h.008v.008H12V8.25z" />
+              </svg>
+              <p id="semaforo-consejo-texto" class="text-sm sm:text-base font-semibold text-slate-900"></p>
             </div>
           </div>
+
         </div>
       </div>
     </div>
   </section>
 
   <!-- ========================================================= -->
-  <!-- CARACTERÍSTICAS DE LA APP ANDROID                         -->
+  <!-- 4. CARACTERÍSTICAS PRINCIPALES DE LA APP ANDROID          -->
   <!-- ========================================================= -->
-  <section id="como-funciona" class="py-12 sm:py-16 bg-white border-y border-slate-200/80">
+  <section id="funciones" class="py-12 sm:py-16 bg-white border-y border-slate-200/80">
     <div class="max-w-6xl mx-auto px-4 sm:px-6">
-      <div class="text-center max-w-3xl mx-auto mb-12">
-        <span class="inline-block bg-[#E8F5E9] text-[#005A32] font-bold text-xs uppercase tracking-wider px-3 py-1 rounded-full mb-3">
-          Pensada para todas las edades
+      <div class="max-w-2xl mb-10">
+        <span class="inline-block text-xs font-extrabold uppercase tracking-wider text-[#005A32] bg-[#E8F5E9] px-3 py-1 rounded-full mb-2">
+          Aplicación Móvil Gratuita
         </span>
-        <h2 class="text-2xl sm:text-4xl font-extrabold text-slate-900 mb-3">
-          ¿Por qué instalar EscudoFraude en tu Android?
+        <h2 class="text-2xl sm:text-4xl font-extrabold text-slate-900 tracking-tight">
+          Lleva la protección siempre en tu bolsillo
         </h2>
-        <p class="text-base sm:text-lg text-slate-600">
-          Una herramienta ciudadana gratuita, sin publicidad y 100 % offline para frenar el impulso ante mensajes urgentes.
+        <p class="text-base sm:text-lg text-slate-600 mt-2">
+          Diseñada para todas las edades, sin publicidad y funcionando al 100 % sin enviar tus mensajes a internet.
         </p>
       </div>
 
       <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
-        <div class="bg-[#F4F8F6] rounded-3xl p-7 border border-slate-200/80">
-          <div class="w-12 h-12 rounded-2xl bg-[#005A32] text-white flex items-center justify-center text-xl font-extrabold mb-4">
-            📷
+        <!-- Tarjeta 1: OCR Local -->
+        <article class="bg-[#F4F8F6] rounded-3xl p-7 border border-slate-200/80 flex flex-col justify-between space-y-5">
+          <div class="space-y-4">
+            <div class="w-12 h-12 rounded-2xl bg-[#005A32] text-white flex items-center justify-center shadow-sm">
+              <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M2.25 15.75l5.159-5.159a2.25 2.25 0 013.182 0l5.159 5.159m-1.5-1.5l1.409-1.409a2.25 2.25 0 013.182 0l2.909 2.909m-18 3.75h16.5a1.5 1.5 0 001.5-1.5V6a1.5 1.5 0 00-1.5-1.5H3.75A1.5 1.5 0 002.25 6v12a1.5 1.5 0 001.5 1.5zm10.5-11.25h.008v.008h-.008V8.25zm.375 0a.375.375 0 11-.75 0 .375.375 0 01.75 0z" />
+              </svg>
+            </div>
+            <h3 class="text-xl font-extrabold text-slate-900">
+              Lectura de capturas (OCR local)
+            </h3>
+            <p class="text-slate-600 leading-relaxed">
+              Sube o comparte directamente desde WhatsApp o SMS una captura de pantalla. La app extrae el texto y los enlaces ocultos dentro del teléfono sin conexión.
+            </p>
           </div>
-          <h3 class="text-xl font-extrabold text-slate-900 mb-2">Lectura de Capturas (OCR)</h3>
-          <p class="text-slate-600 leading-relaxed">
-            Sube una captura de pantalla de WhatsApp, SMS o correo y la app extrae el texto y los enlaces automáticamente sin subir la imagen a internet.
-          </p>
-        </div>
+          <span class="inline-block text-xs font-extrabold text-[#005A32]">
+            ✓ Compatible con menú «Compartir» de Android
+          </span>
+        </article>
 
-        <div class="bg-[#F4F8F6] rounded-3xl p-7 border border-slate-200/80">
-          <div class="w-12 h-12 rounded-2xl bg-[#1D4ED8] text-white flex items-center justify-center text-xl font-extrabold mb-4">
-            🚦
+        <!-- Tarjeta 2: Semáforo + Lista Blanca -->
+        <article class="bg-[#F4F8F6] rounded-3xl p-7 border border-slate-200/80 flex flex-col justify-between space-y-5">
+          <div class="space-y-4">
+            <div class="w-12 h-12 rounded-2xl bg-amber-600 text-white flex items-center justify-center shadow-sm">
+              <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M9 12.75L11.25 15 15 9.75M21 12a9 9 0 11-18 0 9 9 0 0118 0z" />
+              </svg>
+            </div>
+            <h3 class="text-xl font-extrabold text-slate-900">
+              Semáforo con lista blanca oficial
+            </h3>
+            <p class="text-slate-600 leading-relaxed">
+              Distingue entre dominios reales de organismos y bancos españoles (DGT, AEAT, Correos, Seguridad Social) y subdominios trampa creados para robar datos.
+            </p>
           </div>
-          <h3 class="text-xl font-extrabold text-slate-900 mb-2">Semáforo con Lista Blanca</h3>
-          <p class="text-slate-600 leading-relaxed">
-            Distingue entre avisos oficiales reales (Correos, DGT, bancos) y dominios trampa que imitan sus nombres para robar claves o tarjetas.
-          </p>
-        </div>
+          <span class="inline-block text-xs font-extrabold text-amber-800">
+            ✓ Diagnóstico claro en Rojo, Ámbar y Verde
+          </span>
+        </article>
 
-        <div class="bg-[#F4F8F6] rounded-3xl p-7 border border-slate-200/80">
-          <div class="w-12 h-12 rounded-2xl bg-[#C62828] text-white flex items-center justify-center text-xl font-extrabold mb-4">
-            🆘
+        <!-- Tarjeta 3: Ayuda SOS 017 -->
+        <article class="bg-[#F4F8F6] rounded-3xl p-7 border border-slate-200/80 flex flex-col justify-between space-y-5">
+          <div class="space-y-4">
+            <div class="w-12 h-12 rounded-2xl bg-[#C62828] text-white flex items-center justify-center shadow-sm">
+              <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M2.25 6.75c0 8.284 6.716 15 15 15h2.25a2.25 2.25 0 002.25-2.25v-1.372c0-.516-.351-.966-.852-1.091l-4.423-1.106c-.44-.11-.902.055-1.173.417l-.97 1.293c-.282.376-.769.542-1.21.38a12.035 12.035 0 01-7.143-7.143c-.162-.441.004-.928.38-1.21l1.293-.97c.363-.271.527-.734.417-1.173L6.963 3.102a1.125 1.125 0 00-1.091-.852H4.5A2.25 2.25 0 002.25 4.5v2.25z" />
+              </svg>
+            </div>
+            <h3 class="text-xl font-extrabold text-slate-900">
+              Ayuda SOS directa al 017 (INCIBE)
+            </h3>
+            <p class="text-slate-600 leading-relaxed">
+              Si ya has pulsado un enlace o facilitado datos, incluye protocolo paso a paso para bloquear tarjetas, llamada gratuita al 017 y acceso a denuncias oficiales.
+            </p>
           </div>
-          <h3 class="text-xl font-extrabold text-slate-900 mb-2">Botón SOS y Llamada al 017</h3>
-          <p class="text-slate-600 leading-relaxed">
-            Si ya has pulsado un enlace o dado datos, incluye guía paso a paso de emergencia, llamada directa al 017 (INCIBE) y enlaces a Policía y Guardia Civil.
-          </p>
+          <span class="inline-block text-xs font-extrabold text-[#C62828]">
+            ✓ Respuesta rápida en caso de incidente
+          </span>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- ========================================================= -->
+  <!-- 5. DESCARGA ANDROID, CÓDIGO QR Y GUÍA DE 4 PASOS          -->
+  <!-- ========================================================= -->
+  <section id="descarga" class="py-12 sm:py-16">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6">
+      <div class="bg-white rounded-3xl border border-slate-200 shadow-lg p-6 sm:p-10">
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-10 items-center">
+
+          <!-- Columna izquierda: Botón de descarga y 4 pasos sencillos -->
+          <div class="lg:col-span-7 space-y-6">
+            <div>
+              <span class="inline-block text-xs font-extrabold uppercase tracking-wider text-[#005A32] bg-[#E8F5E9] px-3 py-1 rounded-full mb-2">
+                Instalación Gratuita en Android
+              </span>
+              <h2 class="text-2xl sm:text-4xl font-extrabold text-slate-900">
+                Descarga EscudoFraude para Android
+              </h2>
+              <p class="text-base text-slate-600 mt-2">
+                Instala el paquete oficial (<code class="text-xs bg-slate-100 px-1.5 py-0.5 rounded font-mono">app-release.apk</code>) en menos de un minuto. Sin suscripciones ni recopilación de datos.
+              </p>
+            </div>
+
+            <!-- Botón principal de descarga directa del APK -->
+            <div>
+              <a href="https://github.com/Escudo-Fraude/EscudoFraude-App/releases/latest/download/app-release.apk"
+                 onclick="registrarDescargaApk()"
+                 class="w-full sm:w-auto inline-flex items-center justify-center gap-3 bg-[#005A32] hover:bg-[#004224] text-white font-extrabold text-base sm:text-lg px-8 py-4 rounded-2xl shadow-lg shadow-[#005A32]/20 transition active:scale-[0.99]">
+                <svg class="w-6 h-6 shrink-0" fill="none" stroke="currentColor" stroke-width="2.4" viewBox="0 0 24 24">
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M3 16.5v2.25A2.25 2.25 0 005.25 21h13.5A2.25 2.25 0 0021 18.75V16.5M16.5 12L12 16.5m0 0L7.5 12m4.5 4.5V3" />
+                </svg>
+                <span>Descargar App Android (.APK)</span>
+              </a>
+            </div>
+
+            <!-- Guía de instalación en 4 pasos sencillos -->
+            <div class="pt-2 space-y-3">
+              <h3 class="text-base font-extrabold text-slate-900">
+                Cómo instalarla en 4 pasos sencillos:
+              </h3>
+              <ol class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                <li class="bg-[#F4F8F6] rounded-2xl p-4 border border-slate-200/80 flex items-start gap-3">
+                  <span class="w-7 h-7 rounded-lg bg-[#005A32] text-white font-extrabold text-sm flex items-center justify-center shrink-0">1</span>
+                  <p class="text-sm text-slate-700"><strong class="text-slate-900">Descarga el archivo:</strong> Pulsa el botón verde y confirma «Descargar de todos modos» si tu navegador pregunta.</p>
+                </li>
+                <li class="bg-[#F4F8F6] rounded-2xl p-4 border border-slate-200/80 flex items-start gap-3">
+                  <span class="w-7 h-7 rounded-lg bg-[#005A32] text-white font-extrabold text-sm flex items-center justify-center shrink-0">2</span>
+                  <p class="text-sm text-slate-700"><strong class="text-slate-900">Abre el instalador:</strong> Toca la notificación de descarga completada o búscalo en tu carpeta <em>Descargas</em>.</p>
+                </li>
+                <li class="bg-[#F4F8F6] rounded-2xl p-4 border border-slate-200/80 flex items-start gap-3">
+                  <span class="w-7 h-7 rounded-lg bg-[#005A32] text-white font-extrabold text-sm flex items-center justify-center shrink-0">3</span>
+                  <p class="text-sm text-slate-700"><strong class="text-slate-900">Autoriza la instalación:</strong> Si Android lo pide la primera vez, activa <em>«Permitir desde esta fuente»</em> y vuelve atrás.</p>
+                </li>
+                <li class="bg-[#F4F8F6] rounded-2xl p-4 border border-slate-200/80 flex items-start gap-3">
+                  <span class="w-7 h-7 rounded-lg bg-[#005A32] text-white font-extrabold text-sm flex items-center justify-center shrink-0">4</span>
+                  <p class="text-sm text-slate-700"><strong class="text-slate-900">Listo para protegerte:</strong> Pulsa <em>Instalar</em> y comparte cualquier mensaje o captura dudosa con EscudoFraude.</p>
+                </li>
+              </ol>
+            </div>
+          </div>
+
+          <!-- Columna derecha: Código QR dinámico apuntando a la web oficial -->
+          <div class="lg:col-span-5">
+            <div class="bg-[#F4F8F6] border-2 border-[#005A32]/20 rounded-3xl p-6 sm:p-8 text-center max-w-sm mx-auto">
+              <span class="inline-block bg-white text-[#005A32] font-extrabold text-xs uppercase tracking-wider px-3 py-1 rounded-full border border-[#005A32]/20 mb-3">
+                Acceso Rápido Móvil
+              </span>
+              <h3 class="text-lg font-extrabold text-slate-900 mb-1">
+                Escanea con tu teléfono
+              </h3>
+              <p class="text-xs sm:text-sm text-slate-600 mb-5">
+                Apunta con la cámara de tu móvil para abrir esta web oficial y descargar EscudoFraude.
+              </p>
+
+              <div class="inline-flex items-center justify-center p-4 bg-white rounded-2xl border-2 border-slate-200 shadow-sm mb-4">
+                <div id="qrcode-container" class="w-[190px] h-[190px] flex items-center justify-center"></div>
+              </div>
+
+              <p class="text-xs font-semibold text-slate-500 break-all">
+                escudo-fraude.github.io/EscudoFraude-App
+              </p>
+            </div>
+          </div>
+
         </div>
       </div>
     </div>
   </section>
 
   <!-- ========================================================= -->
-  <!-- GUÍA DE INSTALACIÓN EN 4 PASOS (ANDROID)                  -->
+  <!-- 6. BLOQUE DE EMERGENCIA SOS 017 Y FUERZAS DE SEGURIDAD    -->
   <!-- ========================================================= -->
-  <section id="instalacion" class="py-12 sm:py-16">
-    <div class="max-w-5xl mx-auto px-4 sm:px-6">
-      <div class="text-center max-w-2xl mx-auto mb-10">
-        <h2 class="text-2xl sm:text-3xl font-extrabold text-slate-900 mb-2">
-          Cómo instalar la App en tu móvil Android
-        </h2>
-        <p class="text-slate-600">
-          Al descargarse directamente desde nuestra web oficial sin pasar por tiendas comerciales, sigue estos 4 sencillos pasos:
-        </p>
-      </div>
-
-      <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5">
-        <div class="bg-white rounded-2xl p-6 border border-slate-200 shadow-xs">
-          <span class="inline-flex items-center justify-center w-9 h-9 rounded-xl bg-[#005A32] text-white font-extrabold mb-3">1</span>
-          <h3 class="font-extrabold text-slate-900 mb-1.5">Descarga el APK</h3>
-          <p class="text-sm text-slate-600">Pulsa el botón <strong>Descargar APK</strong> de esta página y espera a que termine la descarga.</p>
-        </div>
-
-        <div class="bg-white rounded-2xl p-6 border border-slate-200 shadow-xs">
-          <span class="inline-flex items-center justify-center w-9 h-9 rounded-xl bg-[#005A32] text-white font-extrabold mb-3">2</span>
-          <h3 class="font-extrabold text-slate-900 mb-1.5">Abre el archivo</h3>
-          <p class="text-sm text-slate-600">Toca la notificación de descarga completada o abre la carpeta <strong>Descargas</strong> de tu móvil.</p>
-        </div>
-
-        <div class="bg-white rounded-2xl p-6 border border-slate-200 shadow-xs">
-          <span class="inline-flex items-center justify-center w-9 h-9 rounded-xl bg-[#005A32] text-white font-extrabold mb-3">3</span>
-          <h3 class="font-extrabold text-slate-900 mb-1.5">Permite la instalación</h3>
-          <p class="text-sm text-slate-600">Si Android pide permiso para instalar desde tu navegador, pulsa <strong>Ajustes</strong> y activa la casilla.</p>
-        </div>
-
-        <div class="bg-white rounded-2xl p-6 border border-slate-200 shadow-xs">
-          <span class="inline-flex items-center justify-center w-9 h-9 rounded-xl bg-[#005A32] text-white font-extrabold mb-3">4</span>
-          <h3 class="font-extrabold text-slate-900 mb-1.5">Listo para protegerte</h3>
-          <p class="text-sm text-slate-600">Pulsa <strong>Instalar</strong> y ya podrás compartir cualquier mensaje o captura con EscudoFraude.</p>
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <!-- ========================================================= -->
-  <!-- SECCIÓN AYUDA SOS 017 Y DENUNCIA OFICIAL                  -->
-  <!-- ========================================================= -->
-  <section id="ayuda-sos" class="py-12 sm:py-16 bg-red-50/70 border-t border-red-200/80">
-    <div class="max-w-5xl mx-auto px-4 sm:px-6">
-      <div class="bg-white rounded-3xl border-2 border-[#C62828]/30 p-6 sm:p-10 shadow-md">
+  <section id="sos" class="pb-14 sm:pb-20">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6">
+      <div class="bg-red-50 border-2 border-[#C62828]/30 rounded-3xl p-6 sm:p-9">
         <div class="flex flex-col lg:flex-row lg:items-center justify-between gap-6">
-          <div class="space-y-3 max-w-2xl">
-            <span class="inline-block bg-red-100 text-[#C62828] font-extrabold text-xs uppercase tracking-wider px-3 py-1 rounded-full">
-              Emergencia Ciudadana
+          <div class="space-y-2 max-w-2xl">
+            <span class="inline-block bg-[#C62828] text-white text-xs font-extrabold uppercase tracking-wider px-3 py-1 rounded-full">
+              Emergencia Ciberseguridad · España
             </span>
-            <h2 class="text-2xl sm:text-3xl font-extrabold text-slate-900">
-              ¿Ya has pulsado un enlace o facilitado tus datos?
+            <h2 class="text-2xl sm:text-3xl font-extrabold text-red-950">
+              ¿Ya has facilitado datos o realizado un pago sospechoso?
             </h2>
-            <p class="text-slate-700 leading-relaxed">
-              Mantén la calma: <strong>1)</strong> Bloquea inmediatamente tu tarjeta o banca online, <strong>2)</strong> Cambia tus contraseñas desde otro dispositivo seguro, <strong>3)</strong> Conserva capturas y pruebas sin borrar los chats, y <strong>4)</strong> Contacta con los canales oficiales:
+            <p class="text-sm sm:text-base text-red-900/90 leading-relaxed">
+              Actúa rápido: contacta de inmediato con tu entidad bancaria para bloquear tarjetas o transferencias, guarda capturas de pantalla sin borrar la conversación y solicita ayuda gratuita en el teléfono oficial de ciberseguridad.
             </p>
           </div>
 
-          <div class="flex flex-col gap-3 shrink-0">
+          <div class="flex flex-col sm:flex-row lg:flex-col gap-3 shrink-0">
             <a href="tel:017"
-               class="inline-flex items-center justify-center gap-2.5 bg-[#C62828] hover:bg-red-800 text-white font-extrabold text-base px-6 py-4 rounded-2xl shadow-sm transition">
-              <span>📞 Llamar gratis al 017 (INCIBE)</span>
+               class="inline-flex items-center justify-center gap-2.5 bg-[#C62828] hover:bg-red-800 text-white font-extrabold text-base px-6 py-3.5 rounded-2xl shadow-md transition">
+              <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2.4" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M2.25 6.75c0 8.284 6.716 15 15 15h2.25a2.25 2.25 0 002.25-2.25v-1.372c0-.516-.351-.966-.852-1.091l-4.423-1.106c-.44-.11-.902.055-1.173.417l-.97 1.293c-.282.376-.769.542-1.21.38a12.035 12.035 0 01-7.143-7.143c-.162-.441.004-.928.38-1.21l1.293-.97c.363-.271.527-.734.417-1.173L6.963 3.102a1.125 1.125 0 00-1.091-.852H4.5A2.25 2.25 0 002.25 4.5v2.25z" />
+              </svg>
+              <span>Llamar gratis al 017 (INCIBE)</span>
             </a>
-            <div class="grid grid-cols-2 gap-2.5">
-              <a href="https://www.guardiacivil.es/es/servicios/denuncias/index.html" target="_blank" rel="noopener noreferrer"
-                 class="inline-flex items-center justify-center bg-emerald-50 hover:bg-emerald-100 text-[#005A32] border border-[#005A32]/25 font-bold text-xs sm:text-sm py-3 px-3 rounded-xl text-center transition">
-                Guardia Civil
+
+            <div class="flex flex-wrap gap-2">
+              <a href="https://www.policia.es/_es/denuncias.php" target="_blank" rel="noopener noreferrer"
+                 class="flex-1 text-center bg-white hover:bg-red-100/70 text-red-950 font-bold text-xs sm:text-sm px-4 py-2.5 rounded-xl border border-red-200 transition">
+                Policía Nacional · Denuncias
               </a>
-              <a href="https://denuncias.policia.es/" target="_blank" rel="noopener noreferrer"
-                 class="inline-flex items-center justify-center bg-blue-50 hover:bg-blue-100 text-blue-900 border border-blue-200 font-bold text-xs sm:text-sm py-3 px-3 rounded-xl text-center transition">
-                Policía Nacional
+              <a href="https://www.gdt.guardiacivil.es/webgdt/pinformar.php" target="_blank" rel="noopener noreferrer"
+                 class="flex-1 text-center bg-white hover:bg-red-100/70 text-red-950 font-bold text-xs sm:text-sm px-4 py-2.5 rounded-xl border border-red-200 transition">
+                Guardia Civil · Delitos Telemáticos
               </a>
             </div>
           </div>
@@ -466,689 +508,215 @@
   </section>
 
   <!-- ========================================================= -->
-  <!-- PIE DE PÁGINA CON CONTADORES DE VISITAS Y DESCARGAS       -->
+  <!-- 7. PIE DE PÁGINA CON CONTADOR DE VISITAS Y DESCARGAS      -->
   <!-- ========================================================= -->
   <footer class="bg-slate-900 text-slate-300 py-10">
-    <div class="max-w-6xl mx-auto px-4 sm:px-6 flex flex-col md:flex-row items-center justify-between gap-6">
-      <div class="text-center md:text-left">
-        <p class="text-white font-extrabold text-lg">EscudoFraude</p>
-        <p class="text-sm text-slate-400">Prevención ciudadana gratuita contra el fraude digital • Línea de ayuda gratuita: <strong class="text-white">017</strong></p>
-      </div>
-
-      <!-- Contadores en tiempo real ubicados en la parte inferior -->
-      <div class="flex flex-wrap items-center justify-center gap-3 sm:gap-4">
-        <div class="flex items-center gap-3 bg-slate-800/90 border border-slate-700/80 px-4 py-2.5 rounded-2xl shadow-sm">
-          <div class="w-9 h-9 rounded-xl bg-emerald-500/15 text-emerald-400 flex items-center justify-center shrink-0">
-            <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
-              <path stroke-linecap="round" stroke-linejoin="round" d="M2.036 12.322a1.012 1.012 0 010-.639C3.423 7.51 7.36 4.5 12 4.5c4.638 0 8.573 3.007 9.963 7.178.07.207.07.431 0 .639C20.577 16.49 16.64 19.5 12 19.5c-4.638 0-8.573-3.007-9.963-7.178z" />
-              <path stroke-linecap="round" stroke-linejoin="round" d="M15 12a3 3 0 11-6 0 3 3 0 016 0z" />
-            </svg>
-          </div>
-          <div>
-            <span class="block text-[11px] font-bold uppercase tracking-wider text-slate-400 leading-none">Visitas a la web</span>
-            <span id="contador-visitas-footer" class="text-base sm:text-lg font-extrabold text-white leading-tight">—</span>
-          </div>
+    <div class="max-w-6xl mx-auto px-4 sm:px-6 space-y-6">
+      <div class="flex flex-col md:flex-row items-center justify-between gap-6">
+        <div class="text-center md:text-left space-y-1">
+          <p class="text-white font-extrabold text-lg">EscudoFraude</p>
+          <p class="text-sm text-slate-400">
+            Herramienta ciudadana gratuita contra estafas digitales • Teléfono de ayuda INCIBE: <strong class="text-white">017</strong>
+          </p>
         </div>
 
-        <div class="flex items-center gap-3 bg-slate-800/90 border border-slate-700/80 px-4 py-2.5 rounded-2xl shadow-sm">
-          <div class="w-9 h-9 rounded-xl bg-emerald-500/15 text-emerald-400 flex items-center justify-center shrink-0">
-            <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
-              <path stroke-linecap="round" stroke-linejoin="round" d="M3 16.5v2.25A2.25 2.25 0 005.25 21h13.5A2.25 2.25 0 0021 18.75V16.5M16.5 12L12 16.5m0 0L7.5 12m4.5 4.5V3" />
-            </svg>
+        <!-- Contadores en tiempo real de Visitas a la web y Descargas de la app -->
+        <div class="flex flex-wrap items-center justify-center gap-3 sm:gap-4">
+          <div class="flex items-center gap-3 bg-slate-800/90 border border-slate-700/80 px-4 py-2.5 rounded-2xl shadow-sm">
+            <div class="w-9 h-9 rounded-xl bg-emerald-500/15 text-emerald-400 flex items-center justify-center shrink-0">
+              <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24" aria-hidden="true">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M2.036 12.322a1.012 1.012 0 010-.639C3.423 7.51 7.36 4.5 12 4.5c4.638 0 8.573 3.007 9.963 7.178.07.207.07.431 0 .639C20.577 16.49 16.64 19.5 12 19.5c-4.638 0-8.573-3.007-9.963-7.178z" />
+                <path stroke-linecap="round" stroke-linejoin="round" d="M15 12a3 3 0 11-6 0 3 3 0 016 0z" />
+              </svg>
+            </div>
+            <div>
+              <span class="block text-[11px] font-bold uppercase tracking-wider text-slate-400 leading-none">Visitas a la web</span>
+              <span id="contador-visitas" class="text-base sm:text-lg font-extrabold text-white leading-tight">1</span>
+            </div>
           </div>
-          <div>
-            <span class="block text-[11px] font-bold uppercase tracking-wider text-slate-400 leading-none">Descargas de la app</span>
-            <span id="contador-descargas-footer" class="text-base sm:text-lg font-extrabold text-white leading-tight">—</span>
+
+          <div class="flex items-center gap-3 bg-slate-800/90 border border-slate-700/80 px-4 py-2.5 rounded-2xl shadow-sm">
+            <div class="w-9 h-9 rounded-xl bg-emerald-500/15 text-emerald-400 flex items-center justify-center shrink-0">
+              <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24" aria-hidden="true">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M3 16.5v2.25A2.25 2.25 0 005.25 21h13.5A2.25 2.25 0 0021 18.75V16.5M16.5 12L12 16.5m0 0L7.5 12m4.5 4.5V3" />
+              </svg>
+            </div>
+            <div>
+              <span class="block text-[11px] font-bold uppercase tracking-wider text-slate-400 leading-none">Descargas de la app</span>
+              <span id="contador-descargas" class="text-base sm:text-lg font-extrabold text-white leading-tight">0</span>
+            </div>
           </div>
+        </div>
+      </div>
+
+      <!-- Enlaces legales discretos (España: LSSI-CE, RGPD y LOPDGDD) -->
+      <div class="pt-5 border-t border-slate-800 flex flex-col sm:flex-row items-center justify-between gap-3 text-xs text-slate-400">
+        <p class="text-center sm:text-left">
+          Iniciativa ciudadana independiente sin ánimo de lucro · Uso libre y gratuito para particulares.
+        </p>
+        <div class="flex flex-wrap items-center justify-center gap-4">
+          <button type="button" onclick="abrirModalLegal('aviso')" class="hover:text-white underline underline-offset-4 transition cursor-pointer">
+            Aviso Legal
+          </button>
+          <span class="text-slate-600" aria-hidden="true">•</span>
+          <button type="button" onclick="abrirModalLegal('privacidad')" class="hover:text-white underline underline-offset-4 transition cursor-pointer">
+            Política de Privacidad
+          </button>
+          <span class="text-slate-600" aria-hidden="true">•</span>
+          <button type="button" onclick="abrirModalLegal('exencion')" class="hover:text-white underline underline-offset-4 transition cursor-pointer">
+            Exención de Responsabilidad
+          </button>
         </div>
       </div>
     </div>
   </footer>
 
   <!-- ========================================================= -->
-  <!-- MOTOR EN JAVASCRIPT PURO (QR, CONTADORES Y ANALIZADOR)    -->
+  <!-- MODAL DISCRETO DE TEXTOS LEGALES (LSSI-CE / RGPD)         -->
+  <!-- ========================================================= -->
+  <div id="modal-legal" role="dialog" aria-modal="true" aria-labelledby="modal-legal-titulo"
+       onclick="if (event.target === this) cerrarModalLegal()"
+       class="hidden fixed inset-0 z-50 bg-slate-950/70 backdrop-blur-xs p-4 sm:p-6 flex items-center justify-center">
+    <div class="bg-white rounded-3xl border border-slate-200 shadow-2xl max-w-2xl w-full max-h-[88vh] flex flex-col overflow-hidden">
+      <!-- Cabecera del modal -->
+      <div class="px-6 py-4 bg-[#F4F8F6] border-b border-slate-200 flex items-center justify-between gap-4">
+        <div>
+          <span class="block text-[11px] font-extrabold uppercase tracking-wider text-[#005A32]">
+            Información Legal · España
+          </span>
+          <h2 id="modal-legal-titulo" class="text-lg sm:text-xl font-extrabold text-slate-900">
+            Aviso Legal, Privacidad y Exención de Responsabilidad
+          </h2>
+        </div>
+        <button type="button" onclick="cerrarModalLegal()" aria-label="Cerrar ventana legal"
+                class="w-9 h-9 rounded-xl bg-white hover:bg-slate-100 border border-slate-200 text-slate-700 font-extrabold flex items-center justify-center transition cursor-pointer">
+          ✕
+        </button>
+      </div>
+
+      <!-- Pestañas internas dentro del modal -->
+      <div class="px-6 pt-3 bg-white border-b border-slate-100 flex flex-wrap gap-2">
+        <button type="button" id="btn-legal-aviso" onclick="seleccionarSeccionLegal('aviso')"
+                class="px-3.5 py-2 rounded-xl text-xs sm:text-sm font-extrabold bg-[#005A32] text-white transition cursor-pointer">
+          Aviso Legal
+        </button>
+        <button type="button" id="btn-legal-privacidad" onclick="seleccionarSeccionLegal('privacidad')"
+                class="px-3.5 py-2 rounded-xl text-xs sm:text-sm font-extrabold bg-slate-100 text-slate-700 hover:bg-slate-200 transition cursor-pointer">
+          Política de Privacidad
+        </button>
+        <button type="button" id="btn-legal-exencion" onclick="seleccionarSeccionLegal('exencion')"
+                class="px-3.5 py-2 rounded-xl text-xs sm:text-sm font-extrabold bg-slate-100 text-slate-700 hover:bg-slate-200 transition cursor-pointer">
+          Exención de Responsabilidad
+        </button>
+      </div>
+
+      <!-- Contenido desplazable del modal -->
+      <div class="p-6 overflow-y-auto space-y-4 text-sm sm:text-base text-slate-700 leading-relaxed">
+        <!-- Sección 1: Aviso Legal y Titularidad -->
+        <div id="contenido-legal-aviso" class="space-y-3">
+          <h3 class="text-base sm:text-lg font-extrabold text-slate-900">
+            1. Aviso Legal y Condiciones de Uso (LSSI-CE · Ley 34/2002)
+          </h3>
+          <p>
+            <strong>EscudoFraude</strong> es una iniciativa ciudadana independiente, gratuita y <strong>sin ánimo de lucro</strong>, creada con fines exclusivamente divulgativos y preventivos para ayudar a los usuarios a identificar posibles intentos de fraude digital (<em>phishing</em>, <em>smishing</em> y suplantación de identidad).
+          </p>
+          <ul class="list-disc pl-5 space-y-1.5">
+            <li><strong>Titularidad y contacto:</strong> Proyecto desarrollado por el equipo de <strong>EscudoFraude</strong>. Correo de contacto: <a href="mailto:contacto@escudofraude.es" class="text-[#005A32] font-bold underline">contacto@escudofraude.es</a> · Organización oficial del proyecto: <span class="font-mono text-xs bg-slate-100 px-1.5 py-0.5 rounded">github.com/Escudo-Fraude</span>.</li>
+            <li><strong>Carácter gratuito:</strong> Tanto el acceso al analizador web como la descarga y uso de la aplicación Android son libres y gratuitos para particulares, sin suscripciones, micropagos ni publicidad comercial.</li>
+            <li><strong>Propiedad intelectual:</strong> El código fuente, diseño e interfaz de EscudoFraude se distribuyen para uso libre por parte de los ciudadanos. Las marcas, nombres comerciales y dominios de entidades públicas o privadas citados en el analizador pertenecen a sus respectivos titulares y se emplean únicamente con fines de comprobación y protección frente a suplantaciones.</li>
+          </ul>
+        </div>
+
+        <!-- Sección 2: Política de Privacidad -->
+        <div id="contenido-legal-privacidad" class="hidden space-y-3">
+          <h3 class="text-base sm:text-lg font-extrabold text-slate-900">
+            2. Política de Privacidad y Protección de Datos (RGPD y LOPDGDD)
+          </h3>
+          <p>
+            De conformidad con el Reglamento (UE) 2016/679 (<strong>RGPD</strong>) y la Ley Orgánica 3/2018 (<strong>LOPDGDD</strong>), te informamos de que <strong>EscudoFraude</strong> está diseñado bajo el principio de privacidad desde el diseño y minimización absoluta de datos:
+          </p>
+          <ul class="list-disc pl-5 space-y-1.5">
+            <li><strong>Procesamiento 100 % local:</strong> Todo el análisis de SMS, mensajes de WhatsApp, correos electrónicos, enlaces web o capturas de pantalla (OCR en la app Android) se ejecuta íntegramente en el propio navegador o dispositivo del usuario.</li>
+            <li><strong>Cero almacenamiento ni transmisión de textos:</strong> Ni esta página web ni la aplicación móvil recopilan, registran, ceden ni envían a servidores propios o de terceros el contenido de los mensajes o correos que analizas.</li>
+            <li><strong>Ausencia de cookies de rastreo:</strong> Esta web no utiliza cookies publicitarias, perfiles comerciales ni herramientas de seguimiento individual. Únicamente emplea el almacenamiento local del navegador (<em>localStorage</em>) para recordar el conteo técnico en tu dispositivo.</li>
+            <li><strong>Servicios técnicos de infraestructura:</strong> Al navegar por esta web, el proveedor de alojamiento (GitHub Pages) y los servicios técnicos auxiliares necesarios para mostrar la página (fuentes tipográficas, librerías de código y contador anónimo de visitas/descargas) reciben técnicamente la dirección IP del dispositivo únicamente para poder servir el contenido solicitado.</li>
+          </ul>
+        </div>
+
+        <!-- Sección 3: Exención de Responsabilidad -->
+        <div id="contenido-legal-exencion" class="hidden space-y-3">
+          <h3 class="text-base sm:text-lg font-extrabold text-slate-900">
+            3. Exención de Responsabilidad y Carácter Orientativo
+          </h3>
+          <p>
+            El diagnóstico generado por <strong>EscudoFraude</strong> se basa en reglas heurísticas automatizadas y listas de comprobación que tienen un <strong>carácter meramente orientativo, informativo y preventivo</strong>.
+          </p>
+          <ul class="list-disc pl-5 space-y-1.5">
+            <li><strong>Sin garantía absoluta:</strong> Dado que las técnicas de ciberdelincuencia evolucionan continuamente, ningún sistema automatizado puede garantizar la detección del 100 % de los fraudes ni descartar falsos positivos o falsos negativos. Un resultado en verde no garantiza por sí solo la legitimidad absoluta de una comunicación.</li>
+            <li><strong>Verificación por canales oficiales:</strong> El uso de esta herramienta no sustituye la comprobación directa a través de los canales oficiales de tu banco, empresa o administración pública, ni el asesoramiento especializado de las Fuerzas y Cuerpos de Seguridad del Estado o del teléfono gratuito de ciberseguridad ciudadana <strong>017 (INCIBE)</strong>.</li>
+            <li><strong>Independencia institucional:</strong> <strong>EscudoFraude</strong> es una iniciativa ciudadana independiente y <strong>no está afiliada, patrocinada ni respaldada</strong> por la Dirección General de Tráfico (DGT), Correos, la Agencia Tributaria (AEAT), la Seguridad Social, entidades bancarias ni ningún organismo oficial mencionado en la herramienta.</li>
+          </ul>
+        </div>
+      </div>
+
+      <!-- Pie del modal -->
+      <div class="px-6 py-3.5 bg-slate-50 border-t border-slate-200 flex justify-end">
+        <button type="button" onclick="cerrarModalLegal()"
+                class="bg-[#005A32] hover:bg-[#004224] text-white font-extrabold text-sm px-5 py-2.5 rounded-xl transition cursor-pointer">
+          Entendido y cerrar
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ========================================================= -->
+  <!-- LÓGICA JAVASCRIPT (QR, CONTADORES Y MOTOR ANTI-FRAUDE)    -->
   <!-- ========================================================= -->
   <script>
-    const URL_WEB_OFICIAL = 'https://escudo-fraude.github.io/EscudoFraude-App/';
-    const API_GITHUB_RELEASES = 'https://api.github.com/repos/Escudo-Fraude/EscudoFraude-App/releases';
-    const API_COUNTER_VISITAS = 'https://api.counterapi.dev/v1/escudo-fraude-app/visitas/up';
-    const API_COUNTER_DESCARGAS_GET = 'https://api.counterapi.dev/v1/escudo-fraude-app/descargas/';
-    const API_COUNTER_DESCARGAS_UP = 'https://api.counterapi.dev/v1/escudo-fraude-app/descargas/up';
-
-    let totalDescargasActual = 0;
-
-    function formatearNumero(num) {
-      return Number(num || 0).toLocaleString('es-ES');
+// ... existing code ... -->
+      tarjeta.classList.remove('hidden');
+      tarjeta.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
     }
 
     // ---------------------------------------------------------
-    // 1. CONTADORES EN TIEMPO REAL (PIE DE PÁGINA)
+    // 5. VENTANA MODAL DE TEXTOS LEGALES
     // ---------------------------------------------------------
-    async function inicializarContadorVisitas() {
-      const elVisitas = document.getElementById('contador-visitas-footer');
-      let visitasLocal = parseInt(localStorage.getItem('escudofraude_visitas_local') || '0', 10) + 1;
-      localStorage.setItem('escudofraude_visitas_local', String(visitasLocal));
-
-      try {
-        const respuesta = await fetch(API_COUNTER_VISITAS, { cache: 'no-store' });
-        if (respuesta.ok) {
-          const datos = await respuesta.json();
-          if (datos && typeof datos.count === 'number') {
-            const total = Math.max(datos.count, visitasLocal);
-            if (elVisitas) elVisitas.textContent = formatearNumero(total);
-            return;
-          }
-        }
-      } catch (e) {
-        // Respaldo silencioso en localStorage si no hay red
-      }
-      if (elVisitas) elVisitas.textContent = formatearNumero(visitasLocal);
+    function abrirModalLegal(seccion) {
+      seleccionarSeccionLegal(seccion || 'aviso');
+      const modal = document.getElementById('modal-legal');
+      modal.classList.remove('hidden');
+      document.body.style.overflow = 'hidden';
     }
 
-    async function inicializarContadorDescargas() {
-      const elDescargas = document.getElementById('contador-descargas-footer');
-      const descargasLocal = parseInt(localStorage.getItem('escudofraude_descargas_local') || '0', 10);
-      let descargasGithub = 0;
-      let descargasWebExtra = 0;
-
-      try {
-        const respGh = await fetch(API_GITHUB_RELEASES, {
-          headers: { 'Accept': 'application/vnd.github+json' },
-          cache: 'no-store'
-        });
-        if (respGh.ok) {
-          const releases = await respGh.json();
-          if (Array.isArray(releases)) {
-            releases.forEach(release => {
-              if (Array.isArray(release.assets)) {
-                release.assets.forEach(asset => {
-                  if (asset.name && asset.name.toLowerCase().endsWith('.apk')) {
-                    descargasGithub += Number(asset.download_count || 0);
-                  }
-                });
-              }
-            });
-          }
-        }
-      } catch (e) {
-        // Continuar si falla GitHub API
-      }
-
-      try {
-        const respCounter = await fetch(API_COUNTER_DESCARGAS_GET, { cache: 'no-store' });
-        if (respCounter.ok) {
-          const dataCounter = await respCounter.json();
-          if (dataCounter && typeof dataCounter.count === 'number') {
-            descargasWebExtra = dataCounter.count;
-          }
-        }
-      } catch (e) {
-        // Ignorar si no existe o está bloqueado
-      }
-
-      totalDescargasActual = Math.max(descargasGithub, descargasWebExtra, descargasLocal);
-      if (elDescargas) elDescargas.textContent = formatearNumero(totalDescargasActual);
+    function cerrarModalLegal() {
+      const modal = document.getElementById('modal-legal');
+      modal.classList.add('hidden');
+      document.body.style.overflow = '';
     }
 
-    function registrarDescargaApk() {
-      const elDescargas = document.getElementById('contador-descargas-footer');
-      const descargasLocal = parseInt(localStorage.getItem('escudofraude_descargas_local') || '0', 10) + 1;
-      localStorage.setItem('escudofraude_descargas_local', String(descargasLocal));
-
-      totalDescargasActual = Math.max(totalDescargasActual + 1, descargasLocal);
-      if (elDescargas) {
-        elDescargas.textContent = formatearNumero(totalDescargasActual);
-      }
-
-      try {
-        fetch(API_COUNTER_DESCARGAS_UP, { keepalive: true }).catch(() => {});
-      } catch (e) {}
-    }
-
-    // ---------------------------------------------------------
-    // 2. CÓDIGO QR DINÁMICO Y COMPARTIR ENLACE
-    // ---------------------------------------------------------
-    window.addEventListener('DOMContentLoaded', () => {
-      const contenedorQr = document.getElementById('qrcode-container');
-      if (contenedorQr && typeof QRCode !== 'undefined') {
-        new QRCode(contenedorQr, {
-          text: URL_WEB_OFICIAL,
-          width: 180,
-          height: 180,
-          colorDark: '#081C15',
-          colorLight: '#FFFFFF',
-          correctLevel: QRCode.CorrectLevel.M
-        });
-      }
-
-      inicializarContadorVisitas();
-      inicializarContadorDescargas();
-    });
-
-    function copiarEnlaceWeb() {
-      const tempInput = document.createElement('input');
-      tempInput.value = URL_WEB_OFICIAL;
-      document.body.appendChild(tempInput);
-      tempInput.select();
-      tempInput.setSelectionRange(0, 99999);
-      try {
-        document.execCommand('copy');
-        const msg = document.getElementById('mensaje-copiado');
-        msg.classList.remove('opacity-0');
-        setTimeout(() => msg.classList.add('opacity-0'), 3500);
-      } catch (e) {
-        console.error(e);
-      }
-      document.body.removeChild(tempInput);
-    }
-
-    // ---------------------------------------------------------
-    // 3. PESTAÑAS Y EJEMPLOS DEL ANALIZADOR EN VIVO
-    // ---------------------------------------------------------
-    let pestanaActual = 'sms';
-
-    function cambiarPestana(pestana) {
-      pestanaActual = pestana;
-      const tabSms = document.getElementById('tab-sms');
-      const tabEmail = document.getElementById('tab-email');
-      const panelSms = document.getElementById('panel-sms');
-      const panelEmail = document.getElementById('panel-email');
-
-      if (pestana === 'sms') {
-        tabSms.className = 'flex items-center justify-center gap-2.5 py-3.5 px-4 rounded-2xl font-extrabold text-sm sm:text-base bg-[#005A32] text-white shadow-sm transition cursor-pointer';
-        tabSms.setAttribute('aria-selected', 'true');
-        tabEmail.className = 'flex items-center justify-center gap-2.5 py-3.5 px-4 rounded-2xl font-extrabold text-sm sm:text-base bg-slate-100 text-slate-700 hover:bg-slate-200 transition cursor-pointer';
-        tabEmail.setAttribute('aria-selected', 'false');
-        panelSms.classList.remove('hidden');
-        panelEmail.classList.add('hidden');
-      } else {
-        tabEmail.className = 'flex items-center justify-center gap-2.5 py-3.5 px-4 rounded-2xl font-extrabold text-sm sm:text-base bg-[#005A32] text-white shadow-sm transition cursor-pointer';
-        tabEmail.setAttribute('aria-selected', 'true');
-        tabSms.className = 'flex items-center justify-center gap-2.5 py-3.5 px-4 rounded-2xl font-extrabold text-sm sm:text-base bg-slate-100 text-slate-700 hover:bg-slate-200 transition cursor-pointer';
-        tabSms.setAttribute('aria-selected', 'false');
-        panelEmail.classList.remove('hidden');
-        panelSms.classList.add('hidden');
-      }
-      limpiarResultadoVisual();
-    }
-
-    function cargarEjemplo(tipo) {
-      if (tipo === 'correo_banco') {
-        cambiarPestana('email');
-        document.getElementById('input-email-from').value = 'BBVA Seguridad Online <seguridad.bbva.alertas@gmail.com>';
-        document.getElementById('input-email-asunto').value = 'URGENTE: Su cuenta bancaria ha sido bloqueada temporalmente';
-        document.getElementById('input-email-cuerpo').value = 'Estimado cliente,\n\nHemos detectado un acceso no autorizado en su banca online. Para evitar la suspensión definitiva en 24 horas, verifique su identidad y adjunte fotografía de su DNI en:\nhttps://bbva-verificacion-segura.online/acceso';
-      } else if (tipo === 'correo_hacienda') {
-        cambiarPestana('email');
-        document.getElementById('input-email-from').value = 'notificaciones@agenciatributaria-devolucion.top';
-        document.getElementById('input-email-asunto').value = 'Aviso de devolución fiscal pendiente (428,50 EUR)';
-        document.getElementById('input-email-cuerpo').value = 'Reply-To: reembolso.aeat@outlook.com\n\nEstimado usuario,\nLa Agencia Tributaria le informa de un reembolso aprobado. Descargue el archivo adjunto Declaracion_2026.zip o complete su tarjeta en https://bit.ly/aeat-reembolso-26 hoy mismo.';
-      } else if (tipo === 'sms_dgt') {
-        cambiarPestana('sms');
-        document.getElementById('input-sms').value = 'DGT: le consta una notificacion de multa pendiente con un 50% de descuento si abona en 24 horas. Consulte su expediente aqui: https://dgt.es.tramite-multa.top';
-      } else if (tipo === 'bizum_wallapop') {
-        cambiarPestana('sms');
-        document.getElementById('input-sms').value = 'Hola, me interesa tu anuncio de Wallapop. Te paso el pago por Bizum ahora mismo, solo tienes que aceptar la solicitud en tu movil.';
-      } else if (tipo === 'oficial_correos') {
-        cambiarPestana('sms');
-        document.getElementById('input-sms').value = 'Correos: tu envio ya esta disponible en tu oficina habitual. Puedes consultar los horarios de recogida en https://www.correos.es';
-      }
-      ejecutarAnalisis();
-    }
-
-    async function pegarDesdePortapapeles(idCampo) {
-      const campo = document.getElementById(idCampo);
-      if (!campo) return;
-      try {
-        if (navigator.clipboard && navigator.clipboard.readText) {
-          const texto = await navigator.clipboard.readText();
-          if (texto) {
-            campo.value = texto;
-            return;
-          }
-        }
-      } catch (e) {}
-      campo.focus();
-      mostrarAvisoVacio('Pulsa Ctrl+V (o mantén pulsado en el campo y elige "Pegar") para insertar el texto.');
-    }
-
-    function limpiarResultadoVisual() {
-      document.getElementById('caja-resultado').classList.add('hidden');
-      document.getElementById('aviso-vacio').classList.add('hidden');
-      document.getElementById('barra-analizador').style.backgroundColor = '#005A32';
-      document.getElementById('contenedor-analizador').style.borderColor = 'rgba(0, 90, 50, 0.25)';
-    }
-
-    function limpiarAnalizador() {
-      document.getElementById('input-sms').value = '';
-      document.getElementById('input-email-from').value = '';
-      document.getElementById('input-email-asunto').value = '';
-      document.getElementById('input-email-cuerpo').value = '';
-      limpiarResultadoVisual();
-    }
-
-    // ---------------------------------------------------------
-    // 4. MOTOR HEURÍSTICO LOCAL DE DETECCIÓN DE FRAUDE
-    // ---------------------------------------------------------
-    const DOMINIOS_OFICIALES = new Set([
-      'correos.es', 'correosexpress.com',
-      'bbva.es', 'bancosantander.es', 'santander.com', 'caixabank.es',
-      'ing.es', 'bancsabadell.com', 'unicajabanco.es', 'bankinter.com',
-      'dgt.es', 'agenciatributaria.es', 'agenciatributaria.gob.es', 'hacienda.gob.es',
-      'seg-social.gob.es', 'inclusion.gob.es',
-      'policia.es', 'guardiacivil.es', 'incibe.es',
-      'dhl.com', 'seur.com', 'fedex.com',
-      'bizum.es', 'amazon.es', 'paypal.com'
-    ]);
-
-    const ACORTADORES = new Set([
-      'bit.ly', 'tinyurl.com', 'cutt.ly', 't.co', 'ow.ly', 'is.gd', 'rb.gy', 'shorturl.at'
-    ]);
-
-    const MARCAS_SUPLANTADAS = [
-      'correos', 'bbva', 'santander', 'caixabank', 'caixa', 'ing',
-      'sabadell', 'unicaja', 'bankinter', 'dgt', 'hacienda', 'aeat',
-      'agencia tributaria', 'seguridad social', 'dhl', 'seur', 'fedex',
-      'bizum', 'amazon', 'paypal'
-    ];
-
-    const EXTENSIONES_RIESGO = new Set([
-      'xyz', 'top', 'click', 'online', 'site', 'info', 'club', 'vip', 'shop', 'icu', 'tk', 'ga', 'cf'
-    ]);
-
-    const DOMINIOS_CORREO_GRATUITOS = new Set([
-      'gmail.com', 'hotmail.com', 'outlook.com', 'yahoo.com', 'yahoo.es', 'live.com', 'icloud.com'
-    ]);
-
-    function normalizarTexto(texto) {
-      return texto
-        .replace(/(https?:\/\/)\s*\n\s*/gi, '$1')
-        .replace(/(\.[a-zA-Z]{2,})\s*\n\s*([a-zA-Z0-9\-_./]+)/gi, '$1$2');
-    }
-
-    function normalizarLeetspeak(str) {
-      return str.replace(/0/g, 'o').replace(/1/g, 'i').replace(/3/g, 'e').replace(/4/g, 'a').replace(/5/g, 's').replace(/7/g, 't');
-    }
-
-    function extraerDominioPrincipal(host) {
-      const partes = host.split('.').filter(Boolean);
-      if (partes.length < 2) return host;
-      const penultima = partes[partes.length - 2];
-      const sufijosCompuestos = new Set(['gob', 'com', 'org', 'net', 'edu', 'mil', 'nom']);
-      if (partes.length >= 3 && sufijosCompuestos.has(penultima)) {
-        return partes.slice(partes.length - 3).join('.');
-      }
-      return partes.slice(partes.length - 2).join('.');
-    }
-
-    function extraerHostLimpio(candidato) {
-      const conEsquema = /^https?:\/\//i.test(candidato) ? candidato : `https://${candidato}`;
-      try {
-        const u = new URL(conEsquema);
-        if (u.hostname) return u.hostname.replace(/^www\./i, '').toLowerCase();
-      } catch (e) {}
-      return candidato.replace(/^https?:\/\//i, '').replace(/^www\./i, '').split('/')[0].toLowerCase();
-    }
-
-    function extraerUrls(textoMinusculas) {
-      const sinEmails = textoMinusculas.replace(/[a-z0-9._%+-]+@[a-z0-9.-]+\.[a-z]{2,}/gi, ' ');
-      const regexUrl = /(?:https?:\/\/)?(?:www\.)?[a-z0-9-]+(?:\.[a-z0-9-]+)+(?:\/[^\s)\]\}>,"]*)?/gi;
-      const coincidencias = sinEmails.match(regexUrl) || [];
-      const resultados = new Set();
-
-      for (let raw of coincidencias) {
-        let candidato = raw.trim().replace(/[.,;:!?]+$/, '');
-        if (/^\d+[.,]\d+$/.test(candidato)) continue;
-        const hostSolo = extraerHostLimpio(candidato);
-        if (/^\d+\.\d+$/.test(hostSolo)) continue;
-        const extArchivo = hostSolo.split('.').pop();
-        if (['exe', 'zip', 'rar', 'pdf', 'doc', 'docx', 'jpg', 'png', 'html', 'htm', 'apk'].includes(extArchivo) && !candidato.startsWith('http')) {
-          continue;
-        }
-        resultados.add(candidato);
-      }
-      return Array.from(resultados);
-    }
-
-    function extraerDireccionesEmail(texto) {
-      const matches = texto.toLowerCase().match(/[a-z0-9._%+-]+@[a-z0-9.-]+\.[a-z]{2,}/gi) || [];
-      return Array.from(new Set(matches));
-    }
-
-    function contieneAlguno(texto, lista) {
-      return lista.some(term => texto.includes(term));
-    }
-
-    function agregarMotivoUnico(lista, motivo) {
-      const limpio = motivo.trim();
-      if (limpio && !lista.includes(limpio)) lista.push(limpio);
-    }
-
-    function evaluarUrls(urlsDetectadas, alertas, sumarRiesgo) {
-      const hostsEvaluados = new Set();
-      const detallesDominios = [];
-
-      for (const rawUrl of urlsDetectadas) {
-        const host = extraerHostLimpio(rawUrl);
-        if (hostsEvaluados.has(host)) continue;
-        hostsEvaluados.add(host);
-
-        const dominioPrincipal = extraerDominioPrincipal(host);
-        const hostNorm = normalizarLeetspeak(host);
-        const principalNorm = normalizarLeetspeak(dominioPrincipal);
-
-        if (host.includes('xn--') || dominioPrincipal.includes('xn--')) {
-          sumarRiesgo(3);
-          agregarMotivoUnico(alertas, `[Enlace/Dominio] Dominio codificado ("xn--") en "${host}": puede camuflar caracteres engañosos.`);
-          detallesDominios.push({ url: host, principal: dominioPrincipal, estado: 'Peligro (Punycode)' });
-        }
-
-        if (DOMINIOS_OFICIALES.has(dominioPrincipal) || DOMINIOS_OFICIALES.has(host)) {
-          agregarMotivoUnico(alertas, `[Enlace oficial verificado] "${rawUrl}" pertenece al dominio oficial "${dominioPrincipal}".`);
-          detallesDominios.push({ url: host, principal: dominioPrincipal, estado: 'Oficial verificado' });
-          continue;
-        }
-
-        if (ACORTADORES.has(host) || ACORTADORES.has(dominioPrincipal)) {
-          sumarRiesgo(3);
-          agregarMotivoUnico(alertas, `[Enlace/Dominio] Enlace acortado "${rawUrl}" (${dominioPrincipal}): oculta el destino real.`);
-          detallesDominios.push({ url: host, principal: dominioPrincipal, estado: 'Acortador oculto' });
-          continue;
-        }
-
-        const marcaEnPrincipal = MARCAS_SUPLANTADAS.some(m => {
-          const limpio = m.replace(/\s+/g, '');
-          return dominioPrincipal.includes(limpio) || principalNorm.includes(limpio);
-        });
-        const marcaEnSubdominio = !marcaEnPrincipal && MARCAS_SUPLANTADAS.some(m => {
-          const limpio = m.replace(/\s+/g, '');
-          return host.includes(limpio) || hostNorm.includes(limpio);
-        });
-
-        if (marcaEnSubdominio) {
-          sumarRiesgo(4);
-          agregarMotivoUnico(alertas, `[Subdominio falso] En "${host}" la marca aparece delante, pero el dominio real es "${dominioPrincipal}".`);
-          detallesDominios.push({ url: host, principal: dominioPrincipal, estado: 'Subdominio falso' });
-        } else if (marcaEnPrincipal) {
-          sumarRiesgo(4);
-          agregarMotivoUnico(alertas, `[Suplantación de marca] "${host}" no es la web oficial de la entidad (dominio registrado: "${dominioPrincipal}").`);
-          detallesDominios.push({ url: host, principal: dominioPrincipal, estado: 'Suplantación de marca' });
+    function seleccionarSeccionLegal(seccion) {
+      const secciones = ['aviso', 'privacidad', 'exencion'];
+      secciones.forEach((item) => {
+        const btn = document.getElementById(`btn-legal-${item}`);
+        const contenido = document.getElementById(`contenido-legal-${item}`);
+        if (item === seccion) {
+          btn.className = 'px-3.5 py-2 rounded-xl text-xs sm:text-sm font-extrabold bg-[#005A32] text-white transition cursor-pointer';
+          contenido.classList.remove('hidden');
         } else {
-          sumarRiesgo(1);
-          agregarMotivoUnico(alertas, `[Enlace externo] "${host}" (dominio "${dominioPrincipal}") no figura en la lista blanca oficial.`);
-          detallesDominios.push({ url: host, principal: dominioPrincipal, estado: 'Dominio externo' });
+          btn.className = 'px-3.5 py-2 rounded-xl text-xs sm:text-sm font-extrabold bg-slate-100 text-slate-700 hover:bg-slate-200 transition cursor-pointer';
+          contenido.classList.add('hidden');
         }
-
-        const tld = host.includes('.') ? host.split('.').pop() : '';
-        if (EXTENSIONES_RIESGO.has(tld)) {
-          sumarRiesgo(2);
-          agregarMotivoUnico(alertas, `[Extensión de riesgo] Terminación ".${tld}" en "${dominioPrincipal}", habitual en dominios temporales de phishing.`);
-        }
-      }
-
-      return detallesDominios;
-    }
-
-    function evaluarPatronesGenerales(textoMinusculas, tieneEnlaceNoOficial, alertas, sumarRiesgo, asignarConsejo) {
-      // 1. Solicitud de DNI o documentación
-      const hayDoc = contieneAlguno(textoMinusculas, ['dni', 'documento nacional de identidad', 'pasaporte', 'permiso de conducir', 'carnet de conducir', 'foto del dni', 'fotografía del dni']);
-      const haySolicitudDoc = tieneEnlaceNoOficial || contieneAlguno(textoMinusculas, ['foto', 'fotografía', 'enviar', 'envía', 'envia', 'adjunte', 'adjuntar', 'verificar', 'identidad']);
-      if (hayDoc && haySolicitudDoc) {
-        sumarRiesgo(4);
-        agregarMotivoUnico(alertas, '[Solicitud de documentación] Pide enviar o adjuntar fotografía del DNI, pasaporte o permiso de conducir.');
-        asignarConsejo('Nunca remitas fotografía de tu DNI, pasaporte o permiso de conducir por correo, mensajes o enlaces externos.');
-      }
-
-      // 2. Administración pública (DGT, Hacienda, Seguridad Social)
-      const hayAdmin = contieneAlguno(textoMinusculas, ['dgt', 'hacienda', 'aeat', 'agencia tributaria', 'seguridad social', 'multa', 'embargo', 'devolución', 'devolucion', 'reembolso']);
-      const hayPresionAdmin = tieneEnlaceNoOficial || contieneAlguno(textoMinusculas, ['urgente', 'inmediato', '24 horas', 'último aviso', 'pagar', 'descuento', 'sanción']);
-      if (hayAdmin && hayPresionAdmin) {
-        sumarRiesgo(4);
-        agregarMotivoUnico(alertas, '[Suplantación de Administración Pública] Supuesta multa o reembolso fiscal con enlace sospechoso o urgencia.');
-        asignarConsejo('Las administraciones públicas no tramitan multas ni devoluciones desde enlaces en SMS o correos genéricos. Entra en tu Carpeta Ciudadana.');
-      }
-
-      // 3. Banca y códigos OTP
-      const hayBanca = contieneAlguno(textoMinusculas, ['banco', 'bbva', 'santander', 'caixabank', 'caixa', 'ing', 'sabadell', 'unicaja', 'bankinter', 'cuenta', 'tarjeta', 'iban']);
-      const hayCredencial = contieneAlguno(textoMinusculas, ['bloqueada', 'suspendida', 'verificar', 'clave', 'contraseña', 'pin', 'código', 'codigo', 'otp', 'acceso no autorizado', 'suspensión']);
-      if (hayBanca && hayCredencial) {
-        sumarRiesgo(4);
-        agregarMotivoUnico(alertas, '[Phishing bancario] Alerta de bloqueo de cuenta vinculada a verificación de identidad o claves.');
-        asignarConsejo('Entra tú mismo desde la app oficial de tu banco o llama al teléfono detrás de tu tarjeta, nunca desde el enlace del mensaje.');
-      }
-
-      // 4. Paquetería / Aduanas
-      const hayPaqueteria = contieneAlguno(textoMinusculas, ['paquete', 'aduana', 'aduanas', 'correos', 'dhl', 'seur', 'fedex', 'envío', 'envio']);
-      const hayPagoPequeno = tieneEnlaceNoOficial || contieneAlguno(textoMinusculas, ['1,99', '1.99', '2,99', '2.99', 'tasas', 'pagar', 'pago', 'retenido']);
-      if (hayPaqueteria && hayPagoPequeno) {
-        sumarRiesgo(4);
-        agregarMotivoUnico(alertas, '[Fraude de paquetería] Pide abonar tasas o gestionar envío mediante enlace sospechoso.');
-        asignarConsejo('Consulta el seguimiento directamente en la web o app oficial de la empresa de transporte.');
-      }
-
-      // 5. Bizum / Compraventa
-      if (contieneAlguno(textoMinusculas, ['bizum', 'wallapop', 'vinted', 'milanuncios', 'comprador', 'solicitud', 'aceptar'])) {
-        sumarRiesgo(2);
-        agregarMotivoUnico(alertas, '[Alerta Bizum / Compraventa] Riesgo de "Bizum inverso" (aceptar una solicitud de cobro en lugar de recibir un pago).');
-      }
-
-      // 6. Urgencia
-      if (contieneAlguno(textoMinusculas, ['urgente', 'inmediato', 'bloqueada', 'suspendida', 'multa', 'embargo', '24 horas', 'último aviso', 'hoy mismo'])) {
-        sumarRiesgo(1);
-        agregarMotivoUnico(alertas, '[Urgencia artificial] Emplea plazos breves o amenazas de bloqueo para provocar una acción impulsiva.');
-      }
-    }
-
-    function ejecutarAnalisis() {
-      let puntos = 0;
-      const alertas = [];
-      let consejoEspecifico = null;
-      const fichaExtra = [];
-      let textoCompleto = '';
-
-      if (pestanaActual === 'sms') {
-        const smsTexto = normalizarTexto(document.getElementById('input-sms').value).trim();
-        if (!smsTexto) {
-          mostrarAvisoVacio('Pega un mensaje SMS, WhatsApp o enlace web, o pulsa uno de los botones de ejemplo.');
-          return;
-        }
-        textoCompleto = smsTexto;
-      } else {
-        const fromRaw = document.getElementById('input-email-from').value.trim();
-        const asuntoRaw = document.getElementById('input-email-asunto').value.trim();
-        const cuerpoRaw = normalizarTexto(document.getElementById('input-email-cuerpo').value).trim();
-
-        if (!fromRaw && !asuntoRaw && !cuerpoRaw) {
-          mostrarAvisoVacio('Introduce el remitente, asunto o cuerpo del correo electrónico para analizarlo.');
-          return;
-        }
-
-        textoCompleto = `${fromRaw}\n${asuntoRaw}\n${cuerpoRaw}`;
-        const textoMin = textoCompleto.toLowerCase();
-        const mencionaMarca = MARCAS_SUPLANTADAS.some(m => textoMin.includes(m));
-
-        // 1. Remitentes y direcciones de correo
-        const emailsFrom = extraerDireccionesEmail(fromRaw);
-        const todosLosEmails = extraerDireccionesEmail(textoCompleto);
-        const dominiosCorreo = new Set();
-
-        for (const email of todosLosEmails) {
-          const partes = email.split('@');
-          if (partes.length !== 2) continue;
-          const dominioEmail = extraerDominioPrincipal(partes[1]);
-          const dominioNorm = normalizarLeetspeak(dominioEmail);
-          dominiosCorreo.add(dominioEmail);
-
-          const esOficial = DOMINIOS_OFICIALES.has(dominioEmail) || DOMINIOS_OFICIALES.has(partes[1]);
-          if (esOficial) {
-            agregarMotivoUnico(alertas, `[Remitente oficial] "${email}" pertenece al dominio verificado "${dominioEmail}".`);
-          } else if (mencionaMarca && DOMINIOS_CORREO_GRATUITOS.has(dominioEmail)) {
-            puntos += 4;
-            agregarMotivoUnico(alertas, `[Suplantación en remitente] Cita una marca u organismo oficial pero escribe desde una cuenta gratuita "${email}".`);
-            consejoEspecifico ??= 'Ningún banco ni organismo público envía avisos de seguridad desde Gmail, Hotmail o Outlook.';
-          } else if (MARCAS_SUPLANTADAS.some(m => dominioEmail.includes(m.replace(/\s+/g, '')) || dominioNorm.includes(m.replace(/\s+/g, '')))) {
-            puntos += 4;
-            agregarMotivoUnico(alertas, `[Dominio fraudulento] "${dominioEmail}" en "${email}" imita el nombre de una entidad oficial.`);
-          } else {
-            agregarMotivoUnico(alertas, `[Remitente externo] Correo enviado desde "${email}" (dominio "${dominioEmail}").`);
-            const tld = dominioEmail.split('.').pop();
-            if (EXTENSIONES_RIESGO.has(tld)) {
-              puntos += 2;
-              agregarMotivoUnico(alertas, `[Dominio de riesgo] El remitente usa la extensión ".${tld}", frecuente en campañas de phishing.`);
-            }
-          }
-        }
-
-        if (emailsFrom.length > 0) {
-          fichaExtra.push({ etiqueta: 'Remitente detectado', valor: emailsFrom[0] });
-        }
-
-        // 2. Discrepancia From vs Reply-To / múltiples dominios
-        if (dominiosCorreo.size > 1) {
-          puntos += 3;
-          agregarMotivoUnico(alertas, `[Discrepancia de cabeceras] Coexisten distintos dominios de correo (${Array.from(dominiosCorreo).join(' frente a ')}), habitual cuando Reply-To desvía la respuesta.`);
-          consejoEspecifico ??= 'Cuando el remitente y la dirección de respuesta (Reply-To) usan dominios distintos, es una señal clara de suplantación.';
-        }
-
-        // 3. Saludo impersonal
-        if (contieneAlguno(textoMin, ['estimado cliente', 'estimado usuario', 'querido cliente', 'apreciado cliente'])) {
-          puntos += 1;
-          agregarMotivoUnico(alertas, '[Saludo impersonal] Usa fórmulas genéricas ("Estimado cliente/usuario") en lugar de dirigirse a ti por tu nombre.');
-        }
-
-        // 4. Adjuntos peligrosos
-        const adjuntos = textoMin.match(/\b[a-z0-9._-]+\.(exe|zip|rar|7z|scr|js|vbs|bat|iso|html|htm|apk)\b/gi);
-        if (adjuntos && adjuntos.length > 0) {
-          puntos += 3;
-          agregarMotivoUnico(alertas, `[Adjunto peligroso] Se menciona el archivo "${adjuntos[0]}", formato utilizado para ocultar malware o formularios falsos.`);
-        }
-      }
-
-      const textoMinusculas = textoCompleto.toLowerCase();
-      const urls = extraerUrls(textoMinusculas);
-      const tieneEnlaceNoOficial = urls.some(u => {
-        const h = extraerHostLimpio(u);
-        const p = extraerDominioPrincipal(h);
-        return !DOMINIOS_OFICIALES.has(p) && !DOMINIOS_OFICIALES.has(h);
-      });
-
-      const detallesDominios = evaluarUrls(urls, alertas, pts => { puntos += pts; });
-      evaluarPatronesGenerales(textoMinusculas, tieneEnlaceNoOficial, alertas, pts => { puntos += pts; }, c => { consejoEspecifico ??= c; });
-
-      mostrarResultadoSemaforo({
-        puntos,
-        alertas,
-        consejoEspecifico,
-        detallesDominios,
-        fichaExtra
       });
     }
 
-    function mostrarAvisoVacio(mensaje) {
-      document.getElementById('caja-resultado').classList.add('hidden');
-      const aviso = document.getElementById('aviso-vacio');
-      aviso.textContent = mensaje;
-      aviso.classList.remove('hidden');
-    }
-
-    function mostrarResultadoSemaforo({ puntos, alertas, consejoEspecifico, detallesDominios, fichaExtra }) {
-      document.getElementById('aviso-vacio').classList.add('hidden');
-      const caja = document.getElementById('caja-resultado');
-      const barra = document.getElementById('barra-analizador');
-      const contenedor = document.getElementById('contenedor-analizador');
-      const icono = document.getElementById('resultado-icono');
-      const etiquetaNivel = document.getElementById('resultado-etiqueta-nivel');
-      const titulo = document.getElementById('resultado-titulo');
-      const listaMotivos = document.getElementById('resultado-motivos');
-      const consejoBox = document.getElementById('resultado-consejo-box');
-      const consejoTexto = document.getElementById('resultado-consejo');
-      const fichaTecnica = document.getElementById('resultado-ficha-tecnica');
-
-      const recordatorioDni = ' Nunca se remite fotografía del DNI, pasaporte o permiso de conducir.';
-
-      let colorHex, bgCaja, bgEtiqueta, colorEtiqueta, bgConsejo, textoNivel, textoTitulo, iconoChar, textoConsejo;
-
-      if (puntos >= 4) {
-        colorHex = '#C62828';
-        bgCaja = 'bg-red-50/40';
-        bgEtiqueta = 'bg-red-100';
-        colorEtiqueta = 'text-red-900';
-        bgConsejo = 'bg-[#C62828]/10';
-        textoNivel = 'Riesgo Alto · Alerta Roja';
-        textoTitulo = 'Peligro: Muy probable estafa';
-        iconoChar = '!';
-        const base = consejoEspecifico || 'No pulses ningún enlace, no descargues adjuntos ni envíes dinero. Borra el mensaje y bloquea al remitente.';
-        textoConsejo = base.includes('DNI') ? base : `${base}${recordatorioDni}`;
-      } else if (puntos >= 2) {
-        colorHex = '#D97706';
-        bgCaja = 'bg-amber-50/50';
-        bgEtiqueta = 'bg-amber-100';
-        colorEtiqueta = 'text-amber-900';
-        bgConsejo = 'bg-[#D97706]/10';
-        textoNivel = 'Riesgo Medio · Precaución';
-        textoTitulo = 'Precaución: Mensaje sospechoso';
-        iconoChar = '?';
-        const base = consejoEspecifico || 'Verifica por otra vía oficial antes de actuar (entra tú mismo en la web o app oficial, sin usar enlaces del mensaje).';
-        textoConsejo = base.includes('DNI') ? base : `${base}${recordatorioDni}`;
-      } else {
-        colorHex = '#15803D';
-        bgCaja = 'bg-green-50/40';
-        bgEtiqueta = 'bg-green-100';
-        colorEtiqueta = 'text-green-900';
-        bgConsejo = 'bg-[#15803D]/10';
-        textoNivel = 'Riesgo Bajo · Luz Verde';
-        textoTitulo = 'No se detectan señales claras de estafa';
-        iconoChar = '✓';
-        const base = consejoEspecifico || 'Aunque parece legítimo, mantén la precaución y nunca facilites contraseñas ni códigos SMS a nadie.';
-        textoConsejo = base.includes('DNI') ? base : `${base}${recordatorioDni}`;
-        if (alertas.length === 0) {
-          alertas.push('No se han encontrado enlaces engañosos, suplantaciones de remitente ni patrones típicos de fraude.');
+    document.addEventListener('keydown', (event) => {
+      if (event.key === 'Escape') {
+        const modal = document.getElementById('modal-legal');
+        if (modal && !modal.classList.contains('hidden')) {
+          cerrarModalLegal();
         }
       }
-
-      barra.style.backgroundColor = colorHex;
-      contenedor.style.borderColor = colorHex;
-      caja.className = `mt-6 rounded-2xl border-2 p-6 sm:p-7 shadow-md transition-all duration-300 ${bgCaja}`;
-      caja.style.borderColor = colorHex;
-
-      icono.style.backgroundColor = colorHex;
-      icono.textContent = iconoChar;
-
-      etiquetaNivel.className = `inline-block text-xs font-extrabold uppercase tracking-wider px-2.5 py-0.5 rounded-full mb-1 ${bgEtiqueta} ${colorEtiqueta}`;
-      etiquetaNivel.textContent = textoNivel;
-
-      titulo.style.color = colorHex;
-      titulo.textContent = textoTitulo;
-
-      const itemsFicha = [...(fichaExtra || [])];
-      if (detallesDominios && detallesDominios.length > 0) {
-        detallesDominios.forEach(d => {
-          itemsFicha.push({
-            etiqueta: `Enlace (${d.url})`,
-            valor: `Dominio principal: ${d.principal} · ${d.estado}`
-          });
-        });
-      }
-
-      if (itemsFicha.length > 0) {
-        fichaTecnica.innerHTML = itemsFicha.map(item => `
-          <div class="bg-white border border-slate-200 rounded-xl px-3.5 py-2.5">
-            <span class="block text-xs font-bold text-slate-500">${item.etiqueta}</span>
-            <span class="text-sm font-extrabold text-slate-900 break-all">${item.valor}</span>
-          </div>
-        `).join('');
-        fichaTecnica.classList.remove('hidden');
-      } else {
-        fichaTecnica.classList.add('hidden');
-      }
-
-      listaMotivos.innerHTML = alertas.map(motivo => `<li>${motivo}</li>`).join('');
-      consejoBox.className = `mt-5 rounded-xl p-4 sm:p-5 flex items-start gap-3 ${bgConsejo}`;
-      consejoTexto.textContent = textoConsejo;
-
-      caja.classList.remove('hidden');
-      caja.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
-    }
+    });
   </script>
 </body>
 </html>
