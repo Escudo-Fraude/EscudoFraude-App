@@ -10,6 +10,7 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
   <script src="https://cdn.jsdelivr.net/npm/qrcodejs@1.0.0/qrcode.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/tesseract.js@5/dist/tesseract.min.js"></script>
   <script>
     tailwind.config = {
       theme: {
@@ -157,7 +158,7 @@
         <span class="text-xs font-bold uppercase tracking-wider text-emeraldbrand-800">Herramienta Web Gratuita</span>
         <h2 class="text-2xl sm:text-4xl font-extrabold text-slate-900">Analizador Anti-Estafas en Vivo</h2>
         <p class="text-sm sm:text-base text-slate-600">
-          Pega el contenido sospechoso o sube un archivo local. El análisis se realiza <strong>100 % en tu propio dispositivo</strong> sin enviar datos a ningún servidor.
+          Pega el contenido sospechoso o sube un archivo o captura de pantalla. El análisis se realiza <strong>100 % en tu propio dispositivo</strong> sin enviar datos a ningún servidor.
         </p>
       </div>
 
@@ -175,14 +176,14 @@
           <div class="bg-slate-50 rounded-xl border border-dashed border-slate-300 p-4 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
             <div class="space-y-0.5">
               <label for="input-archivo-local" class="block text-xs font-extrabold uppercase tracking-wide text-slate-800">
-                📁 Cargar archivo local (mensaje o correo)
+                📁 Cargar archivo o imagen (mensaje, correo o captura)
               </label>
               <p id="estado-archivo-local" class="text-xs text-slate-600">
-                Selecciona un archivo de texto o correo (.txt, .eml, .html, .csv, .log, .md) desde tu dispositivo.
+                Selecciona un archivo (.txt, .eml, .html, .csv, .log, .md) o una imagen (.jpg, .png, .webp) desde tu dispositivo.
               </p>
             </div>
             <div class="flex items-center gap-2 shrink-0">
-              <input id="input-archivo-local" type="file" accept=".txt,.eml,.html,.htm,.csv,.log,.md,text/*" onchange="cargarArchivoLocal(event)" class="hidden">
+              <input id="input-archivo-local" type="file" accept=".txt,.eml,.html,.htm,.csv,.log,.md,.jpg,.jpeg,.png,.webp,text/*,image/*" onchange="cargarArchivoLocal(event)" class="hidden">
               <label for="input-archivo-local" class="cursor-pointer inline-flex items-center justify-center gap-2 bg-white hover:bg-emerald-50 text-emeraldbrand-800 font-bold text-xs sm:text-sm px-4 py-2.5 rounded-xl border border-emerald-300 shadow-2xs transition">
                 <span>Seleccionar archivo</span>
               </label>
@@ -376,10 +377,10 @@
         <div class="w-full md:w-96 shrink-0 bg-slate-50 rounded-xl border border-slate-200 p-4 space-y-3">
           <div class="grid grid-cols-2 gap-2">
             <button id="pestana-gc" type="button" onclick="cambiarPestanaFuerzas('gc')" class="py-2 px-3 rounded-lg border text-xs font-extrabold bg-emeraldbrand-800 text-white border-emeraldbrand-800 transition">
-              Guardia Civil (GC)
+              2.º Guardia Civil (GC)
             </button>
             <button id="pestana-cnp" type="button" onclick="cambiarPestanaFuerzas('cnp')" class="py-2 px-3 rounded-lg border text-xs font-extrabold bg-white text-slate-700 border-slate-300 hover:bg-slate-100 transition">
-              Policía Nacional (CNP)
+              3.º Policía Nacional (CNP)
             </button>
           </div>
 
@@ -619,15 +620,57 @@
       }
     }
 
-    function cargarArchivoLocal(event) {
+    async function cargarArchivoLocal(event) {
       const file = event.target.files && event.target.files[0];
       const estadoEl = document.getElementById('estado-archivo-local');
       if (!file) return;
 
+      const nombreLower = file.name.toLowerCase();
+      const esImagen = (file.type && file.type.startsWith('image/')) || /\.(jpg|jpeg|png|webp|gif|bmp)$/i.test(nombreLower);
+
+      if (esImagen) {
+        if (estadoEl) {
+          estadoEl.textContent = `Leyendo texto de la imagen (${file.name})...`;
+        }
+        if (typeof Tesseract === 'undefined') {
+          if (estadoEl) {
+            estadoEl.textContent = `No se pudo cargar el lector OCR para ${file.name}. Comprueba tu conexión o pega el texto manualmente.`;
+          }
+          return;
+        }
+
+        try {
+          const worker = await Tesseract.createWorker('spa', 1, {
+            logger: (m) => {
+              if (m.status === 'recognizing text' && typeof m.progress === 'number' && estadoEl) {
+                const pct = Math.round(m.progress * 100);
+                estadoEl.textContent = `Leyendo texto de la imagen (${file.name}): ${pct}%`;
+              }
+            }
+          });
+          const { data } = await worker.recognize(file);
+          await worker.terminate();
+
+          const textoExtraido = (data && data.text ? data.text : '').trim();
+          document.getElementById('input-texto').value = textoExtraido;
+
+          if (estadoEl) {
+            estadoEl.textContent = textoExtraido
+              ? `Texto extraído de la imagen: ${file.name}`
+              : `No se detectó texto legible en ${file.name}.`;
+          }
+          analizarContenido();
+        } catch (err) {
+          if (estadoEl) {
+            estadoEl.textContent = `Error al leer la imagen ${file.name}. Inténtalo de nuevo o pega el texto.`;
+          }
+        }
+        return;
+      }
+
       const reader = new FileReader();
       reader.onload = function(e) {
         const contenido = String(e.target.result || '');
-        const nombreLower = file.name.toLowerCase();
 
         const fromMatch = contenido.match(/^from:\s*(.+)$/im);
         const subjectMatch = contenido.match(/^subject:\s*(.+)$/im);
@@ -883,7 +926,7 @@
       const fileInput = document.getElementById('input-archivo-local');
       if (fileInput) fileInput.value = '';
       const estadoArchivo = document.getElementById('estado-archivo-local');
-      if (estadoArchivo) estadoArchivo.textContent = 'Selecciona un archivo de texto o correo (.txt, .eml, .html, .csv, .log, .md) desde tu dispositivo.';
+      if (estadoArchivo) estadoArchivo.textContent = 'Selecciona un archivo (.txt, .eml, .html, .csv, .log, .md) o una imagen (.jpg, .png, .webp) desde tu dispositivo.';
       document.getElementById('panel-resultado').classList.add('hidden');
     }
 
