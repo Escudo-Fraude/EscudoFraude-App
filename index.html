@@ -55,8 +55,8 @@
 <body class="bg-slate-50 antialiased selection:bg-emerald-200 selection:text-emerald-950">
 
   <header class="sticky top-0 z-40 bg-white/95 backdrop-blur border-b border-slate-200">
-    <div class="max-w-6xl mx-auto px-4 sm:px-6 h-16 flex items-center justify-between">
-      <a href="#" class="flex items-center gap-2.5 group">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6 h-16 flex items-center justify-between gap-2">
+      <a href="#" class="flex items-center gap-2.5 group shrink-0">
         <div class="w-9 h-9 rounded-xl bg-emeraldbrand-800 text-white flex items-center justify-center shadow-sm group-hover:bg-emeraldbrand-900 transition">
           <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
             <path stroke-linecap="round" stroke-linejoin="round" d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/>
@@ -65,21 +65,44 @@
         </div>
         <div>
           <span class="font-extrabold text-lg tracking-tight text-slate-900">Escudo<span class="text-emeraldbrand-800">Fraude</span></span>
-          <span class="hidden sm:inline-block ml-2 text-xs font-semibold px-2 py-0.5 rounded-full bg-emerald-50 text-emeraldbrand-800 border border-emerald-200">Gratis · Sin anuncios</span>
+          <span class="hidden lg:inline-block ml-2 text-xs font-semibold px-2 py-0.5 rounded-full bg-emerald-50 text-emeraldbrand-800 border border-emerald-200">Gratis · Sin anuncios</span>
         </div>
       </a>
 
-      <nav class="hidden md:flex items-center gap-6 text-sm font-medium text-slate-600">
-        <a href="#analizador" class="hover:text-emeraldbrand-800 transition">Analizador Web</a>
-        <a href="#descarga" class="hover:text-emeraldbrand-800 transition">App Android</a>
-        <a href="#instalar" class="hover:text-emeraldbrand-800 transition">Cómo instalar</a>
-        <button type="button" onclick="abrirIncidencias()" class="hover:text-emeraldbrand-800 transition cursor-pointer">Incidencias</button>
-        <a href="#emergencia" class="text-rose-700 font-semibold hover:text-rose-800 transition">SOS 017</a>
-      </nav>
+      <div class="flex items-center gap-3 sm:gap-5">
+        <!-- Menú desplegable superior de Estafas más frecuentes (Modus operandi) -->
+        <div id="contenedor-menu-estafas" class="relative">
+          <button id="btn-menu-estafas" type="button" onclick="toggleMenuEstafas(event)" aria-expanded="false" aria-haspopup="true" class="inline-flex items-center gap-1.5 px-3 py-2 rounded-lg text-xs sm:text-sm font-semibold text-amber-900 bg-amber-50 hover:bg-amber-100 border border-amber-300 transition cursor-pointer">
+            <svg class="w-4 h-4 text-amber-600 shrink-0" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M15 17h5l-1.405-1.405A2.032 2.032 0 0118 14.158V11a6.002 6.002 0 00-4-5.659V5a2 2 0 10-4 0v.341C7.67 6.165 6 8.388 6 11v3.159c0 .538-.214 1.055-.595 1.436L4 17h5m6 0v1a3 3 0 11-6 0v-1m6 0H9"/>
+            </svg>
+            <span>Estafas frecuentes</span>
+            <svg id="icono-flecha-estafas" class="w-3.5 h-3.5 text-amber-700 transition-transform" fill="none" stroke="currentColor" stroke-width="2.4" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M19 9l-7 7-7-7"/>
+            </svg>
+          </button>
 
-      <a href="#analizador" class="inline-flex items-center gap-1.5 bg-emeraldbrand-800 hover:bg-emeraldbrand-900 text-white text-sm font-semibold px-4 py-2 rounded-lg shadow-sm transition">
-        <span>Probar ahora</span>
-      </a>
+          <div id="dropdown-estafas" class="hidden absolute right-0 sm:left-0 sm:right-auto mt-2 w-80 sm:w-96 bg-white rounded-2xl border border-slate-200 shadow-xl py-2 z-50">
+            <div class="px-4 py-2 border-b border-slate-100">
+              <p class="text-[11px] font-extrabold uppercase tracking-wider text-emeraldbrand-800">Estafas más frecuentes (Modus operandi)</p>
+              <p class="text-xs text-slate-500 mt-0.5">Selecciona una modalidad para ver cómo actúa y cómo protegerte</p>
+            </div>
+            <div id="lista-dropdown-estafas" class="divide-y divide-slate-100 max-h-[70vh] overflow-y-auto"></div>
+          </div>
+        </div>
+
+        <nav class="hidden md:flex items-center gap-5 text-sm font-medium text-slate-600">
+          <a href="#analizador" class="hover:text-emeraldbrand-800 transition">Analizador Web</a>
+          <a href="#descarga" class="hover:text-emeraldbrand-800 transition">App Android</a>
+          <a href="#instalar" class="hover:text-emeraldbrand-800 transition">Cómo instalar</a>
+          <button type="button" onclick="abrirIncidencias()" class="hover:text-emeraldbrand-800 transition cursor-pointer">Incidencias</button>
+          <a href="#emergencia" class="text-rose-700 font-semibold hover:text-rose-800 transition">SOS 017</a>
+        </nav>
+
+        <a href="#analizador" class="hidden sm:inline-flex items-center gap-1.5 bg-emeraldbrand-800 hover:bg-emeraldbrand-900 text-white text-sm font-semibold px-4 py-2 rounded-lg shadow-sm transition shrink-0">
+          <span>Probar ahora</span>
+        </a>
+      </div>
     </div>
   </header>
 
@@ -245,7 +268,7 @@
             </div>
 
             <div class="bg-white/80 rounded-xl p-4 border border-black/10 text-xs sm:text-sm text-slate-700">
-              <strong>Consejo de seguridad:</strong> Nunca introduzcas contraseñas, códigos SMS ni datos de tarjeta desde enlaces recibidos por mensaje. Si tienes dudas, entra tú mismo escribiendo la dirección oficial en el navegador o llama al teléfono oficial de la entidad.
+              <strong>Consejo de seguridad:</strong> Nunca introduzcas contraseñas, códigos SMS ni datos de tarjeta desde enlaces recibidos por mensaje. Nunca se remite fotografía del documento nacional de identidad, pasaporte o permiso de conducir. Si tienes dudas, entra tú mismo escribiendo la dirección oficial en el navegador o llama al teléfono oficial de la entidad.
             </div>
           </div>
         </div>
@@ -470,6 +493,45 @@
     </div>
   </footer>
 
+  <!-- Modal de Detalle de Estafa Frecuente (Modus operandi extraídos de la app) -->
+  <div id="modal-estafa-frecuente" style="display: none;" class="fixed inset-0 z-50 items-center justify-center bg-slate-950/75 p-4" onclick="if(event.target === this) cerrarDetalleEstafa()">
+    <div class="bg-white rounded-2xl border border-slate-200 max-w-xl w-full max-h-[88vh] flex flex-col shadow-2xl overflow-hidden">
+      <div class="flex items-start justify-between gap-3 px-6 py-4 border-b border-slate-200 bg-slate-50">
+        <div class="flex items-center gap-2.5">
+          <div class="w-9 h-9 rounded-xl bg-emeraldbrand-800 text-white flex items-center justify-center shrink-0">
+            <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M12 9v2m0 4h.01M10.29 3.86L1.82 18a2 2 0 001.71 3h16.94a2 2 0 001.71-3L13.71 3.86a2 2 0 00-3.42 0z"/>
+            </svg>
+          </div>
+          <h3 id="modal-estafa-titulo" class="text-base sm:text-lg font-extrabold text-emeraldbrand-800 leading-snug"></h3>
+        </div>
+        <button type="button" onclick="cerrarDetalleEstafa()" class="w-8 h-8 rounded-lg text-slate-500 hover:text-slate-900 hover:bg-slate-200 flex items-center justify-center font-bold transition shrink-0" aria-label="Cerrar">✕</button>
+      </div>
+
+      <div class="p-6 overflow-y-auto space-y-4 text-sm text-slate-700 leading-relaxed">
+        <div>
+          <span id="modal-estafa-canal" class="inline-flex items-center px-3 py-1 rounded-full text-xs font-extrabold bg-rose-50 text-rose-800 border border-rose-200"></span>
+        </div>
+
+        <p id="modal-estafa-descripcion" class="text-sm sm:text-base text-slate-800 leading-relaxed"></p>
+
+        <div class="p-4 rounded-xl bg-amber-50 border border-amber-300 flex items-start gap-3">
+          <span class="text-amber-600 text-lg shrink-0">🛡️</span>
+          <p id="modal-estafa-clave" class="text-xs sm:text-sm font-semibold text-slate-900 leading-relaxed"></p>
+        </div>
+      </div>
+
+      <div class="px-6 py-3.5 border-t border-slate-200 bg-slate-50 flex flex-wrap items-center justify-between gap-2">
+        <button id="btn-probar-ejemplo-modal" type="button" class="bg-amber-100 hover:bg-amber-200 text-amber-950 text-xs sm:text-sm font-bold px-4 py-2 rounded-xl border border-amber-300 transition cursor-pointer">
+          Probar ejemplo en el analizador
+        </button>
+        <button type="button" onclick="cerrarDetalleEstafa()" class="bg-emeraldbrand-800 hover:bg-emeraldbrand-900 text-white text-xs sm:text-sm font-bold px-5 py-2 rounded-xl transition cursor-pointer">
+          Entendido
+        </button>
+      </div>
+    </div>
+  </div>
+
   <!-- Modal de Incidencias con envío directo sin mostrar correo -->
   <div id="modal-incidencias" style="display: none;" class="fixed inset-0 z-50 items-center justify-center bg-slate-950/75 p-4" onclick="if(event.target === this) cerrarIncidencias()">
     <div class="bg-white rounded-2xl border border-slate-200 max-w-lg w-full max-h-[90vh] flex flex-col shadow-2xl overflow-hidden">
@@ -534,6 +596,166 @@
     let modoActual = 'sms';
 
     const WEB3FORMS_ACCESS_KEY = '5f350748-35d3-4b49-b752-61a1e9aabf85';
+
+    // Datos extraídos directamente de _estafasFrecuentes en lib/main.dart de la app Android
+    const ESTAFAS_FRECUENTES_APP = [
+      {
+        titulo: 'Vishing: Suplantación telefónica y falsa asistencia técnica',
+        canal: 'SMS y posterior llamada',
+        descripcion:
+          'Te llaman apareciendo en pantalla el número real de tu banco o soporte técnico, alertando de que se han bloqueado una serie de transferencias sospechosas, un acceso no autorizado o compras fraudulentas, todo ello para pedirte que realices transferencias a una supuesta cuenta segura, que facilites los códigos SMS que llegan a tu teléfono o para que instales una app de control remoto.',
+        clave:
+          'No entres en pánico, cuelga inmediatamente y llama tú mismo al teléfono oficial de tu entidad bancaria o comprueba los movimientos desde la banca online solo introduciendo tus credenciales en la app oficial. Nunca instales apps de control remoto ni facilites códigos personales o que te lleguen por SMS. TU BANCO NUNCA TE PEDIRÁ LOS CÓDIGOS QUE TE LLEGAN POR SMS. Nunca se remite fotografía del documento nacional de identidad, pasaporte o permiso de conducir.',
+        ejemploModo: 'sms',
+        ejemploTexto:
+          'AVISO BANCO: Se ha detectado un acceso no autorizado y una transferencia bloqueada en su cuenta. Un gestor le llamara en breve. Facilitele el codigo SMS de verificacion o acceda a https://seguridad-banca-verificacion.online'
+      },
+      {
+        titulo: 'Estafa del hijo/a en apuros',
+        canal: 'WhatsApp',
+        descripcion:
+          'Te escriben desde un número desconocido quien dice ser tu hijo/a, que se le ha roto el móvil y necesita una transferencia o Bizum urgente para comprar uno o salir de un problema en el que se ha metido.',
+        clave:
+          'Tranquilidad, nada es tan urgente. Llama siempre al número habitual de tu hijo/a antes de enviar un céntimo o realiza una pregunta que solo conoce tu ámbito familiar (palabra en clave).',
+        ejemploModo: 'sms',
+        ejemploTexto:
+          'Hola mama, se me ha roto el movil y este es mi numero nuevo. Estoy en un apuro y necesito que me hagas un Bizum urgente de 350 euros.'
+      },
+      {
+        titulo: 'Falso SMS de Paquetería / Aduanas',
+        canal: 'SMS',
+        descripcion:
+          'Supuestos mensajes de Correos, DHL o Seur pidiendo pagar 1,99€ o 2,99€ en un enlace para liberar un paquete.',
+        clave:
+          'El objetivo no son los 2€, sino robar los datos de tu tarjeta cuando los introduces. Nunca se remite fotografía del documento nacional de identidad, pasaporte o permiso de conducir.',
+        ejemploModo: 'sms',
+        ejemploTexto:
+          'CORREOS: Su paquete #ES84920 no ha podido entregarse por direccion incompleta. Actualice sus datos y abone 1,99 EUR de tasas en las proximas 24h: https://bit.ly/correos-entrega-es'
+      },
+      {
+        titulo: 'Bizum inverso',
+        canal: 'Bizum',
+        descripcion:
+          'Tienes un anuncio de venta de un producto en portales de segunda mano (Wallapop, Vinted, Milanuncios...) y contactan interesados en la compra pidiendo salir de la plataforma para hablar y realizar el pago por Bizum.',
+        clave:
+          'Ese supuesto pago con Bizum no es un envío de dinero sino una solicitud, por lo que si aceptas, en vez de recibir el dinero lo envías.',
+        ejemploModo: 'sms',
+        ejemploTexto:
+          'Hola, me interesa tu anuncio de Wallapop. Te paso el pago por Bizum ahora mismo, solo tienes que aceptar la solicitud en tu movil.'
+      },
+      {
+        titulo: 'Falsa multa de la DGT o Hacienda',
+        canal: 'Email / SMS',
+        descripcion:
+          'Avisan de una multa pendiente de pago urgente con descuento si pagas hoy mismo pulsando un enlace.',
+        clave:
+          'Tráfico y Hacienda notifican por correo certificado o en la Carpeta Ciudadana, nunca por SMS. Nunca se remite fotografía del documento nacional de identidad, pasaporte o permiso de conducir.',
+        ejemploModo: 'sms',
+        ejemploTexto:
+          'DGT: le consta una notificacion de multa pendiente con un 50% de descuento si abona en 24 horas. Consulte su expediente aqui: https://dgt.es.tramite-multa.top'
+      },
+      {
+        titulo: 'Estafa de trabajos',
+        canal: 'WhatsApp / Telegram / SMS',
+        descripcion:
+          'Te ofrecen un supuesto empleo fácil desde casa pagando por dar "likes" a vídeos o publicaciones, seguir cuentas o completar tareas sencillas. Al principio suelen enviar algún ingreso pequeño para ganarse tu confianza, pero después te piden adelantar o depositar tu propio dinero para acceder a tareas con mayores comisiones o recuperar lo supuestamente ganado.',
+        clave:
+          'En un empleo real nunca tienes que pagar ni depositar dinero para cobrar un sueldo o comisión. Si te piden un adelanto o transferir fondos, corta el contacto y bloquea el número. Nunca se remite fotografía del documento nacional de identidad, pasaporte o permiso de conducir.',
+        ejemploModo: 'sms',
+        ejemploTexto:
+          'Oferta de trabajo desde casa sin experiencia: gana 150 EUR al dia dando likes a videos. Escribenos por Telegram y realiza un deposito inicial para activar tus tareas con mayores comisiones.'
+      }
+    ];
+
+    function inicializarMenuEstafas() {
+      const lista = document.getElementById('lista-dropdown-estafas');
+      if (!lista) return;
+      lista.innerHTML = '';
+
+      ESTAFAS_FRECUENTES_APP.forEach((estafa, idx) => {
+        const btn = document.createElement('button');
+        btn.type = 'button';
+        btn.className = 'w-full text-left px-4 py-3 hover:bg-emerald-50/80 transition flex items-start gap-3 cursor-pointer';
+        btn.onclick = () => {
+          cerrarMenuEstafas();
+          abrirDetalleEstafa(idx);
+        };
+        btn.innerHTML = `
+          <span class="text-amber-500 mt-0.5 shrink-0 font-bold">⚠️</span>
+          <div class="min-w-0 flex-1">
+            <p class="text-xs sm:text-sm font-bold text-slate-900 leading-snug">${estafa.titulo}</p>
+            <p class="text-[11px] font-semibold text-slate-500 mt-0.5">Canal: ${estafa.canal}</p>
+          </div>
+        `;
+        lista.appendChild(btn);
+      });
+    }
+
+    function toggleMenuEstafas(event) {
+      if (event) event.stopPropagation();
+      const dropdown = document.getElementById('dropdown-estafas');
+      const btn = document.getElementById('btn-menu-estafas');
+      const flecha = document.getElementById('icono-flecha-estafas');
+      if (!dropdown || !btn) return;
+
+      const estabaOculto = dropdown.classList.contains('hidden');
+      if (estabaOculto) {
+        dropdown.classList.remove('hidden');
+        btn.setAttribute('aria-expanded', 'true');
+        if (flecha) flecha.classList.add('rotate-180');
+      } else {
+        cerrarMenuEstafas();
+      }
+    }
+
+    function cerrarMenuEstafas() {
+      const dropdown = document.getElementById('dropdown-estafas');
+      const btn = document.getElementById('btn-menu-estafas');
+      const flecha = document.getElementById('icono-flecha-estafas');
+      if (dropdown) dropdown.classList.add('hidden');
+      if (btn) btn.setAttribute('aria-expanded', 'false');
+      if (flecha) flecha.classList.remove('rotate-180');
+    }
+
+    function abrirDetalleEstafa(indice) {
+      const estafa = ESTAFAS_FRECUENTES_APP[indice];
+      const modal = document.getElementById('modal-estafa-frecuente');
+      if (!estafa || !modal) return;
+
+      document.getElementById('modal-estafa-titulo').textContent = estafa.titulo;
+      document.getElementById('modal-estafa-canal').textContent = estafa.canal;
+      document.getElementById('modal-estafa-descripcion').textContent = estafa.descripcion;
+      document.getElementById('modal-estafa-clave').textContent = estafa.clave;
+
+      const btnProbar = document.getElementById('btn-probar-ejemplo-modal');
+      if (btnProbar) {
+        btnProbar.onclick = () => {
+          cerrarDetalleEstafa();
+          cambiarModo(estafa.ejemploModo || 'sms');
+          document.getElementById('input-texto').value = estafa.ejemploTexto || '';
+          const seccion = document.getElementById('analizador');
+          if (seccion) seccion.scrollIntoView({ behavior: 'smooth', block: 'start' });
+          analizarContenido();
+        };
+      }
+
+      modal.style.display = 'flex';
+      document.body.style.overflow = 'hidden';
+    }
+
+    function cerrarDetalleEstafa() {
+      const modal = document.getElementById('modal-estafa-frecuente');
+      if (!modal) return;
+      modal.style.display = 'none';
+      document.body.style.overflow = '';
+    }
+
+    document.addEventListener('click', (e) => {
+      const contenedor = document.getElementById('contenedor-menu-estafas');
+      if (contenedor && !contenedor.contains(e.target)) {
+        cerrarMenuEstafas();
+      }
+    });
 
     function abrirIncidencias() {
       const modal = document.getElementById('modal-incidencias');
@@ -748,6 +970,7 @@
     }
 
     window.addEventListener('DOMContentLoaded', () => {
+      inicializarMenuEstafas();
       generarCodigoQR();
       inicializarContadores();
     });
@@ -800,6 +1023,8 @@
 
     document.addEventListener('keydown', (e) => {
       if (e.key === 'Escape') {
+        cerrarMenuEstafas();
+        cerrarDetalleEstafa();
         cerrarLegal();
         cerrarIncidencias();
       }
@@ -1038,6 +1263,13 @@
           (lower.includes('movil roto') || lower.includes('móvil roto') || lower.includes('numero nuevo') || lower.includes('número nuevo') || lower.includes('transferencia') || lower.includes('bizum'))) {
         puntos += 55;
         motivos.push('Patrón clásico de <strong>estafa del hijo en apuros</strong> (suplantación familiar pidiendo dinero desde un número nuevo).');
+      }
+
+      const patronesEmpleo = ['trabajo desde casa', 'teletrabajo', 'gana al dia', 'gana al día', 'likes', 'tareas', 'comisiones'];
+      const ganchoEmpleo = ['telegram', 'whatsapp', 'deposito', 'depósito', 'depositar', 'adelanto', 'sin experiencia'];
+      if (patronesEmpleo.some(p => lower.includes(p)) && ganchoEmpleo.some(g => lower.includes(g))) {
+        puntos += 50;
+        motivos.push('Patrón de <strong>estafa de trabajos</strong>: promesa de ganancias fáciles por dar "likes" o tareas con desvío a mensajería o depósitos previos.');
       }
 
       puntos = Math.min(puntos, 100);
