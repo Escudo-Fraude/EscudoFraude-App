@@ -50,6 +50,19 @@
       margin: 0 auto;
       border-radius: 0.5rem;
     }
+    .modal-overlay {
+      display: none;
+      position: fixed;
+      inset: 0;
+      z-index: 60;
+      align-items: center;
+      justify-content: center;
+      background-color: rgba(2, 6, 23, 0.75);
+      padding: 1rem;
+    }
+    .modal-overlay.is-open {
+      display: flex;
+    }
   </style>
 </head>
 <body class="bg-slate-50 antialiased selection:bg-emerald-200 selection:text-emerald-950">
@@ -65,41 +78,44 @@
         </div>
         <div>
           <span class="font-extrabold text-lg tracking-tight text-slate-900">Escudo<span class="text-emeraldbrand-800">Fraude</span></span>
-          <span class="hidden lg:inline-block ml-2 text-xs font-semibold px-2 py-0.5 rounded-full bg-emerald-50 text-emeraldbrand-800 border border-emerald-200">Gratis · Sin anuncios</span>
+          <span class="hidden xl:inline-block ml-2 text-xs font-semibold px-2 py-0.5 rounded-full bg-emerald-50 text-emeraldbrand-800 border border-emerald-200">Gratis · Sin anuncios</span>
         </div>
       </a>
 
-      <div class="flex items-center gap-3 sm:gap-5">
+      <div class="flex items-center gap-2 sm:gap-4">
         <!-- Menú desplegable superior de Estafas más frecuentes (Modus operandi) -->
         <div id="contenedor-menu-estafas" class="relative">
-          <button id="btn-menu-estafas" type="button" onclick="toggleMenuEstafas(event)" aria-expanded="false" aria-haspopup="true" class="inline-flex items-center gap-1.5 px-3 py-2 rounded-lg text-xs sm:text-sm font-semibold text-amber-900 bg-amber-50 hover:bg-amber-100 border border-amber-300 transition cursor-pointer">
+          <button id="btn-menu-estafas" type="button" onclick="toggleMenuEstafas(event)" aria-expanded="false" aria-haspopup="true" aria-controls="dropdown-estafas" class="inline-flex items-center gap-1.5 px-3 py-2 rounded-lg text-xs sm:text-sm font-semibold text-amber-900 bg-amber-50 hover:bg-amber-100 border border-amber-300 transition cursor-pointer">
             <svg class="w-4 h-4 text-amber-600 shrink-0" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
               <path stroke-linecap="round" stroke-linejoin="round" d="M15 17h5l-1.405-1.405A2.032 2.032 0 0118 14.158V11a6.002 6.002 0 00-4-5.659V5a2 2 0 10-4 0v.341C7.67 6.165 6 8.388 6 11v3.159c0 .538-.214 1.055-.595 1.436L4 17h5m6 0v1a3 3 0 11-6 0v-1m6 0H9"/>
             </svg>
             <span>Estafas frecuentes</span>
-            <svg id="icono-flecha-estafas" class="w-3.5 h-3.5 text-amber-700 transition-transform" fill="none" stroke="currentColor" stroke-width="2.4" viewBox="0 0 24 24">
+            <svg id="icono-flecha-estafas" class="w-3.5 h-3.5 text-amber-700 transition-transform duration-200" fill="none" stroke="currentColor" stroke-width="2.4" viewBox="0 0 24 24">
               <path stroke-linecap="round" stroke-linejoin="round" d="M19 9l-7 7-7-7"/>
             </svg>
           </button>
 
-          <div id="dropdown-estafas" class="hidden absolute right-0 sm:left-0 sm:right-auto mt-2 w-80 sm:w-96 bg-white rounded-2xl border border-slate-200 shadow-xl py-2 z-50">
-            <div class="px-4 py-2 border-b border-slate-100">
-              <p class="text-[11px] font-extrabold uppercase tracking-wider text-emeraldbrand-800">Estafas más frecuentes (Modus operandi)</p>
-              <p class="text-xs text-slate-500 mt-0.5">Selecciona una modalidad para ver cómo actúa y cómo protegerte</p>
+          <div id="dropdown-estafas" role="menu" aria-labelledby="btn-menu-estafas" class="hidden fixed sm:absolute left-3 right-3 sm:left-auto sm:right-0 top-16 sm:top-full mt-0 sm:mt-2 sm:w-96 bg-white rounded-2xl border border-slate-200 shadow-xl py-2 z-50">
+            <div class="px-4 py-2 border-b border-slate-100 flex items-center justify-between gap-2">
+              <div>
+                <p class="text-[11px] font-extrabold uppercase tracking-wider text-emeraldbrand-800">Estafas más frecuentes (Modus operandi)</p>
+                <p class="text-xs text-slate-500 mt-0.5">Selecciona una modalidad para ver cómo actúa y cómo protegerte</p>
+              </div>
+              <button type="button" onclick="cerrarMenuEstafas()" class="sm:hidden text-slate-400 hover:text-slate-700 font-bold px-2 py-1" aria-label="Cerrar menú">✕</button>
             </div>
             <div id="lista-dropdown-estafas" class="divide-y divide-slate-100 max-h-[70vh] overflow-y-auto"></div>
           </div>
         </div>
 
-        <button type="button" onclick="abrirAvisos()" class="inline-flex items-center gap-1.5 px-3 py-2 rounded-lg text-xs sm:text-sm font-bold text-emeraldbrand-800 bg-emerald-50 hover:bg-emerald-100 border border-emerald-300 transition cursor-pointer shrink-0">
+        <button id="btn-abrir-avisos" type="button" onclick="abrirAvisos()" class="inline-flex items-center gap-1.5 px-3 py-2 rounded-lg text-xs sm:text-sm font-bold text-emeraldbrand-800 bg-emerald-50 hover:bg-emerald-100 border border-emerald-300 transition cursor-pointer shrink-0">
           <span>AVISOS</span>
         </button>
 
-        <nav class="hidden md:flex items-center gap-5 text-sm font-medium text-slate-600">
+        <nav class="hidden md:flex items-center gap-4 text-sm font-medium text-slate-600">
           <a href="#analizador" class="hover:text-emeraldbrand-800 transition">Analizador Web</a>
           <a href="#descarga" class="hover:text-emeraldbrand-800 transition">App Android</a>
           <a href="#instalar" class="hover:text-emeraldbrand-800 transition">Cómo instalar</a>
-          <button type="button" onclick="abrirIncidencias()" class="hover:text-emeraldbrand-800 transition cursor-pointer">Incidencias</button>
+          <button id="btn-nav-incidencias" type="button" onclick="abrirIncidencias()" class="hover:text-emeraldbrand-800 transition cursor-pointer">Incidencias</button>
           <a href="#emergencia" class="text-rose-700 font-semibold hover:text-rose-800 transition">SOS 017</a>
         </nav>
 
@@ -191,10 +207,10 @@
 
       <div class="bg-white rounded-2xl border border-slate-200 shadow-md overflow-hidden">
         <div class="grid grid-cols-2 border-b border-slate-200 bg-slate-50 p-2 gap-2">
-          <button id="tab-sms" type="button" onclick="cambiarModo('sms')" class="tab-active py-3 px-4 rounded-xl border text-sm sm:text-base font-bold transition flex items-center justify-center gap-2">
+          <button id="tab-sms" type="button" onclick="cambiarModo('sms')" class="tab-active py-3 px-4 rounded-xl border text-sm sm:text-base font-bold transition flex items-center justify-center gap-2 cursor-pointer">
             <span>💬 SMS, WhatsApp o Enlace</span>
           </button>
-          <button id="tab-email" type="button" onclick="cambiarModo('email')" class="tab-inactive py-3 px-4 rounded-xl border text-sm sm:text-base font-bold transition flex items-center justify-center gap-2">
+          <button id="tab-email" type="button" onclick="cambiarModo('email')" class="tab-inactive py-3 px-4 rounded-xl border text-sm sm:text-base font-bold transition flex items-center justify-center gap-2 cursor-pointer">
             <span>✉️ Correo Electrónico</span>
           </button>
         </div>
@@ -232,19 +248,19 @@
             <div class="flex flex-wrap items-center justify-between gap-2 mb-1.5">
               <label id="label-texto" for="input-texto" class="block text-xs font-bold uppercase tracking-wide text-slate-700">Pega aquí el mensaje o enlace sospechoso</label>
               <div class="flex flex-wrap gap-1.5">
-                <button type="button" onclick="cargarEjemplo('sms_estafa')" class="text-xs font-semibold px-2.5 py-1 rounded-md bg-rose-50 text-rose-700 hover:bg-rose-100 border border-rose-200 transition">Ejemplo SMS Estafa</button>
-                <button type="button" onclick="cargarEjemplo('email_estafa')" class="text-xs font-semibold px-2.5 py-1 rounded-md bg-amber-50 text-amber-800 hover:bg-amber-100 border border-amber-200 transition">Ejemplo Correo Falso</button>
-                <button type="button" onclick="cargarEjemplo('legitimo')" class="text-xs font-semibold px-2.5 py-1 rounded-md bg-emerald-50 text-emeraldbrand-800 hover:bg-emerald-100 border border-emerald-200 transition">Ejemplo Legítimo</button>
+                <button type="button" onclick="cargarEjemplo('sms_estafa')" class="text-xs font-semibold px-2.5 py-1 rounded-md bg-rose-50 text-rose-700 hover:bg-rose-100 border border-rose-200 transition cursor-pointer">Ejemplo SMS Estafa</button>
+                <button type="button" onclick="cargarEjemplo('email_estafa')" class="text-xs font-semibold px-2.5 py-1 rounded-md bg-amber-50 text-amber-800 hover:bg-amber-100 border border-amber-200 transition cursor-pointer">Ejemplo Correo Falso</button>
+                <button type="button" onclick="cargarEjemplo('legitimo')" class="text-xs font-semibold px-2.5 py-1 rounded-md bg-emerald-50 text-emeraldbrand-800 hover:bg-emerald-100 border border-emerald-200 transition cursor-pointer">Ejemplo Legítimo</button>
               </div>
             </div>
             <textarea id="input-texto" rows="5" placeholder="Pega aquí el texto del SMS, mensaje de WhatsApp, enlace web o cuerpo del correo electrónico..." class="w-full rounded-xl border border-slate-300 p-4 text-sm sm:text-base focus:outline-none focus:ring-2 focus:ring-emeraldbrand-800 focus:border-emeraldbrand-800"></textarea>
           </div>
 
           <div class="flex flex-col sm:flex-row gap-3">
-            <button type="button" onclick="analizarContenido()" class="flex-1 bg-emeraldbrand-800 hover:bg-emeraldbrand-900 text-white font-bold py-3.5 px-6 rounded-xl shadow-sm transition text-base">
+            <button type="button" onclick="analizarContenido()" class="flex-1 bg-emeraldbrand-800 hover:bg-emeraldbrand-900 text-white font-bold py-3.5 px-6 rounded-xl shadow-sm transition text-base cursor-pointer">
               🔍 Analizar ahora
             </button>
-            <button type="button" onclick="limpiarFormulario()" class="sm:w-auto bg-slate-100 hover:bg-slate-200 text-slate-700 font-semibold py-3.5 px-5 rounded-xl transition text-sm">
+            <button type="button" onclick="limpiarFormulario()" class="sm:w-auto bg-slate-100 hover:bg-slate-200 text-slate-700 font-semibold py-3.5 px-5 rounded-xl transition text-sm cursor-pointer">
               Limpiar
             </button>
           </div>
@@ -395,7 +411,7 @@
             <a href="tel:017" class="inline-flex items-center justify-center gap-2 bg-rose-700 hover:bg-rose-800 text-white font-extrabold px-5 py-3 rounded-xl shadow-sm transition text-sm">
               <span>📞 Llamar al 017 (INCIBE)</span>
             </a>
-            <a href="https://www.incibe.es/ciudadania/avisos" target="_blank" rel="noopener" class="inline-flex items-center justify-center gap-2 bg-slate-100 hover:bg-slate-200 text-slate-800 font-bold px-4 py-3 rounded-xl text-xs transition">
+            <a href="https://www.incibe.es/ciudadania/avisos" target="_blank" rel="noopener noreferrer" class="inline-flex items-center justify-center gap-2 bg-slate-100 hover:bg-slate-200 text-slate-800 font-bold px-4 py-3 rounded-xl text-xs transition">
               <span>Web oficial INCIBE Ciudadanía ↗</span>
             </a>
           </div>
@@ -403,10 +419,10 @@
 
         <div class="w-full md:w-96 shrink-0 bg-slate-50 rounded-xl border border-slate-200 p-4 space-y-3">
           <div class="grid grid-cols-2 gap-2">
-            <button id="pestana-gc" type="button" onclick="cambiarPestanaFuerzas('gc')" class="py-2 px-3 rounded-lg border text-xs font-extrabold bg-emeraldbrand-800 text-white border-emeraldbrand-800 transition">
+            <button id="pestana-gc" type="button" onclick="cambiarPestanaFuerzas('gc')" class="py-2 px-3 rounded-lg border text-xs font-extrabold bg-emeraldbrand-800 text-white border-emeraldbrand-800 transition cursor-pointer">
               Guardia Civil (GC)
             </button>
-            <button id="pestana-cnp" type="button" onclick="cambiarPestanaFuerzas('cnp')" class="py-2 px-3 rounded-lg border text-xs font-extrabold bg-white text-slate-700 border-slate-300 hover:bg-slate-100 transition">
+            <button id="pestana-cnp" type="button" onclick="cambiarPestanaFuerzas('cnp')" class="py-2 px-3 rounded-lg border text-xs font-extrabold bg-white text-slate-700 border-slate-300 hover:bg-slate-100 transition cursor-pointer">
               Policía Nacional (CNP)
             </button>
           </div>
@@ -417,7 +433,7 @@
                 Cita previa denuncias GC
               </summary>
               <div class="px-3 pb-3 pt-1 border-t border-slate-100">
-                <a href="https://ssweb.seap.minhap.es/icpplus/citar?org=GCDEN" target="_blank" rel="noopener" class="block text-xs font-semibold text-emeraldbrand-800 hover:underline break-all">
+                <a href="https://ssweb.seap.minhap.es/icpplus/citar?org=GCDEN" target="_blank" rel="noopener noreferrer" class="block text-xs font-semibold text-emeraldbrand-800 hover:underline break-all">
                   https://ssweb.seap.minhap.es/icpplus/citar?org=GCDEN ↗
                 </a>
               </div>
@@ -428,7 +444,7 @@
                 Sede electrónica denuncias GC
               </summary>
               <div class="px-3 pb-3 pt-1 border-t border-slate-100">
-                <a href="https://guardiacivil.sede.gob.es/categoria?idCat=100375" target="_blank" rel="noopener" class="block text-xs font-semibold text-emeraldbrand-800 hover:underline break-all">
+                <a href="https://guardiacivil.sede.gob.es/categoria?idCat=100375" target="_blank" rel="noopener noreferrer" class="block text-xs font-semibold text-emeraldbrand-800 hover:underline break-all">
                   https://guardiacivil.sede.gob.es/categoria?idCat=100375 ↗
                 </a>
               </div>
@@ -441,7 +457,7 @@
                 Denuncias online CNP
               </summary>
               <div class="px-3 pb-3 pt-1 border-t border-slate-100">
-                <a href="https://denuncias.policia.es/" target="_blank" rel="noopener" class="block text-xs font-semibold text-emeraldbrand-800 hover:underline break-all">
+                <a href="https://denuncias.policia.es/" target="_blank" rel="noopener noreferrer" class="block text-xs font-semibold text-emeraldbrand-800 hover:underline break-all">
                   https://denuncias.policia.es/ ↗
                 </a>
               </div>
@@ -452,7 +468,7 @@
                 Información denuncias CNP
               </summary>
               <div class="px-3 pb-3 pt-1 border-t border-slate-100">
-                <a href="https://www.policia.es/_es/denuncias.php" target="_blank" rel="noopener" class="block text-xs font-semibold text-emeraldbrand-800 hover:underline break-all">
+                <a href="https://www.policia.es/_es/denuncias.php" target="_blank" rel="noopener noreferrer" class="block text-xs font-semibold text-emeraldbrand-800 hover:underline break-all">
                   https://www.policia.es/_es/denuncias.php ↗
                 </a>
               </div>
@@ -500,7 +516,7 @@
   </footer>
 
   <!-- Modal de AVISOS y modificaciones de la web/app -->
-  <div id="modal-avisos" style="display: none;" class="fixed inset-0 z-50 items-center justify-center bg-slate-950/75 p-4" onclick="if(event.target === this) cerrarAvisos()">
+  <div id="modal-avisos" role="dialog" aria-modal="true" aria-labelledby="titulo-modal-avisos" class="modal-overlay" onclick="if(event.target === this) cerrarAvisos()">
     <div class="bg-white rounded-2xl border border-slate-200 max-w-2xl w-full max-h-[85vh] flex flex-col shadow-2xl overflow-hidden">
       <div class="flex items-center justify-between px-6 py-4 border-b border-slate-200 bg-slate-50">
         <div class="flex items-center gap-2.5">
@@ -509,9 +525,9 @@
               <path stroke-linecap="round" stroke-linejoin="round" d="M11 5.882V19.24a1.76 1.76 0 01-3.417.592l-2.147-6.15M18 13a3 3 0 100-6M5.436 13.683A4.001 4.001 0 017 6h1.832c4.1 0 7.625-1.234 9.168-3v14c-1.543-1.766-5.067-3-9.168-3H7a3.988 3.988 0 01-1.564-.317z"/>
             </svg>
           </div>
-          <h3 class="text-lg font-extrabold text-slate-900">AVISOS y Modificaciones</h3>
+          <h3 id="titulo-modal-avisos" class="text-lg font-extrabold text-slate-900">AVISOS y Modificaciones</h3>
         </div>
-        <button type="button" onclick="cerrarAvisos()" class="w-8 h-8 rounded-lg text-slate-500 hover:text-slate-900 hover:bg-slate-200 flex items-center justify-center font-bold transition" aria-label="Cerrar">✕</button>
+        <button type="button" onclick="cerrarAvisos()" class="w-8 h-8 rounded-lg text-slate-500 hover:text-slate-900 hover:bg-slate-200 flex items-center justify-center font-bold transition cursor-pointer" aria-label="Cerrar">✕</button>
       </div>
       <div id="lista-avisos-modal" class="p-6 overflow-y-auto space-y-3 text-sm text-slate-700 leading-relaxed"></div>
       <div class="px-6 py-3.5 border-t border-slate-200 bg-slate-50 flex justify-end">
@@ -522,8 +538,8 @@
     </div>
   </div>
 
-  <!-- Modal de Detalle de Estafa Frecuente (Modus operandi extraídos de la app) -->
-  <div id="modal-estafa-frecuente" style="display: none;" class="fixed inset-0 z-50 items-center justify-center bg-slate-950/75 p-4" onclick="if(event.target === this) cerrarDetalleEstafa()">
+  <!-- Modal de Detalle de Estafa Frecuente -->
+  <div id="modal-estafa-frecuente" role="dialog" aria-modal="true" aria-labelledby="modal-estafa-titulo" class="modal-overlay" onclick="if(event.target === this) cerrarDetalleEstafa()">
     <div class="bg-white rounded-2xl border border-slate-200 max-w-xl w-full max-h-[88vh] flex flex-col shadow-2xl overflow-hidden">
       <div class="flex items-start justify-between gap-3 px-6 py-4 border-b border-slate-200 bg-slate-50">
         <div class="flex items-center gap-2.5">
@@ -534,7 +550,7 @@
           </div>
           <h3 id="modal-estafa-titulo" class="text-base sm:text-lg font-extrabold text-emeraldbrand-800 leading-snug"></h3>
         </div>
-        <button type="button" onclick="cerrarDetalleEstafa()" class="w-8 h-8 rounded-lg text-slate-500 hover:text-slate-900 hover:bg-slate-200 flex items-center justify-center font-bold transition shrink-0" aria-label="Cerrar">✕</button>
+        <button type="button" onclick="cerrarDetalleEstafa()" class="w-8 h-8 rounded-lg text-slate-500 hover:text-slate-900 hover:bg-slate-200 flex items-center justify-center font-bold transition shrink-0 cursor-pointer" aria-label="Cerrar">✕</button>
       </div>
 
       <div class="p-6 overflow-y-auto space-y-4 text-sm text-slate-700 leading-relaxed">
@@ -561,16 +577,16 @@
     </div>
   </div>
 
-  <!-- Modal de Incidencias con envío directo sin mostrar correo -->
-  <div id="modal-incidencias" style="display: none;" class="fixed inset-0 z-50 items-center justify-center bg-slate-950/75 p-4" onclick="if(event.target === this) cerrarIncidencias()">
+  <!-- Modal de Incidencias -->
+  <div id="modal-incidencias" role="dialog" aria-modal="true" aria-labelledby="titulo-modal-incidencias" class="modal-overlay" onclick="if(event.target === this) cerrarIncidencias()">
     <div class="bg-white rounded-2xl border border-slate-200 max-w-lg w-full max-h-[90vh] flex flex-col shadow-2xl overflow-hidden">
       <div class="flex items-center justify-between px-6 py-4 border-b border-slate-200 bg-slate-50">
-        <h3 class="text-lg font-extrabold text-slate-900">Reportar incidencia o sugerencia</h3>
-        <button type="button" onclick="cerrarIncidencias()" class="w-8 h-8 rounded-lg text-slate-500 hover:text-slate-900 hover:bg-slate-200 flex items-center justify-center font-bold transition" aria-label="Cerrar">✕</button>
+        <h3 id="titulo-modal-incidencias" class="text-lg font-extrabold text-slate-900">Reportar incidencia o sugerencia</h3>
+        <button type="button" onclick="cerrarIncidencias()" class="w-8 h-8 rounded-lg text-slate-500 hover:text-slate-900 hover:bg-slate-200 flex items-center justify-center font-bold transition cursor-pointer" aria-label="Cerrar">✕</button>
       </div>
 
       <form id="form-incidencia" onsubmit="enviarIncidencia(event)" class="p-6 overflow-y-auto space-y-4 text-sm text-slate-700">
-        <input type="checkbox" name="botcheck" id="inc-botcheck" class="hidden" style="display:none;">
+        <input type="checkbox" name="botcheck" id="inc-botcheck" class="hidden" style="display:none;" tabindex="-1" autocomplete="off">
 
         <div>
           <label for="inc-tipo" class="block text-xs font-bold uppercase tracking-wide text-slate-700 mb-1">Tipo de aviso</label>
@@ -592,13 +608,13 @@
           <textarea id="inc-detalle" rows="4" required placeholder="Explica qué ha ocurrido o qué quieres comunicar..." class="w-full rounded-xl border border-slate-300 p-3.5 text-sm focus:outline-none focus:ring-2 focus:ring-emeraldbrand-800"></textarea>
         </div>
 
-        <p id="estado-incidencia" class="text-xs font-semibold hidden"></p>
+        <p id="estado-incidencia" role="status" aria-live="polite" class="text-xs font-semibold hidden"></p>
 
         <div class="flex flex-wrap items-center justify-end gap-2 pt-2">
-          <button type="button" onclick="cerrarIncidencias()" class="bg-slate-100 hover:bg-slate-200 text-slate-800 text-xs sm:text-sm font-bold px-4 py-2.5 rounded-xl transition">
+          <button type="button" onclick="cerrarIncidencias()" class="bg-slate-100 hover:bg-slate-200 text-slate-800 text-xs sm:text-sm font-bold px-4 py-2.5 rounded-xl transition cursor-pointer">
             Cancelar
           </button>
-          <button id="btn-enviar-incidencia" type="submit" class="bg-emeraldbrand-800 hover:bg-emeraldbrand-900 text-white text-xs sm:text-sm font-bold px-5 py-2.5 rounded-xl transition">
+          <button id="btn-enviar-incidencia" type="submit" class="bg-emeraldbrand-800 hover:bg-emeraldbrand-900 text-white text-xs sm:text-sm font-bold px-5 py-2.5 rounded-xl transition cursor-pointer">
             Enviar incidencia
           </button>
         </div>
@@ -606,15 +622,16 @@
     </div>
   </div>
 
-  <div id="modal-legal" style="display: none;" class="fixed inset-0 z-50 items-center justify-center bg-slate-950/75 p-4" onclick="if(event.target === this) cerrarLegal()">
+  <!-- Modal Legal -->
+  <div id="modal-legal" role="dialog" aria-modal="true" aria-labelledby="modal-legal-titulo" class="modal-overlay" onclick="if(event.target === this) cerrarLegal()">
     <div class="bg-white rounded-2xl border border-slate-200 max-w-2xl w-full max-h-[85vh] flex flex-col shadow-2xl overflow-hidden">
       <div class="flex items-center justify-between px-6 py-4 border-b border-slate-200 bg-slate-50">
         <h3 id="modal-legal-titulo" class="text-lg font-extrabold text-slate-900">Información Legal</h3>
-        <button type="button" onclick="cerrarLegal()" class="w-8 h-8 rounded-lg text-slate-500 hover:text-slate-900 hover:bg-slate-200 flex items-center justify-center font-bold transition" aria-label="Cerrar">✕</button>
+        <button type="button" onclick="cerrarLegal()" class="w-8 h-8 rounded-lg text-slate-500 hover:text-slate-900 hover:bg-slate-200 flex items-center justify-center font-bold transition cursor-pointer" aria-label="Cerrar">✕</button>
       </div>
       <div id="modal-legal-contenido" class="p-6 overflow-y-auto space-y-4 text-sm text-slate-700 leading-relaxed"></div>
       <div class="px-6 py-3.5 border-t border-slate-200 bg-slate-50 flex justify-end">
-        <button type="button" onclick="cerrarLegal()" class="bg-emeraldbrand-800 hover:bg-emeraldbrand-900 text-white text-sm font-bold px-5 py-2 rounded-xl transition">
+        <button type="button" onclick="cerrarLegal()" class="bg-emeraldbrand-800 hover:bg-emeraldbrand-900 text-white text-sm font-bold px-5 py-2 rounded-xl transition cursor-pointer">
           Entendido
         </button>
       </div>
@@ -623,8 +640,52 @@
 
   <script>
     let modoActual = 'sms';
-
     const WEB3FORMS_ACCESS_KEY = '5f350748-35d3-4b49-b752-61a1e9aabf85';
+
+    const MODALES_IDS = [
+      'modal-avisos',
+      'modal-estafa-frecuente',
+      'modal-incidencias',
+      'modal-legal'
+    ];
+
+    function escaparHTML(str) {
+      return String(str ?? '')
+        .replace(/&/g, '&amp;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;')
+        .replace(/"/g, '&quot;')
+        .replace(/'/g, '&#39;');
+    }
+
+    function actualizarBloqueoScroll() {
+      const hayModalAbierto = MODALES_IDS.some(id => {
+        const el = document.getElementById(id);
+        return el && el.classList.contains('is-open');
+      });
+      document.body.style.overflow = hayModalAbierto ? 'hidden' : '';
+    }
+
+    function abrirModalPorId(id) {
+      cerrarMenuEstafas();
+      MODALES_IDS.forEach(otroId => {
+        if (otroId !== id) {
+          const otro = document.getElementById(otroId);
+          if (otro) otro.classList.remove('is-open');
+        }
+      });
+      const modal = document.getElementById(id);
+      if (!modal) return;
+      modal.classList.add('is-open');
+      actualizarBloqueoScroll();
+    }
+
+    function cerrarModalPorId(id) {
+      const modal = document.getElementById(id);
+      if (!modal) return;
+      modal.classList.remove('is-open');
+      actualizarBloqueoScroll();
+    }
 
     // =========================================================================
     // PESTAÑA DE AVISOS: Escribe aquí los avisos y modificaciones que quieras
@@ -638,10 +699,8 @@
     ];
 
     function abrirAvisos() {
-      const modal = document.getElementById('modal-avisos');
       const contenedor = document.getElementById('lista-avisos-modal');
-      if (!modal || !contenedor) return;
-
+      if (!contenedor) return;
       contenedor.innerHTML = '';
 
       if (!Array.isArray(AVISOS_WEB) || AVISOS_WEB.length === 0) {
@@ -661,12 +720,14 @@
           tituloEl.className = 'font-extrabold text-slate-900 text-sm sm:text-base';
           tituloEl.textContent = aviso.titulo || 'Aviso';
 
-          const fechaEl = document.createElement('span');
-          fechaEl.className = 'text-xs font-semibold px-2.5 py-0.5 rounded-full bg-emerald-50 text-emeraldbrand-800 border border-emerald-200';
-          fechaEl.textContent = aviso.fecha || '';
-
           cabecera.appendChild(tituloEl);
-          if (aviso.fecha) cabecera.appendChild(fechaEl);
+
+          if (aviso.fecha) {
+            const fechaEl = document.createElement('span');
+            fechaEl.className = 'text-xs font-semibold px-2.5 py-0.5 rounded-full bg-emerald-50 text-emeraldbrand-800 border border-emerald-200';
+            fechaEl.textContent = aviso.fecha;
+            cabecera.appendChild(fechaEl);
+          }
 
           const mensajeEl = document.createElement('p');
           mensajeEl.className = 'text-sm text-slate-700 whitespace-pre-line';
@@ -678,18 +739,13 @@
         });
       }
 
-      modal.style.display = 'flex';
-      document.body.style.overflow = 'hidden';
+      abrirModalPorId('modal-avisos');
     }
 
     function cerrarAvisos() {
-      const modal = document.getElementById('modal-avisos');
-      if (!modal) return;
-      modal.style.display = 'none';
-      document.body.style.overflow = '';
+      cerrarModalPorId('modal-avisos');
     }
 
-    // Listado centralizado de dominios oficiales (sincronizado con la app Android)
     const DOMINIOS_OFICIALES_WEB = new Set([
       'run.gob.es',
       'carpetaciudadana.gob.es',
@@ -736,11 +792,12 @@
 
     function extraerHostReal(candidato) {
       try {
-        const conEsquema = /^https?:\/\//i.test(candidato) ? candidato : `https://${candidato}`;
+        const limpio = String(candidato || '').trim();
+        const conEsquema = /^https?:\/\//i.test(limpio) ? limpio : `https://${limpio}`;
         const parsed = new URL(conEsquema);
         return parsed.hostname.toLowerCase().replace(/^www\./, '');
       } catch (e) {
-        return candidato
+        return String(candidato || '')
           .toLowerCase()
           .replace(/^https?:\/\//, '')
           .replace(/^www\./, '')
@@ -758,14 +815,12 @@
         return true;
       }
 
-      // Comprueba si es subdominio exacto de alguno de los dominios oficiales listados
       for (const dom of DOMINIOS_OFICIALES_WEB) {
         if (host.endsWith(`.${dom}`)) {
           return true;
         }
       }
 
-      // Reconoce sedes y organismos oficiales españoles bajo .gob.es (evitando falsos subdominios en otros TLDs)
       if (/^[a-z0-9-]+(?:\.[a-z0-9-]+)*\.gob\.es$/i.test(host)) {
         return true;
       }
@@ -773,7 +828,6 @@
       return false;
     }
 
-    // Datos extraídos directamente de _estafasFrecuentes en lib/main.dart de la app Android
     const ESTAFAS_FRECUENTES_APP = [
       {
         titulo: 'Vishing: Suplantación telefónica y falsa asistencia técnica',
@@ -851,18 +905,32 @@
       ESTAFAS_FRECUENTES_APP.forEach((estafa, idx) => {
         const btn = document.createElement('button');
         btn.type = 'button';
+        btn.setAttribute('role', 'menuitem');
         btn.className = 'w-full text-left px-4 py-3 hover:bg-emerald-50/80 transition flex items-start gap-3 cursor-pointer';
         btn.onclick = () => {
           cerrarMenuEstafas();
           abrirDetalleEstafa(idx);
         };
-        btn.innerHTML = `
-          <span class="text-amber-500 mt-0.5 shrink-0 font-bold">⚠️</span>
-          <div class="min-w-0 flex-1">
-            <p class="text-xs sm:text-sm font-bold text-slate-900 leading-snug">${estafa.titulo}</p>
-            <p class="text-[11px] font-semibold text-slate-500 mt-0.5">Canal: ${estafa.canal}</p>
-          </div>
-        `;
+
+        const icono = document.createElement('span');
+        icono.className = 'text-amber-500 mt-0.5 shrink-0 font-bold';
+        icono.textContent = '⚠️';
+
+        const cuerpo = document.createElement('div');
+        cuerpo.className = 'min-w-0 flex-1';
+
+        const titulo = document.createElement('p');
+        titulo.className = 'text-xs sm:text-sm font-bold text-slate-900 leading-snug';
+        titulo.textContent = estafa.titulo;
+
+        const canal = document.createElement('p');
+        canal.className = 'text-[11px] font-semibold text-slate-500 mt-0.5';
+        canal.textContent = `Canal: ${estafa.canal}`;
+
+        cuerpo.appendChild(titulo);
+        cuerpo.appendChild(canal);
+        btn.appendChild(icono);
+        btn.appendChild(cuerpo);
         lista.appendChild(btn);
       });
     }
@@ -895,8 +963,7 @@
 
     function abrirDetalleEstafa(indice) {
       const estafa = ESTAFAS_FRECUENTES_APP[indice];
-      const modal = document.getElementById('modal-estafa-frecuente');
-      if (!estafa || !modal) return;
+      if (!estafa) return;
 
       document.getElementById('modal-estafa-titulo').textContent = estafa.titulo;
       document.getElementById('modal-estafa-canal').textContent = estafa.canal;
@@ -915,15 +982,11 @@
         };
       }
 
-      modal.style.display = 'flex';
-      document.body.style.overflow = 'hidden';
+      abrirModalPorId('modal-estafa-frecuente');
     }
 
     function cerrarDetalleEstafa() {
-      const modal = document.getElementById('modal-estafa-frecuente');
-      if (!modal) return;
-      modal.style.display = 'none';
-      document.body.style.overflow = '';
+      cerrarModalPorId('modal-estafa-frecuente');
     }
 
     document.addEventListener('click', (e) => {
@@ -934,22 +997,21 @@
     });
 
     function abrirIncidencias() {
-      const modal = document.getElementById('modal-incidencias');
       const estado = document.getElementById('estado-incidencia');
+      const btn = document.getElementById('btn-enviar-incidencia');
       if (estado) {
         estado.classList.add('hidden');
         estado.textContent = '';
       }
-      if (!modal) return;
-      modal.style.display = 'flex';
-      document.body.style.overflow = 'hidden';
+      if (btn) {
+        btn.disabled = false;
+        btn.textContent = 'Enviar incidencia';
+      }
+      abrirModalPorId('modal-incidencias');
     }
 
     function cerrarIncidencias() {
-      const modal = document.getElementById('modal-incidencias');
-      if (!modal) return;
-      modal.style.display = 'none';
-      document.body.style.overflow = '';
+      cerrarModalPorId('modal-incidencias');
     }
 
     async function enviarIncidencia(event) {
@@ -964,13 +1026,15 @@
       if (botcheck) return;
 
       if (!detalle) {
-        alert('Por favor, describe la incidencia antes de enviar.');
+        estado.className = 'text-xs font-semibold text-rose-700';
+        estado.textContent = 'Por favor, describe la incidencia antes de enviar.';
+        estado.classList.remove('hidden');
         return;
       }
 
       if (!WEB3FORMS_ACCESS_KEY || WEB3FORMS_ACCESS_KEY === 'PEGA_AQUI_TU_ACCESS_KEY') {
         estado.className = 'text-xs font-semibold text-rose-700';
-        estado.textContent = 'Falta configurar WEB3FORMS_ACCESS_KEY en index.html.';
+        estado.textContent = 'Falta configurar WEB3FORMS_ACCESS_KEY en el código.';
         estado.classList.remove('hidden');
         return;
       }
@@ -979,6 +1043,19 @@
       btn.textContent = 'Enviando...';
       estado.classList.add('hidden');
 
+      const payload = {
+        access_key: WEB3FORMS_ACCESS_KEY,
+        subject: `[EscudoFraude] ${tipo}`,
+        from_name: 'Formulario EscudoFraude',
+        tipo_aviso: tipo,
+        contacto_usuario: contacto || 'No indicado',
+        mensaje: detalle
+      };
+      if (contacto) {
+        payload.email = contacto;
+        payload.replyto = contacto;
+      }
+
       try {
         const respuesta = await fetch('https://api.web3forms.com/submit', {
           method: 'POST',
@@ -986,15 +1063,7 @@
             'Content-Type': 'application/json',
             'Accept': 'application/json'
           },
-          body: JSON.stringify({
-            access_key: WEB3FORMS_ACCESS_KEY,
-            subject: `[EscudoFraude] ${tipo}`,
-            from_name: 'Formulario EscudoFraude',
-            email: contacto || 'no-reply@escudofraude.local',
-            tipo_aviso: tipo,
-            contacto_usuario: contacto || 'No indicado',
-            mensaje: detalle
-          })
+          body: JSON.stringify(payload)
         });
 
         const resultado = await respuesta.json();
@@ -1004,7 +1073,7 @@
           estado.textContent = 'Incidencia enviada correctamente. Muchas gracias por colaborar.';
           estado.classList.remove('hidden');
           document.getElementById('form-incidencia').reset();
-          setTimeout(() => cerrarIncidencias(), 1800);
+          setTimeout(() => cerrarIncidencias(), 1500);
         } else {
           throw new Error(resultado.message || 'Error en el envío');
         }
@@ -1057,7 +1126,9 @@
               ? `Texto extraído de la imagen: ${file.name}`
               : `No se detectó texto legible en ${file.name}.`;
           }
-          analizarContenido();
+          if (textoExtraido) {
+            analizarContenido();
+          }
         } catch (err) {
           if (estadoEl) {
             estadoEl.textContent = `Error al leer la imagen ${file.name}. Inténtalo de nuevo o pega el texto.`;
@@ -1105,13 +1176,13 @@
       const contCnp = document.getElementById('contenido-cnp');
 
       if (pestana === 'cnp') {
-        btnCnp.className = 'py-2 px-3 rounded-lg border text-xs font-extrabold bg-emeraldbrand-800 text-white border-emeraldbrand-800 transition';
-        btnGc.className = 'py-2 px-3 rounded-lg border text-xs font-extrabold bg-white text-slate-700 border-slate-300 hover:bg-slate-100 transition';
+        btnCnp.className = 'py-2 px-3 rounded-lg border text-xs font-extrabold bg-emeraldbrand-800 text-white border-emeraldbrand-800 transition cursor-pointer';
+        btnGc.className = 'py-2 px-3 rounded-lg border text-xs font-extrabold bg-white text-slate-700 border-slate-300 hover:bg-slate-100 transition cursor-pointer';
         contCnp.classList.remove('hidden');
         contGc.classList.add('hidden');
       } else {
-        btnGc.className = 'py-2 px-3 rounded-lg border text-xs font-extrabold bg-emeraldbrand-800 text-white border-emeraldbrand-800 transition';
-        btnCnp.className = 'py-2 px-3 rounded-lg border text-xs font-extrabold bg-white text-slate-700 border-slate-300 hover:bg-slate-100 transition';
+        btnGc.className = 'py-2 px-3 rounded-lg border text-xs font-extrabold bg-emeraldbrand-800 text-white border-emeraldbrand-800 transition cursor-pointer';
+        btnCnp.className = 'py-2 px-3 rounded-lg border text-xs font-extrabold bg-white text-slate-700 border-slate-300 hover:bg-slate-100 transition cursor-pointer';
         contGc.classList.remove('hidden');
         contCnp.classList.add('hidden');
       }
@@ -1182,19 +1253,14 @@
 
     function abrirLegal(tipo) {
       const info = TEXTOS_LEGALES[tipo];
-      const modal = document.getElementById('modal-legal');
-      if (!info || !modal) return;
+      if (!info) return;
       document.getElementById('modal-legal-titulo').textContent = info.titulo;
       document.getElementById('modal-legal-contenido').innerHTML = info.html;
-      modal.style.display = 'flex';
-      document.body.style.overflow = 'hidden';
+      abrirModalPorId('modal-legal');
     }
 
     function cerrarLegal() {
-      const modal = document.getElementById('modal-legal');
-      if (!modal) return;
-      modal.style.display = 'none';
-      document.body.style.overflow = '';
+      cerrarModalPorId('modal-legal');
     }
 
     document.addEventListener('keydown', (e) => {
@@ -1270,7 +1336,7 @@
       let descargasLocal = parseInt(localStorage.getItem('ef_descargas') || '0', 10) + 1;
       localStorage.setItem('ef_descargas', String(descargasLocal));
 
-      const actualTexto = elDescargas.textContent.replace(/\./g, '');
+      const actualTexto = (elDescargas.textContent || '').replace(/\./g, '');
       const actualNum = parseInt(actualTexto, 10);
       if (!isNaN(actualNum)) {
         elDescargas.textContent = (actualNum + 1).toLocaleString('es-ES');
@@ -1290,14 +1356,14 @@
       const inputTexto = document.getElementById('input-texto');
 
       if (modo === 'email') {
-        tabEmail.className = 'tab-active py-3 px-4 rounded-xl border text-sm sm:text-base font-bold transition flex items-center justify-center gap-2';
-        tabSms.className = 'tab-inactive py-3 px-4 rounded-xl border text-sm sm:text-base font-bold transition flex items-center justify-center gap-2';
+        tabEmail.className = 'tab-active py-3 px-4 rounded-xl border text-sm sm:text-base font-bold transition flex items-center justify-center gap-2 cursor-pointer';
+        tabSms.className = 'tab-inactive py-3 px-4 rounded-xl border text-sm sm:text-base font-bold transition flex items-center justify-center gap-2 cursor-pointer';
         camposEmail.classList.remove('hidden');
         labelTexto.textContent = 'Cuerpo del correo electrónico sospechoso';
         inputTexto.placeholder = 'Pega aquí el texto completo del correo electrónico...';
       } else {
-        tabSms.className = 'tab-active py-3 px-4 rounded-xl border text-sm sm:text-base font-bold transition flex items-center justify-center gap-2';
-        tabEmail.className = 'tab-inactive py-3 px-4 rounded-xl border text-sm sm:text-base font-bold transition flex items-center justify-center gap-2';
+        tabSms.className = 'tab-active py-3 px-4 rounded-xl border text-sm sm:text-base font-bold transition flex items-center justify-center gap-2 cursor-pointer';
+        tabEmail.className = 'tab-inactive py-3 px-4 rounded-xl border text-sm sm:text-base font-bold transition flex items-center justify-center gap-2 cursor-pointer';
         camposEmail.classList.add('hidden');
         labelTexto.textContent = 'Pega aquí el mensaje o enlace sospechoso';
         inputTexto.placeholder = 'Pega aquí el texto del SMS, mensaje de WhatsApp, enlace web o notificación...';
@@ -1359,26 +1425,28 @@
         urls.forEach(u => {
           const uLower = u.toLowerCase();
           const hostReal = extraerHostReal(u);
+          const uEscapada = escaparHTML(u);
+          const hostEscapado = escaparHTML(hostReal);
 
           if (esDominioOficialWeb(hostReal)) {
             if (!urlsOficialesDetectadas.has(hostReal)) {
               urlsOficialesDetectadas.add(hostReal);
-              motivos.push(`Enlace oficial verificado: <code>${hostReal}</code> corresponde a un dominio legítimo.`);
+              motivos.push(`Enlace oficial verificado: <code>${hostEscapado}</code> corresponde a un dominio legítimo.`);
             }
             return;
           }
 
           if (uLower.startsWith('http://')) {
             puntos += 20;
-            motivos.push(`Enlace sin cifrado seguro (<code>http://</code>): <strong>${u}</strong>.`);
+            motivos.push(`Enlace sin cifrado seguro (<code>http://</code>): <strong>${uEscapada}</strong>.`);
           }
           if (acortadores.some(a => hostReal === a || hostReal.endsWith(`.${a}`))) {
             puntos += 35;
-            motivos.push(`Uso de enlace acortado (<strong>${u}</strong>) que oculta la dirección real de destino.`);
+            motivos.push(`Uso de enlace acortado (<strong>${uEscapada}</strong>) que oculta la dirección real de destino.`);
           }
           if (tldsRiesgo.some(t => hostReal.endsWith(t))) {
             puntos += 35;
-            motivos.push(`Extensión de dominio poco habitual o frecuentemente usada en fraudes (<strong>${u}</strong>).`);
+            motivos.push(`Extensión de dominio poco habitual o frecuentemente usada en fraudes (<strong>${uEscapada}</strong>).`);
           }
           if (/^\d{1,3}\.\d{1,3}\.\d{1,3}\.\d{1,3}$/.test(hostReal)) {
             puntos += 45;
@@ -1403,7 +1471,7 @@
           const tieneDominioOficial = urls.some(u => esDominioOficialWeb(u));
           if (!tieneDominioOficial) {
             puntos += 40;
-            motivos.push(`Menciona a <strong>${ent.nombre}</strong> e incluye un enlace que <strong>no corresponde</strong> a su dominio oficial (<code>${ent.oficial}</code>).`);
+            motivos.push(`Menciona a <strong>${escaparHTML(ent.nombre)}</strong> e incluye un enlace que <strong>no corresponde</strong> a su dominio oficial (<code>${escaparHTML(ent.oficial)}</code>).`);
           }
         }
       });
@@ -1415,11 +1483,11 @@
 
         if (mencionaMarca && proveedoresGratuitos.includes(dominioRem)) {
           puntos += 40;
-          motivos.push(`El correo dice ser de una entidad oficial o banco, pero se envía desde una cuenta gratuita (<code>@${dominioRem}</code>).`);
+          motivos.push(`El correo dice ser de una entidad oficial o banco, pero se envía desde una cuenta gratuita (<code>@${escaparHTML(dominioRem)}</code>).`);
         }
         if (dominioRem && !esDominioOficialWeb(dominioRem) && mencionaMarca) {
           puntos += 30;
-          motivos.push(`El dominio del remitente (<code>${dominioRem}</code>) no coincide con los dominios oficiales españoles.`);
+          motivos.push(`El dominio del remitente (<code>${escaparHTML(dominioRem)}</code>) no coincide con los dominios oficiales españoles.`);
         }
       }
 
