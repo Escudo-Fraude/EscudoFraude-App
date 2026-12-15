@@ -91,6 +91,10 @@
           </div>
         </div>
 
+        <button type="button" onclick="abrirAvisos()" class="inline-flex items-center gap-1.5 px-3 py-2 rounded-lg text-xs sm:text-sm font-bold text-emeraldbrand-800 bg-emerald-50 hover:bg-emerald-100 border border-emerald-300 transition cursor-pointer shrink-0">
+          <span>AVISOS</span>
+        </button>
+
         <nav class="hidden md:flex items-center gap-5 text-sm font-medium text-slate-600">
           <a href="#analizador" class="hover:text-emeraldbrand-800 transition">Analizador Web</a>
           <a href="#descarga" class="hover:text-emeraldbrand-800 transition">App Android</a>
@@ -482,6 +486,8 @@
     <div class="max-w-6xl mx-auto px-4 sm:px-6 mt-6 pt-5 border-t border-slate-800 flex flex-col sm:flex-row items-center justify-between gap-3 text-xs text-slate-500">
       <p>Proyecto sin ánimo de lucro · Procesamiento 100 % local en tu dispositivo.</p>
       <div class="flex flex-wrap items-center justify-center gap-4">
+        <button type="button" onclick="abrirAvisos()" class="text-slate-400 hover:text-white underline underline-offset-2 cursor-pointer transition">AVISOS</button>
+        <span>·</span>
         <button type="button" onclick="abrirIncidencias()" class="text-slate-400 hover:text-white underline underline-offset-2 cursor-pointer transition">Incidencias</button>
         <span>·</span>
         <a href="#aviso-legal" onclick="abrirLegal('aviso'); return false;" class="text-slate-400 hover:text-white underline underline-offset-2 cursor-pointer transition">Aviso Legal</a>
@@ -492,6 +498,29 @@
       </div>
     </div>
   </footer>
+
+  <!-- Modal de AVISOS y modificaciones de la web/app -->
+  <div id="modal-avisos" style="display: none;" class="fixed inset-0 z-50 items-center justify-center bg-slate-950/75 p-4" onclick="if(event.target === this) cerrarAvisos()">
+    <div class="bg-white rounded-2xl border border-slate-200 max-w-2xl w-full max-h-[85vh] flex flex-col shadow-2xl overflow-hidden">
+      <div class="flex items-center justify-between px-6 py-4 border-b border-slate-200 bg-slate-50">
+        <div class="flex items-center gap-2.5">
+          <div class="w-9 h-9 rounded-xl bg-emeraldbrand-800 text-white flex items-center justify-center shrink-0">
+            <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M11 5.882V19.24a1.76 1.76 0 01-3.417.592l-2.147-6.15M18 13a3 3 0 100-6M5.436 13.683A4.001 4.001 0 017 6h1.832c4.1 0 7.625-1.234 9.168-3v14c-1.543-1.766-5.067-3-9.168-3H7a3.988 3.988 0 01-1.564-.317z"/>
+            </svg>
+          </div>
+          <h3 class="text-lg font-extrabold text-slate-900">AVISOS y Modificaciones</h3>
+        </div>
+        <button type="button" onclick="cerrarAvisos()" class="w-8 h-8 rounded-lg text-slate-500 hover:text-slate-900 hover:bg-slate-200 flex items-center justify-center font-bold transition" aria-label="Cerrar">✕</button>
+      </div>
+      <div id="lista-avisos-modal" class="p-6 overflow-y-auto space-y-3 text-sm text-slate-700 leading-relaxed"></div>
+      <div class="px-6 py-3.5 border-t border-slate-200 bg-slate-50 flex justify-end">
+        <button type="button" onclick="cerrarAvisos()" class="bg-emeraldbrand-800 hover:bg-emeraldbrand-900 text-white text-sm font-bold px-5 py-2 rounded-xl transition cursor-pointer">
+          Cerrar
+        </button>
+      </div>
+    </div>
+  </div>
 
   <!-- Modal de Detalle de Estafa Frecuente (Modus operandi extraídos de la app) -->
   <div id="modal-estafa-frecuente" style="display: none;" class="fixed inset-0 z-50 items-center justify-center bg-slate-950/75 p-4" onclick="if(event.target === this) cerrarDetalleEstafa()">
@@ -596,6 +625,69 @@
     let modoActual = 'sms';
 
     const WEB3FORMS_ACCESS_KEY = '5f350748-35d3-4b49-b752-61a1e9aabf85';
+
+    // =========================================================================
+    // PESTAÑA DE AVISOS: Escribe aquí los avisos y modificaciones que quieras
+    // =========================================================================
+    const AVISOS_WEB = [
+      {
+        fecha: '15/12/2026',
+        titulo: 'Nueva pestaña de AVISOS',
+        mensaje: 'Se ha habilitado esta sección para informar de las novedades y modificaciones en la web y en la aplicación Android.'
+      }
+    ];
+
+    function abrirAvisos() {
+      const modal = document.getElementById('modal-avisos');
+      const contenedor = document.getElementById('lista-avisos-modal');
+      if (!modal || !contenedor) return;
+
+      contenedor.innerHTML = '';
+
+      if (!Array.isArray(AVISOS_WEB) || AVISOS_WEB.length === 0) {
+        const vacio = document.createElement('p');
+        vacio.className = 'text-slate-500 text-center py-4';
+        vacio.textContent = 'No hay avisos publicados en este momento.';
+        contenedor.appendChild(vacio);
+      } else {
+        AVISOS_WEB.forEach((aviso) => {
+          const tarjeta = document.createElement('div');
+          tarjeta.className = 'p-4 rounded-xl bg-slate-50 border border-slate-200 border-l-4 border-l-emeraldbrand-800 space-y-1.5';
+
+          const cabecera = document.createElement('div');
+          cabecera.className = 'flex flex-wrap items-center justify-between gap-2';
+
+          const tituloEl = document.createElement('h4');
+          tituloEl.className = 'font-extrabold text-slate-900 text-sm sm:text-base';
+          tituloEl.textContent = aviso.titulo || 'Aviso';
+
+          const fechaEl = document.createElement('span');
+          fechaEl.className = 'text-xs font-semibold px-2.5 py-0.5 rounded-full bg-emerald-50 text-emeraldbrand-800 border border-emerald-200';
+          fechaEl.textContent = aviso.fecha || '';
+
+          cabecera.appendChild(tituloEl);
+          if (aviso.fecha) cabecera.appendChild(fechaEl);
+
+          const mensajeEl = document.createElement('p');
+          mensajeEl.className = 'text-sm text-slate-700 whitespace-pre-line';
+          mensajeEl.textContent = aviso.mensaje || '';
+
+          tarjeta.appendChild(cabecera);
+          tarjeta.appendChild(mensajeEl);
+          contenedor.appendChild(tarjeta);
+        });
+      }
+
+      modal.style.display = 'flex';
+      document.body.style.overflow = 'hidden';
+    }
+
+    function cerrarAvisos() {
+      const modal = document.getElementById('modal-avisos');
+      if (!modal) return;
+      modal.style.display = 'none';
+      document.body.style.overflow = '';
+    }
 
     // Listado centralizado de dominios oficiales (sincronizado con la app Android)
     const DOMINIOS_OFICIALES_WEB = new Set([
@@ -991,8 +1083,14 @@
           if (subjectMatch && subjectMatch[1]) {
             document.getElementById('input-asunto').value = subjectMatch[1].trim();
           }
-          const partes = contenido.split(/\r?\n\r?\n/);
-          const cuerpo = partes.length > 1 ? partes.slice(1).join('\n\n') : contenido;
+          const partes = contenido.split(/
+?
+
+?
+/);
+          const cuerpo = partes.length > 1 ? partes.slice(1).join('
+
+') : contenido;
           document.getElementById('input-texto').value = cuerpo.trim();
         } else {
           document.getElementById('input-texto').value = contenido.trim();
@@ -1111,6 +1209,7 @@
         cerrarDetalleEstafa();
         cerrarLegal();
         cerrarIncidencias();
+        cerrarAvisos();
       }
     });
 
