@@ -1083,14 +1083,8 @@
           if (subjectMatch && subjectMatch[1]) {
             document.getElementById('input-asunto').value = subjectMatch[1].trim();
           }
-          const partes = contenido.split(/
-?
-
-?
-/);
-          const cuerpo = partes.length > 1 ? partes.slice(1).join('
-
-') : contenido;
+          const partes = contenido.split(/\r?\n\r?\n/);
+          const cuerpo = partes.length > 1 ? partes.slice(1).join('\n\n') : contenido;
           document.getElementById('input-texto').value = cuerpo.trim();
         } else {
           document.getElementById('input-texto').value = contenido.trim();
