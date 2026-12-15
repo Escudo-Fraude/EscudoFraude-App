@@ -597,6 +597,90 @@
 
     const WEB3FORMS_ACCESS_KEY = '5f350748-35d3-4b49-b752-61a1e9aabf85';
 
+    // Listado centralizado de dominios oficiales (sincronizado con la app Android)
+    const DOMINIOS_OFICIALES_WEB = new Set([
+      'run.gob.es',
+      'carpetaciudadana.gob.es',
+      'administracion.gob.es',
+      'clave.gob.es',
+      'sede.administracion.gob.es',
+      'dgt.gob.es',
+      'dgt.es',
+      'agenciatributaria.gob.es',
+      'sede.agenciatributaria.gob.es',
+      'hacienda.gob.es',
+      'seg-social.es',
+      'seg-social.gob.es',
+      'inclusion.gob.es',
+      'sepe.es',
+      'sede.sepe.gob.es',
+      'fnmt.es',
+      'sede.fnmt.gob.es',
+      'policia.es',
+      'denuncias.policia.es',
+      'guardiacivil.es',
+      'guardiacivil.sede.gob.es',
+      'ssweb.seap.minhap.es',
+      'incibe.es',
+      'osi.es',
+      'correos.es',
+      'correosexpress.com',
+      'dhl.com',
+      'seur.com',
+      'fedex.com',
+      'bancosantander.es',
+      'santander.com',
+      'bbva.es',
+      'caixabank.es',
+      'bankinter.com',
+      'ing.es',
+      'bancsabadell.com',
+      'sabadell.com',
+      'unicajabanco.es',
+      'bizum.es',
+      'amazon.es',
+      'paypal.com'
+    ]);
+
+    function extraerHostReal(candidato) {
+      try {
+        const conEsquema = /^https?:\/\//i.test(candidato) ? candidato : `https://${candidato}`;
+        const parsed = new URL(conEsquema);
+        return parsed.hostname.toLowerCase().replace(/^www\./, '');
+      } catch (e) {
+        return candidato
+          .toLowerCase()
+          .replace(/^https?:\/\//, '')
+          .replace(/^www\./, '')
+          .split('/')[0]
+          .split('?')[0]
+          .split('#')[0];
+      }
+    }
+
+    function esDominioOficialWeb(candidatoUrlODominio) {
+      const host = extraerHostReal(candidatoUrlODominio);
+      if (!host || host.includes('xn--')) return false;
+
+      if (DOMINIOS_OFICIALES_WEB.has(host)) {
+        return true;
+      }
+
+      // Comprueba si es subdominio exacto de alguno de los dominios oficiales listados
+      for (const dom of DOMINIOS_OFICIALES_WEB) {
+        if (host.endsWith(`.${dom}`)) {
+          return true;
+        }
+      }
+
+      // Reconoce sedes y organismos oficiales españoles bajo .gob.es (evitando falsos subdominios en otros TLDs)
+      if (/^[a-z0-9-]+(?:\.[a-z0-9-]+)*\.gob\.es$/i.test(host)) {
+        return true;
+      }
+
+      return false;
+    }
+
     // Datos extraídos directamente de _estafasFrecuentes en lib/main.dart de la app Android
     const ESTAFAS_FRECUENTES_APP = [
       {
@@ -1170,35 +1254,40 @@
       let puntos = 0;
       const motivos = [];
 
-      const urlRegex = /(https?:\/\/[^\s]+|www\.[^\s]+|[a-z0-9-]+\.(xyz|top|tk|ml|ga|cf|gq|info|club|online|site|icu|buzz|click|link|store|vip)[^\s]*)/gi;
-      const urls = completo.match(urlRegex) || [];
-
-      const dominiosOficiales = [
-        'dgt.gob.es', 'agenciatributaria.gob.es', 'sede.agenciatributaria.gob.es',
-        'seg-social.es', 'correos.es', 'policia.es', 'guardiacivil.es',
-        'incibe.es', 'bancosantander.es', 'bbva.es', 'caixabank.es',
-        'bankinter.com', 'ing.es', 'sabadell.com', 'unicajabanco.es', 'amazon.es'
-      ];
+      const urlRegex = /(https?:\/\/[^\s]+|www\.[^\s]+|[a-z0-9-]+(?:\.[a-z0-9-]+)+\.(?:es|gob\.es|com|org|net|xyz|top|tk|ml|ga|cf|gq|info|club|online|site|icu|buzz|click|link|store|vip)(?:\/[^\s]*)?)/gi;
+      const urls = (completo.match(urlRegex) || []).map(u => u.replace(/[.,;:!?]+$/, ''));
 
       const acortadores = ['bit.ly', 'tinyurl.com', 't.co', 'goo.gl', 'ow.ly', 'is.gd', 'buff.ly', 'cutt.ly', 'rb.gy', 'shorturl.at'];
       const tldsRiesgo = ['.xyz', '.top', '.tk', '.ml', '.ga', '.cf', '.gq', '.icu', '.buzz', '.click', '.site', '.online', '.club'];
 
+      const urlsOficialesDetectadas = new Set();
+
       if (urls.length > 0) {
         urls.forEach(u => {
           const uLower = u.toLowerCase();
+          const hostReal = extraerHostReal(u);
+
+          if (esDominioOficialWeb(hostReal)) {
+            if (!urlsOficialesDetectadas.has(hostReal)) {
+              urlsOficialesDetectadas.add(hostReal);
+              motivos.push(`Enlace oficial verificado: <code>${hostReal}</code> corresponde a un dominio legítimo.`);
+            }
+            return;
+          }
+
           if (uLower.startsWith('http://')) {
             puntos += 20;
             motivos.push(`Enlace sin cifrado seguro (<code>http://</code>): <strong>${u}</strong>.`);
           }
-          if (acortadores.some(a => uLower.includes(a))) {
+          if (acortadores.some(a => hostReal === a || hostReal.endsWith(`.${a}`))) {
             puntos += 35;
             motivos.push(`Uso de enlace acortado (<strong>${u}</strong>) que oculta la dirección real de destino.`);
           }
-          if (tldsRiesgo.some(t => uLower.includes(t))) {
+          if (tldsRiesgo.some(t => hostReal.endsWith(t))) {
             puntos += 35;
             motivos.push(`Extensión de dominio poco habitual o frecuentemente usada en fraudes (<strong>${u}</strong>).`);
           }
-          if (/https?:\/\/\d{1,3}\.\d{1,3}\.\d{1,3}\.\d{1,3}/.test(uLower)) {
+          if (/^\d{1,3}\.\d{1,3}\.\d{1,3}\.\d{1,3}$/.test(hostReal)) {
             puntos += 45;
             motivos.push(`El enlace apunta directamente a una dirección IP numérica en lugar de un dominio oficial.`);
           }
@@ -1208,6 +1297,7 @@
       const entidades = [
         { nombre: 'DGT / Tráfico', palabras: ['dgt', 'direccion general de trafico', 'multa', 'sancion'], oficial: 'dgt.gob.es' },
         { nombre: 'Agencia Tributaria / Hacienda', palabras: ['agencia tributaria', 'hacienda', 'aeat', 'devolucion de impuestos', 'reembolso fiscal'], oficial: 'agenciatributaria.gob.es' },
+        { nombre: 'Administración Pública / Registro', palabras: ['administracion publica', 'carpeta ciudadana', 'registro electronico', 'unidad de registro', 'run.gob.es'], oficial: 'run.gob.es / administracion.gob.es' },
         { nombre: 'Correos / Paquetería', palabras: ['correos', 'paquete', 'aduana', 'entrega fallida', 'seur', 'dhl', 'ups', 'fedex'], oficial: 'correos.es' },
         { nombre: 'Entidad Bancaria', palabras: ['santander', 'bbva', 'caixabank', 'caixa', 'sabadell', 'bankinter', 'ing', 'unicaja', 'bizum', 'tarjeta bloqueada', 'cuenta suspendida'], oficial: 'la web o app oficial de tu banco' },
         { nombre: 'Seguridad Social', palabras: ['seguridad social', 'tarjeta sanitaria', 'prestacion'], oficial: 'seg-social.es' },
@@ -1217,7 +1307,7 @@
       entidades.forEach(ent => {
         const menciona = ent.palabras.some(p => lower.includes(p));
         if (menciona && urls.length > 0) {
-          const tieneDominioOficial = urls.some(u => dominiosOficiales.some(dom => u.toLowerCase().includes(dom)));
+          const tieneDominioOficial = urls.some(u => esDominioOficialWeb(u));
           if (!tieneDominioOficial) {
             puntos += 40;
             motivos.push(`Menciona a <strong>${ent.nombre}</strong> e incluye un enlace que <strong>no corresponde</strong> a su dominio oficial (<code>${ent.oficial}</code>).`);
@@ -1226,15 +1316,15 @@
       });
 
       if (modoActual === 'email' && remitente) {
-        const dominioRem = remitente.split('@')[1] || '';
+        const dominioRem = (remitente.split('@')[1] || '').toLowerCase();
         const proveedoresGratuitos = ['gmail.com', 'hotmail.com', 'outlook.com', 'yahoo.com', 'yahoo.es'];
         const mencionaMarca = entidades.some(ent => ent.palabras.some(p => lower.includes(p)));
 
-        if (mencionaMarca && proveedoresGratuitos.includes(dominioRem.toLowerCase())) {
+        if (mencionaMarca && proveedoresGratuitos.includes(dominioRem)) {
           puntos += 40;
           motivos.push(`El correo dice ser de una entidad oficial o banco, pero se envía desde una cuenta gratuita (<code>@${dominioRem}</code>).`);
         }
-        if (dominioRem && !dominiosOficiales.some(d => dominioRem.toLowerCase().endsWith(d)) && mencionaMarca) {
+        if (dominioRem && !esDominioOficialWeb(dominioRem) && mencionaMarca) {
           puntos += 30;
           motivos.push(`El dominio del remitente (<code>${dominioRem}</code>) no coincide con los dominios oficiales españoles.`);
         }
